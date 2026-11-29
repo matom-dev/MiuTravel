@@ -3,7 +3,7 @@
         <h3 class="card-title font-weight-bold">{{ $listTitle }}</h3>
     </div>
     <div class="card-body p-0 table-responsive">
-        <table class="table table-hover booking-overview-table m-0">
+        <table class="table table-hover booking-overview-table m-0 admin-record-table">
             <thead>
                 <tr>
                     <th width="6%" class="text-center">STT</th>
@@ -41,7 +41,7 @@
                                 <span class="badge {{ $badgeClass }}">{{ $status[$booking->b_status] ?? 'Không rõ' }}</span>
                             </td>
                             <td class="text-center">
-                                <a href="{{ route('book.tour.index', ['booking_id' => $booking->id]) }}" class="btn btn-sm btn-outline-primary" title="Xem chi tiết đơn">
+                                <a href="{{ route('book.tour.show', $booking->id) }}" class="btn btn-sm btn-outline-primary" title="Xem chi tiết đơn">
                                     <i class="fas fa-eye"></i>
                                 </a>
                             </td>

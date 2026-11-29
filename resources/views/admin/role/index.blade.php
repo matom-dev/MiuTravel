@@ -31,14 +31,14 @@
                     <h3 class="card-title font-weight-bold">Danh sách Vai trò</h3>
                     <div class="card-tools ml-auto">
                         @if($canCreateRole)
-                        <a href="{{ route('role.create') }}" class="btn btn-primary btn-sm">
+                        <a data-admin-drawer data-drawer-title="Thêm vai trò" href="{{ route('role.create') }}" class="btn btn-primary btn-sm">
                             <i class="fas fa-plus-circle mr-1"></i> Thêm Mới
                         </a>
                         @endif
                     </div>
                 </div>
                 <div class="card-body p-0 table-responsive">
-                    <table class="table table-hover table-striped m-0">
+                    <table class="table table-hover table-striped m-0 admin-record-table">
                         <thead>
                             <tr>
                                 <th width="5%" class="text-center">STT</th>
@@ -59,21 +59,15 @@
                                             <small class="text-muted">ID: {{ $role->name }}</small>
                                         </td>
                                         <td class="align-middle">
-                                            <div class="d-flex flex-wrap gap-1" style="gap: 5px;">
-                                                @if(!empty($role->permissionRole) && count($role->permissionRole) > 0)
-                                                    @foreach($role->permissionRole as $permission)
-                                                        <span class="badge badge-info px-2 py-1 mb-1 font-weight-normal">{{ $permission->display_name }}</span>
-                                                    @endforeach
-                                                @else
-                                                    <span class="text-muted font-italic">Chưa được cấp quyền</span>
-                                                @endif
-                                            </div>
+                                            @if($role->permissionRole->isNotEmpty())
+                                                <details class="admin-inline-details"><summary>{{ $role->permissionRole->count() }} quyền được cấp</summary><div class="d-flex flex-wrap" style="gap:5px">@foreach($role->permissionRole as $permission)<span class="badge badge-info">{{ $permission->display_name }}</span>@endforeach</div></details>
+                                            @else<span class="text-muted">Chưa được cấp quyền</span>@endif
                                         </td>
                                         <td class="align-middle text-muted" style="font-size: 13.5px;">{{ $role->description ?: '---' }}</td>
                                         <td class="text-center align-middle">
                                             <div class="btn-group">
                                                 @if($canEditRole)
-                                                <a href="{{ route('role.update', $role->id) }}" class="btn btn-info btn-sm" title="Chỉnh sửa">
+                                                <a data-admin-drawer data-drawer-title="Chỉnh sửa thông tin" href="{{ route('role.update', $role->id) }}" class="btn btn-info btn-sm" title="Chỉnh sửa">
                                                     <i class="fas fa-edit"></i>
                                                 </a>
                                                 @endif

@@ -973,8 +973,15 @@
         </a>
 
         {{-- Toggler --}}
+        <button type="button" class="nav-language-trigger" data-language-open
+            aria-haspopup="dialog" aria-controls="language-dialog" aria-expanded="false"
+            aria-label="{{ __('Chọn ngôn ngữ') }}{{ app()->getLocale() === 'vi' ? ' / Choose language' : '' }}" title="{{ __('Ngôn ngữ đề xuất') }}">
+            <span class="nav-language-flag" aria-hidden="true">{{ config('localization.languages.' . app()->getLocale() . '.flag') }}</span>
+            <span>{{ strtoupper(app()->getLocale()) }}</span>
+            <i class="fa fa-angle-down" aria-hidden="true"></i>
+        </button>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav"
-            aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+            aria-controls="ftco-nav" aria-expanded="false" aria-label="{{ __('Mở menu điều hướng') }}">
             <span class="toggler-icon"></span>
             <span class="toggler-icon"></span>
             <span class="toggler-icon"></span>
@@ -987,7 +994,7 @@
                 <li class="nav-item">
                     <a href="{{ route('about.us') }}"
                         class="nav-link {{ request()->is('ve-chung-toi.html') || request()->is('lien-he.html') ? 'active-nav' : '' }}">
-                        <i class="fa fa-info-circle d-lg-none mr-1"></i>Giới thiệu
+                        <i class="fa fa-info-circle d-lg-none mr-1"></i>{{ __('Giới thiệu') }}
                     </a>
                 </li>
 
@@ -1001,7 +1008,7 @@
                         class="nav-link nav-service-toggle dropdown-toggle {{ $tourActive ? 'active-nav' : '' }}"
                         data-toggle="dropdown">
                         <i class="fa fa-compass d-lg-none mr-1"></i>
-                        <span>Tour</span>
+                        <span>{{ __('Tour') }}</span>
                         <span class="nav-service-caret" aria-hidden="true">
                             <i class="fa fa-angle-down"></i>
                         </span>
@@ -1010,11 +1017,11 @@
                         @forelse($tourLocations as $location)
                             <a href="{{ route('tour', ['location_id' => $location->id]) }}"
                                class="dropdown-item {{ $activeTourLocationId === (string) $location->id ? 'active-service' : '' }}">
-                                <i class="fa fa-map-marker"></i> {{ $location->l_name }}
+                                <i class="fa fa-map-marker"></i> {{ public_content($location->l_name) }}
                             </a>
                         @empty
                             <a href="{{ route('tour') }}" class="dropdown-item">
-                                <i class="fa fa-map-o"></i> Đang cập nhật địa điểm
+                                <i class="fa fa-map-o"></i> {{ __('Đang cập nhật địa điểm') }}
                             </a>
                         @endforelse
                     </div>
@@ -1031,7 +1038,7 @@
                 <li class="nav-item dropdown">
                     <a href="{{ route('service.hub') }}" class="nav-link nav-service-toggle dropdown-toggle {{ $serviceActive ? 'active-nav' : '' }}" data-toggle="dropdown">
                         <i class="fa fa-th-large d-lg-none mr-1"></i>
-                        <span>Dịch vụ</span>
+                        <span>{{ __('Dịch vụ') }}</span>
                         <span class="nav-service-caret" aria-hidden="true">
                             <i class="fa fa-angle-down"></i>
                         </span>
@@ -1039,11 +1046,11 @@
                     <div class="dropdown-menu nav-service-menu">
                         <a href="{{ route('hotel') }}"
                            class="dropdown-item {{ request()->is('khach-san.html') || request()->is('khach-san/*') ? 'active-service' : '' }}">
-                            <i class="fa fa-building"></i> Khách sạn
+                            <i class="fa fa-building"></i> {{ __('Khách sạn') }}
                         </a>
                         <a href="{{ route('car.rental') }}"
                            class="dropdown-item {{ request()->is('thue-xe.html') || request()->is('thue-xe/*') ? 'active-service' : '' }}">
-                            <i class="fa fa-car"></i> Thuê xe
+                            <i class="fa fa-car"></i> {{ __('Thuê xe') }}
                         </a>
                     </div>
                 </li>
@@ -1051,14 +1058,14 @@
                 <li class="nav-item">
                     <a href="{{ route('articles.index') }}"
                         class="nav-link {{ request()->is('tin-tuc.html') || request()->is('tin-tuc/*') ? 'active-nav' : '' }}">
-                        <i class="fa fa-newspaper-o d-lg-none mr-1"></i>Tin tức
+                        <i class="fa fa-newspaper-o d-lg-none mr-1"></i>{{ __('Tin tức') }}
                     </a>
                 </li>
 
                 <li class="nav-item dropdown">
                     <a href="#" class="nav-link nav-service-toggle dropdown-toggle {{ $experienceArticleActive ? 'active-nav' : '' }}" data-toggle="dropdown">
                         <i class="fa fa-lightbulb-o d-lg-none mr-1"></i>
-                        <span>Cẩm nang</span>
+                        <span>{{ __('Cẩm nang') }}</span>
                         <span class="nav-service-caret" aria-hidden="true">
                             <i class="fa fa-angle-down"></i>
                         </span>
@@ -1066,11 +1073,11 @@
                     <div class="dropdown-menu nav-service-menu">
                         <a href="{{ route('articles.category', 'kinh-nghiem-du-lich') }}"
                            class="dropdown-item {{ request()->is('kinh-nghiem/kinh-nghiem-du-lich.html') ? 'active-service' : '' }}">
-                            <i class="fa fa-map-o"></i> Kinh nghiệm Du lịch
+                            <i class="fa fa-map-o"></i> {{ __('Kinh nghiệm Du lịch') }}
                         </a>
                         <a href="{{ route('articles.category', 'dac-san') }}"
                            class="dropdown-item {{ request()->is('kinh-nghiem/dac-san.html') ? 'active-service' : '' }}">
-                            <i class="fa fa-cutlery"></i> Đặc sản địa phương
+                            <i class="fa fa-cutlery"></i> {{ __('Đặc sản địa phương') }}
                         </a>
                     </div>
                 </li>
@@ -1082,7 +1089,7 @@
                 @if (Auth::guard('users')->check())
                     @php $user = Auth::guard('users')->user(); @endphp
                     <li class="nav-item dropdown nav-notify nav-auth-item">
-                        <a href="#" class="nav-notify-toggle" data-toggle="dropdown" title="Thông báo">
+                        <a href="#" class="nav-notify-toggle" data-toggle="dropdown" title="{{ __('Thông báo') }}">
                             <i class="fa fa-bell-o"></i>
                             @if(($userUnreadNotifications ?? 0) > 0)
                                 <span
@@ -1091,12 +1098,12 @@
                         </a>
                         <div class="dropdown-menu dropdown-menu-right nav-notify-menu">
                             <div class="nav-notify-head">
-                                <span>Thông báo</span>
+                                <span>{{ __('Thông báo') }}</span>
                                 @if(($userUnreadNotifications ?? 0) > 0)
                                     <form method="POST" action="{{ route('page.notifications.read') }}" style="margin:0;">
                                         @csrf
                                         <input type="hidden" name="redirect_to" value="{{ url()->current() }}">
-                                        <button type="submit">Đã đọc tất cả</button>
+                                        <button type="submit">{{ __('Đã đọc tất cả') }}</button>
                                     </form>
                                 @endif
                             </div>
@@ -1112,8 +1119,8 @@
                                         class="nav-notify-item {{ $notification->read_at ? '' : 'is-unread' }}">
                                         <i class="fa fa-calendar-check-o"></i>
                                         <span>
-                                            <strong>{{ $notification->title }}</strong>
-                                            <small>{{ $notification->message }}</small>
+                                            <strong>{{ __($notification->title) }}</strong>
+                                            <small>{{ $notification->localizedMessage() }}</small>
                                             <em>{{ $notification->created_at->diffForHumans() }}</em>
                                         </span>
                                     </button>
@@ -1122,7 +1129,7 @@
                             @empty
                                 <div class="nav-notify-empty">
                                     <i class="fa fa-bell-o"></i>
-                                    <div>Chưa có thông báo mới</div>
+                                    <div>{{ __('Chưa có thông báo mới') }}</div>
                                 </div>
                             @endforelse
                         </div>
@@ -1141,23 +1148,23 @@
                     </li>
                     <li class="nav-item nav-auth-item">
                         <form method="POST" action="{{ route('page.user.logout') }}"
-                            onsubmit="return confirm('Bạn có chắc muốn đăng xuất?')" style="margin:0;">
+                            onsubmit="return confirm({{ \Illuminate\Support\Js::from(__('Bạn có chắc muốn đăng xuất?')) }})" style="margin:0;">
                             @csrf
-                            <button type="submit" class="btn-nav-logout" title="Đăng xuất">
+                            <button type="submit" class="btn-nav-logout" title="{{ __('Đăng xuất') }}">
                                 <i class="fa fa-sign-out logout-icon"></i>
-                                Đăng xuất
+                                {{ __('Đăng xuất') }}
                             </button>
                         </form>
                     </li>
                 @else
                     <li class="nav-item nav-auth-item">
                         <a href="{{ route('page.user.account') }}" class="btn-nav-login">
-                            <i class="fa fa-sign-in"></i> Đăng nhập
+                            <i class="fa fa-sign-in"></i> {{ __('Đăng nhập') }}
                         </a>
                     </li>
                     <li class="nav-item nav-auth-item">
                         <a href="{{ route('user.register') }}" class="btn-nav-reg">
-                            <i class="fa fa-user-plus"></i> Đăng ký
+                            <i class="fa fa-user-plus"></i> {{ __('Đăng ký') }}
                         </a>
                     </li>
                 @endif

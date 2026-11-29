@@ -1,5 +1,5 @@
 @extends('page.layouts.page')
-@section('title', $hotel->h_name . ' | Miu Travel')
+@section('title', public_content($hotel->h_name) . ' | Miu Travel')
 @section('style')
 <style>
 /* ══════════════════════════════════════════
@@ -366,19 +366,19 @@
 @stop
 @section('seo')
 @php
-    $hotelSeoDescription = the_excerpt(strip_tags($hotel->h_description ?: $hotel->h_content ?: $hotel->h_name), 155);
+    $hotelSeoDescription = the_excerpt(strip_tags(public_content($hotel->h_description) ?: public_content($hotel->h_content) ?: public_content($hotel->h_name)), 155);
     $hotelSeoImage = $hotel->h_image ? asset(pare_url_file($hotel->h_image)) : asset('admin/dist/img/no-image.png');
     $hotelSeoUrl = route('hotel.detail', ['id' => $hotel->id, 'slug' => safeTitle($hotel->h_name)]);
     $hotelSchema = [
         '@context' => 'https://schema.org',
         '@type' => 'Hotel',
-        'name' => $hotel->h_name,
+        'name' => public_content($hotel->h_name),
         'description' => $hotelSeoDescription,
         'image' => $hotelSeoImage,
         'url' => $hotelSeoUrl,
         'address' => [
             '@type' => 'PostalAddress',
-            'streetAddress' => $hotel->h_address,
+            'streetAddress' => public_content($hotel->h_address),
         ],
     ];
 
@@ -393,7 +393,7 @@
 <meta name="description" content="{{ $hotelSeoDescription }}">
 <link rel="canonical" href="{{ $hotelSeoUrl }}">
 <meta property="og:type" content="place">
-<meta property="og:title" content="{{ $hotel->h_name }} | Miu Travel">
+<meta property="og:title" content="{{ public_content($hotel->h_name) }} | Miu Travel">
 <meta property="og:description" content="{{ $hotelSeoDescription }}">
 <meta property="og:image" content="{{ $hotelSeoImage }}">
 <meta property="og:url" content="{{ $hotelSeoUrl }}">
@@ -409,14 +409,14 @@
     <div class="container">
         <div class="hero-inner">
             <ul class="hd-breadcrumb">
-                <li><a href="{{ route('page.home') }}">Trang chủ <i class="fa fa-chevron-right"></i></a></li>
-                <li><a href="{{ route('hotel') }}">Khách sạn <i class="fa fa-chevron-right"></i></a></li>
-                <li>{{ the_excerpt($hotel->h_name, 50) }}</li>
+                <li><a href="{{ route('page.home') }}">{{ __('Trang chủ') }} <i class="fa fa-chevron-right"></i></a></li>
+                <li><a href="{{ route('hotel') }}">{{ __('Khách sạn') }} <i class="fa fa-chevron-right"></i></a></li>
+                <li>{{ the_excerpt(public_content($hotel->h_name), 50) }}</li>
             </ul>
-            <h1 class="hotel-detail-title">{{ $hotel->h_name }}</h1>
-            @if($hotel->h_address)
+            <h1 class="hotel-detail-title">{{ public_content($hotel->h_name) }}</h1>
+            @if(public_content($hotel->h_address))
                 <p class="hotel-detail-location">
-                    <i class="fa fa-map-marker"></i> {{ $hotel->h_address }}
+                    <i class="fa fa-map-marker"></i> {{ public_content($hotel->h_address) }}
                 </p>
             @endif
         </div>
@@ -445,12 +445,12 @@
                         <div class="hd-gallery__main">
                             <img id="hd-main-img"
                                  src="{{ $mainImage }}"
-                                 alt="{{ $hotel->h_name }}"
+                                 alt="{{ public_content($hotel->h_name) }}"
                                  class="js-public-gallery"
                                  data-public-images='@json($allImageUrls)'
                                  data-public-index="0"
-                                 data-public-title="{{ $hotel->h_name }}"
-                                 title="Bấm để xem ảnh lớn">
+                                 data-public-title="{{ public_content($hotel->h_name) }}"
+                                 title="{{ __('Bấm để xem ảnh lớn') }}">
                             <div class="hd-gallery__nav">
                                 <button class="hd-gallery__nav-btn" onclick="hdGalleryPrev()">&#8249;</button>
                                 <button class="hd-gallery__nav-btn" onclick="hdGalleryNext()">&#8250;</button>
@@ -490,43 +490,43 @@
                     </script>
                 @else
                     <img src="{{ $mainImage }}"
-                         alt="{{ $hotel->h_name }}"
+                         alt="{{ public_content($hotel->h_name) }}"
                          class="hd-single-img js-public-gallery"
                          data-public-images='@json($allImageUrls)'
                          data-public-index="0"
-                         data-public-title="{{ $hotel->h_name }}"
-                         title="Bấm để xem ảnh lớn">
+                         data-public-title="{{ public_content($hotel->h_name) }}"
+                         title="{{ __('Bấm để xem ảnh lớn') }}">
                 @endif
 
                 {{-- Thông tin liên hệ --}}
                 <div class="hd-section-card">
                     <div class="hd-section-title">
                         <div class="icon-badge"><i class="fa fa-info"></i></div>
-                        Thông tin liên hệ
+                        {{ __('Thông tin liên hệ') }}
                     </div>
                     <ul class="hd-info-list">
                         <li class="hd-info-item">
                             <div class="hd-info-item__icon"><i class="fa fa-building"></i></div>
                             <div>
-                                <div class="hd-info-item__label">Loại hình lưu trú</div>
-                                <div class="hd-info-item__value">{{ \App\Models\Hotel::ACCOMMODATION_TYPES[$hotel->h_accommodation_type] ?? 'Khách sạn' }}</div>
+                                <div class="hd-info-item__label">{{ __('Loại hình lưu trú') }}</div>
+                                <div class="hd-info-item__value">{{ __(\App\Models\Hotel::ACCOMMODATION_TYPES[$hotel->h_accommodation_type] ?? __('Khách sạn')) }}</div>
                             </div>
                         </li>
                         @if($hotel->h_star_rating)
                         <li class="hd-info-item">
                             <div class="hd-info-item__icon"><i class="fa fa-star"></i></div>
                             <div>
-                                <div class="hd-info-item__label">Hạng khách sạn</div>
-                                <div class="hd-info-item__value hd-official-stars" aria-label="{{ $hotel->h_star_rating }} sao">{{ str_repeat('★', $hotel->h_star_rating) }}</div>
+                                <div class="hd-info-item__label">{{ __('Hạng khách sạn') }}</div>
+                                <div class="hd-info-item__value hd-official-stars" aria-label="{{ __(':value1 sao', ['value1' => $hotel->h_star_rating]) }}">{{ str_repeat('★', $hotel->h_star_rating) }}</div>
                             </div>
                         </li>
                         @endif
-                        @if($hotel->h_address)
+                        @if(public_content($hotel->h_address))
                         <li class="hd-info-item">
                             <div class="hd-info-item__icon"><i class="fa fa-map-marker"></i></div>
                             <div>
-                                <div class="hd-info-item__label">Địa chỉ</div>
-                                <div class="hd-info-item__value">{{ $hotel->h_address }}</div>
+                                <div class="hd-info-item__label">{{ __('Địa chỉ') }}</div>
+                                <div class="hd-info-item__value">{{ public_content($hotel->h_address) }}</div>
                             </div>
                         </li>
                         @endif
@@ -534,7 +534,7 @@
                         <li class="hd-info-item">
                             <div class="hd-info-item__icon"><i class="fa fa-phone"></i></div>
                             <div>
-                                <div class="hd-info-item__label">Điện thoại</div>
+                                <div class="hd-info-item__label">{{ __('Điện thoại') }}</div>
                                 <div class="hd-info-item__value">{{ $hotel->h_phone }}</div>
                             </div>
                         </li>
@@ -546,15 +546,15 @@
                 <div class="hd-section-card">
                     <div class="hd-section-title">
                         <div class="icon-badge"><i class="fa fa-check"></i></div>
-                        Thông tin lưu trú đã xác minh
+                        {{ __('Thông tin lưu trú đã xác minh') }}
                     </div>
                     @if(!empty($hotel->h_amenities))
                         <div class="hd-feature-block">
-                            <h3>Tiện nghi và đặc điểm</h3>
+                            <h3>{{ __('Tiện nghi và đặc điểm') }}</h3>
                             <div class="hd-feature-tags">
                                 @foreach($hotel->h_amenities as $amenity)
                                     @if(isset(\App\Models\Hotel::AMENITIES[$amenity]))
-                                        <span class="hd-feature-tag"><i class="fa fa-check-circle"></i>{{ \App\Models\Hotel::AMENITIES[$amenity] }}</span>
+                                        <span class="hd-feature-tag"><i class="fa fa-check-circle"></i>{{ __(\App\Models\Hotel::AMENITIES[$amenity]) }}</span>
                                     @endif
                                 @endforeach
                             </div>
@@ -562,11 +562,11 @@
                     @endif
                     @if(!empty($hotel->h_suitable_for))
                         <div class="hd-feature-block">
-                            <h3>Phù hợp với</h3>
+                            <h3>{{ __('Phù hợp với') }}</h3>
                             <div class="hd-feature-tags">
                                 @foreach($hotel->h_suitable_for as $group)
                                     @if(isset(\App\Models\Hotel::SUITABLE_FOR[$group]))
-                                        <span class="hd-feature-tag"><i class="fa fa-users"></i>{{ \App\Models\Hotel::SUITABLE_FOR[$group] }}</span>
+                                        <span class="hd-feature-tag"><i class="fa fa-users"></i>{{ __(\App\Models\Hotel::SUITABLE_FOR[$group]) }}</span>
                                     @endif
                                 @endforeach
                             </div>
@@ -576,13 +576,13 @@
                 @endif
 
                 {{-- Nội dung --}}
-                @if($hotel->h_content || $hotel->h_description)
+                @if(public_content($hotel->h_content) || public_content($hotel->h_description))
                 <div class="hd-section-card">
                     <div class="hd-section-title">
                         <div class="icon-badge"><i class="fa fa-file-text-o"></i></div>
-                        Thông tin khách sạn
+                        {{ __('Thông tin khách sạn') }}
                     </div>
-                    <div class="hd-content-body">{!! $hotel->h_content ?: $hotel->h_description !!}</div>
+                    <div class="hd-content-body">{!! public_content($hotel->h_content) ?: public_content($hotel->h_description) !!}</div>
                 </div>
                 @endif
 
@@ -590,14 +590,14 @@
                 <div class="hd-section-card">
                     <div class="hd-section-title">
                         <div class="icon-badge"><i class="fa fa-map-marker"></i></div>
-                        Bản đồ khu vực
+                        {{ __('Bản đồ khu vực') }}
                     </div>
                     <iframe
                         class="hd-map-frame"
                         loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade"
                         src="https://www.google.com/maps?q={{ urlencode($mapQuery) }}&output=embed"
-                        title="Bản đồ {{ $hotel->h_name }}"></iframe>
+                        title="{{ __('Bản đồ :value1', ['value1' => (public_content($hotel->h_name))]) }}"></iframe>
                 </div>
                 @endif
 
@@ -605,9 +605,9 @@
                 <div class="hd-section-card">
                     <h3 class="hd-comments-title">
                         <i class="fa fa-comments" style="color:var(--primary);margin-right:8px;"></i>
-                        Đánh giá & Bình luận
+                        {{ __('Đánh giá & Bình luận') }}
                         @if($hotel->comments->count() > 0)
-                            <span style="font-size:13px;font-weight:500;color:#94a3b8;margin-left:8px;">({{ $hotel->comments->count() }} bình luận)</span>
+                            <span style="font-size:13px;font-weight:500;color:#94a3b8;margin-left:8px;">{{ __('(:value1 bình luận)', ['value1' => ($hotel->comments->count())]) }}</span>
                         @endif
                     </h3>
 
@@ -619,7 +619,7 @@
                         @else
                             <div style="text-align:center;padding:32px 0;color:#94a3b8;">
                                 <i class="fa fa-comment-o" style="font-size:2.5rem;opacity:.3;display:block;margin-bottom:10px;"></i>
-                                <p style="margin:0;">Chưa có bình luận nào. Hãy là người đầu tiên!</p>
+                                <p style="margin:0;">{{ __('Chưa có bình luận nào. Hãy là người đầu tiên!') }}</p>
                             </div>
                         @endif
                     </ul>
@@ -628,42 +628,42 @@
                         <form action="#" class="hd-comment-form" enctype="multipart/form-data">
                             <label for="hd-comment-msg">
                                 <i class="fa fa-pencil" style="color:var(--primary);"></i>
-                                Viết bình luận của bạn
+                                {{ __('Viết bình luận của bạn') }}
                             </label>
                             <div class="hd-rating-row">
-                                <span style="font-size:13px;font-weight:700;color:#64748b;text-transform:uppercase;">Điểm sao</span>
-                                <div class="hd-rating-stars" aria-label="Chọn điểm đánh giá">
+                                <span style="font-size:13px;font-weight:700;color:#64748b;text-transform:uppercase;">{{ __('Điểm sao') }}</span>
+                                <div class="hd-rating-stars" aria-label="{{ __('Chọn điểm đánh giá') }}">
                                     @for($star = 5; $star >= 1; $star--)
                                         <input type="radio" id="hotel-rating-{{ $star }}" name="rating" value="{{ $star }}" {{ $star === 5 ? 'checked' : '' }}>
                                         <label for="hotel-rating-{{ $star }}"><i class="fa fa-star"></i></label>
                                     @endfor
                                 </div>
                             </div>
-                            <textarea id="hd-comment-msg" name="message" rows="4" placeholder="Chia sẻ trải nghiệm của bạn về khách sạn này..."></textarea>
+                            <textarea id="hd-comment-msg" name="message" rows="4" placeholder="{{ __('Chia sẻ trải nghiệm của bạn về khách sạn này...') }}"></textarea>
                             <div class="comment-checkin-box" style="margin-top:12px;">
                                 <label class="comment-checkin-label" for="hotel_checkin_images">
                                     <i class="fa fa-camera"></i>
-                                    Thêm ảnh thực tế
+                                    {{ __('Thêm ảnh thực tế') }}
                                     <input type="file" id="hotel_checkin_images" name="checkin_images[]" accept="image/jpeg,image/png,image/webp" multiple>
                                 </label>
-                                <span class="comment-checkin-hint">Tối đa 5 ảnh, mỗi ảnh không quá 5MB.</span>
+                                <span class="comment-checkin-hint">{{ __('Tối đa 5 ảnh, mỗi ảnh không quá 5MB.') }}</span>
                                 <div class="comment-image-preview"></div>
                             </div>
                             <span class="text-errors-comment" style="display:none;color:#ef4444;font-size:13px;margin:6px 0 0;display:block;">
-                                Vui lòng nhập nội dung bình luận!
+                                {{ __('Vui lòng nhập nội dung bình luận!') }}
                             </span>
                             <div style="margin-top:14px;">
                                 <button type="button" class="hd-comment-btn btn-comment" hotel_id="{{ $hotel->id }}">
-                                    <i class="fa fa-paper-plane-o"></i> Gửi bình luận
+                                    <i class="fa fa-paper-plane-o"></i> {{ __('Gửi bình luận') }}
                                 </button>
                             </div>
                         </form>
                     @else
                         <div style="text-align:center;padding:24px;background:#f8fafc;border-radius:14px;border:1.5px dashed #e2e8f0;">
                             <i class="fa fa-lock" style="font-size:1.8rem;color:#cbd5e1;display:block;margin-bottom:10px;"></i>
-                            <p style="color:#64748b;font-size:14px;margin:0 0 14px;">Bạn cần đăng nhập để bình luận</p>
+                            <p style="color:#64748b;font-size:14px;margin:0 0 14px;">{{ __('Bạn cần đăng nhập để bình luận') }}</p>
                             <a href="{{ route('page.user.account') }}" class="hd-cta-primary" style="width:auto;padding:10px 28px;display:inline-flex;">
-                                <i class="fa fa-sign-in"></i> Đăng nhập ngay
+                                <i class="fa fa-sign-in"></i> {{ __('Đăng nhập ngay') }}
                             </a>
                         </div>
                     @endif
@@ -678,46 +678,46 @@
                 <div class="hd-booking-card">
                     <div class="hd-booking-card__header">
                         <div class="hd-contact-icon"><i class="fa fa-phone"></i></div>
-                        <div class="hd-contact-eyebrow">Liên hệ trực tiếp</div>
-                        <h2 class="hd-contact-title">Đặt phòng với khách sạn</h2>
-                        <p class="hd-contact-copy">Lễ tân khách sạn sẽ xác nhận giá, phòng trống và chính sách lưu trú.</p>
+                        <div class="hd-contact-eyebrow">{{ __('Liên hệ trực tiếp') }}</div>
+                        <h2 class="hd-contact-title">{{ __('Đặt phòng với khách sạn') }}</h2>
+                        <p class="hd-contact-copy">{{ __('Lễ tân khách sạn sẽ xác nhận giá, phòng trống và chính sách lưu trú.') }}</p>
                     </div>
                     <div class="hd-booking-card__body">
 
                         @if($stayContext['check_in'] && $stayContext['check_out'])
                             <div class="hd-stay-request">
-                                <div class="hd-stay-request__title"><i class="fa fa-calendar"></i> Nhu cầu lưu trú của bạn</div>
+                                <div class="hd-stay-request__title"><i class="fa fa-calendar"></i> {{ __('Nhu cầu lưu trú của bạn') }}</div>
                                 <div class="hd-stay-request__grid">
-                                    <div class="hd-stay-request__item">Nhận phòng<strong>{{ \Carbon\Carbon::parse($stayContext['check_in'])->format('d/m/Y') }}</strong></div>
-                                    <div class="hd-stay-request__item">Trả phòng<strong>{{ \Carbon\Carbon::parse($stayContext['check_out'])->format('d/m/Y') }}</strong></div>
-                                    <div class="hd-stay-request__item">Số khách<strong>{{ $stayContext['adults'] }} người lớn{{ $stayContext['children'] ? ', '.$stayContext['children'].' trẻ em' : '' }}</strong></div>
-                                    <div class="hd-stay-request__item">Số phòng<strong>{{ $stayContext['rooms'] }} phòng</strong></div>
+                                    <div class="hd-stay-request__item">{{ __('Nhận phòng') }}<strong>{{ \Carbon\Carbon::parse($stayContext['check_in'])->format('d/m/Y') }}</strong></div>
+                                    <div class="hd-stay-request__item">{{ __('Trả phòng') }}<strong>{{ \Carbon\Carbon::parse($stayContext['check_out'])->format('d/m/Y') }}</strong></div>
+                                    <div class="hd-stay-request__item">{{ __('Số khách') }}<strong>{{ __(':value1 người lớn:value2', ['value1' => ($stayContext['adults']), 'value2' => ($stayContext['children'] ? ', '.$stayContext['children'].(' ' . __('trẻ em') . '') : '')]) }}</strong></div>
+                                    <div class="hd-stay-request__item">{{ __('Số phòng') }}<strong>{{ __(':value1 phòng', ['value1' => ($stayContext['rooms'])]) }}</strong></div>
                                 </div>
                             </div>
                         @endif
 
                         <ul class="hd-quick-info">
-                            @if($hotel->h_address)
+                            @if(public_content($hotel->h_address))
                             <li>
                                 <i class="fa fa-map-marker"></i>
-                                <div><span style="color:#94a3b8;font-size:12px;">Địa chỉ</span><br><strong>{{ $hotel->h_address }}</strong></div>
+                                <div><span style="color:#94a3b8;font-size:12px;">{{ __('Địa chỉ') }}</span><br><strong>{{ public_content($hotel->h_address) }}</strong></div>
                             </li>
                             @endif
                             @if($hotel->h_phone)
                             <li>
                                 <i class="fa fa-phone"></i>
-                                <div><span style="color:#94a3b8;font-size:12px;">Số lễ tân</span><br><strong>{{ $hotel->h_phone }}</strong></div>
+                                <div><span style="color:#94a3b8;font-size:12px;">{{ __('Số lễ tân') }}</span><br><strong>{{ $hotel->h_phone }}</strong></div>
                             </li>
                             @endif
                         </ul>
 
                         @if($hotel->h_phone && $hotel->phone_href)
                             <a href="tel:{{ $hotel->phone_href }}" class="hd-cta-primary">
-                                <i class="fa fa-phone"></i> Gọi trực tiếp lễ tân
+                                <i class="fa fa-phone"></i> {{ __('Gọi trực tiếp lễ tân') }}
                             </a>
                         @else
                             <div class="hd-phone-unavailable">
-                                <i class="fa fa-info-circle"></i> Số điện thoại đang được cập nhật
+                                <i class="fa fa-info-circle"></i> {{ __('Số điện thoại đang được cập nhật') }}
                             </div>
                         @endif
                     </div>
@@ -727,7 +727,7 @@
                 @if ($hotels->count() > 0)
                 <div class="hd-related-card">
                     <div class="hd-related-card__header">
-                        <i class="fa fa-building"></i> Nơi lưu trú khác
+                        <i class="fa fa-building"></i> {{ __('Nơi lưu trú khác') }}
                     </div>
                     <div class="hd-related-card__body">
                         @php $itemHotel = 'item-related-tour' @endphp

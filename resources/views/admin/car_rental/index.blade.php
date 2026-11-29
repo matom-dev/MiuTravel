@@ -29,14 +29,14 @@
                 <div class="card-header bg-white border-bottom d-flex align-items-center justify-content-between py-3">
                     <h5 class="card-title font-weight-bold text-muted mb-0"><i class="fas fa-car-side mr-1"></i> Quản lý dịch vụ thuê xe</h5>
                     @if($canCreateCarRental)
-                    <a href="{{ route('car.rental.create') }}" class="btn btn-primary font-weight-bold shadow-sm ml-auto">
+                    <a data-admin-drawer data-drawer-title="Thêm dịch vụ thuê xe" href="{{ route('car.rental.create') }}" class="btn btn-primary font-weight-bold shadow-sm ml-auto">
                         <i class="fas fa-plus-circle mr-1"></i> Thêm mới
                     </a>
                     @endif
                 </div>
                 <div class="card-body p-0">
                     <div class="table-responsive">
-                        <table class="table table-hover align-middle mb-0">
+                        <table class="table table-hover align-middle mb-0 admin-record-table">
                             <thead>
                                 <tr>
                                     <th width="5%" class="text-center">STT</th>
@@ -58,7 +58,7 @@
                                                 <span class="text-muted small"><i class="fas fa-map-marker-alt mr-1"></i>{{ optional($carRental->location)->l_name ?: 'Chưa chọn địa điểm' }}</span>
                                             </td>
                                             <td>
-                                                <div class="p-1 border rounded bg-light d-flex align-items-center justify-content-center" style="width:170px;height:120px;overflow:hidden;">
+                                                <div class="admin-list-image p-1 border rounded bg-light d-flex align-items-center justify-content-center" style="width:170px;height:120px;overflow:hidden;">
                                                     @if($carRental->cr_image)
                                                         <img src="{{ asset(pare_url_file($carRental->cr_image)) }}" alt="{{ $carRental->cr_name }}" class="img-fluid rounded" style="max-width:100%;max-height:100%;object-fit:contain;">
                                                     @else
@@ -67,13 +67,12 @@
                                                 </div>
                                             </td>
                                             <td>
-                                                <div class="small">
-                                                    <div class="mb-1"><strong><i class="fas fa-car text-muted mr-1"></i>Loại xe:</strong> <span class="text-secondary">{{ $carRental->vehicle_type_label }}</span></div>
-                                                    <div class="mb-1"><strong><i class="far fa-id-card text-muted mr-1"></i>Hình thức:</strong> <span class="text-secondary">{{ $carRental->driver_option_label }}</span></div>
-                                                    <div class="mb-1"><strong><i class="fas fa-users text-muted mr-1"></i>Số chỗ:</strong> <span class="text-secondary">{{ $carRental->cr_number_seats ?: 'Đang cập nhật' }}</span></div>
-                                                    <div class="mb-1"><strong><i class="fas fa-phone-alt text-muted mr-1"></i>Điện thoại:</strong> <span class="text-secondary">{{ $carRental->cr_phone ?: 'Đang cập nhật' }}</span></div>
-                                                    <div><strong><i class="fas fa-map-pin text-muted mr-1"></i>Điểm nhận:</strong> <span class="text-secondary">{{ $carRental->cr_address ?: 'Đang cập nhật' }}</span></div>
-                                                </div>
+                                                <strong>{{ $carRental->vehicle_type_label }} · {{ $carRental->cr_number_seats ?: '—' }} chỗ</strong>
+                                                <details class="admin-inline-details"><summary>Xem chi tiết</summary><div>
+                                                    <p class="mb-1">Hình thức: {{ $carRental->driver_option_label }}</p>
+                                                    <p class="mb-1">Điện thoại: {{ $carRental->cr_phone ?: 'Chưa cập nhật' }}</p>
+                                                    <p class="mb-0">Điểm nhận: {{ $carRental->cr_address ?: 'Chưa cập nhật' }}</p>
+                                                </div></details>
                                             </td>
                                             <td class="text-center">
                                                 @if($carRental->cr_status == 1)
@@ -90,7 +89,7 @@
                                                     </button>
                                                     <div class="dropdown-menu dropdown-menu-right">
                                                         @if($canEditCarRental)
-                                                        <a class="dropdown-item text-primary" href="{{ route('car.rental.update', $carRental->id) }}">
+                                                        <a data-admin-drawer data-drawer-title="Chỉnh sửa thông tin" class="dropdown-item text-primary" href="{{ route('car.rental.update', $carRental->id) }}">
                                                             <i class="fas fa-edit mr-1"></i> Chỉnh sửa
                                                         </a>
                                                         @endif

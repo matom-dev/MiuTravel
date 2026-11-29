@@ -1,5 +1,5 @@
 @extends('page.layouts.page')
-@section('title', 'Quên mật khẩu | Miu Travel')
+@section('title', __('Quên mật khẩu | Miu Travel'))
 @section('style')
 <style>
 .pw-wrap {
@@ -123,10 +123,10 @@
         <div class="row no-gutters slider-text align-items-end justify-content-start" style="min-height:200px;padding-bottom:30px;">
             <div class="col-md-9 ftco-animate pb-5 text-left">
                 <p class="breadcrumbs">
-                    <span class="mr-2"><a href="{{ route('page.home') }}">Trang chủ <i class="fa fa-chevron-right"></i></a></span>
-                    <span>Quên mật khẩu <i class="fa fa-chevron-right"></i></span>
+                    <span class="mr-2"><a href="{{ route('page.home') }}">{{ __('Trang chủ') }} <i class="fa fa-chevron-right"></i></a></span>
+                    <span>{{ __('Quên mật khẩu') }} <i class="fa fa-chevron-right"></i></span>
                 </p>
-                <h1 class="mb-0 bread">Quên mật khẩu</h1>
+                <h1 class="mb-0 bread">{{ __('Quên mật khẩu') }}</h1>
             </div>
         </div>
     </div>
@@ -136,8 +136,8 @@
     <div class="container">
         <div class="pw-card">
             <div class="pw-head">
-                <h2>Khôi phục mật khẩu</h2>
-                <p>Nhập email tài khoản, Miu Travel sẽ gửi liên kết đặt lại mật khẩu cho bạn.</p>
+                <h2>{{ __('Khôi phục mật khẩu') }}</h2>
+                <p>{{ __('Nhập email tài khoản, Miu Travel sẽ gửi liên kết đặt lại mật khẩu cho bạn.') }}</p>
             </div>
             <div class="pw-body">
                 @if (session('status'))
@@ -150,7 +150,7 @@
                 <form method="POST" action="{{ route('page.user.password.email') }}">
                     @csrf
                     <div class="pw-field">
-                        <label for="pw-email">Địa chỉ Email <sup>*</sup></label>
+                        <label for="pw-email">{{ __('Địa chỉ Email') }} <sup>*</sup></label>
                         <div class="pw-input">
                             <i class="fa fa-envelope"></i>
                             <input
@@ -166,17 +166,17 @@
                             >
                         </div>
                         @error('email')
-                            <div class="pw-err"><i class="fa fa-times-circle"></i> {{ $message }}</div>
+                            <div class="pw-err"><i class="fa fa-times-circle"></i> {{ __($message) }}</div>
                         @enderror
                     </div>
 
                     <button type="submit" class="pw-submit">
-                        <i class="fa fa-paper-plane"></i> Gửi link đặt lại mật khẩu
+                        <i class="fa fa-paper-plane"></i> {{ __('Gửi link đặt lại mật khẩu') }}
                     </button>
                 </form>
 
                 <div class="pw-back">
-                    <a href="{{ route('page.user.account') }}"><i class="fa fa-arrow-left"></i> Quay lại đăng nhập</a>
+                    <a href="{{ route('page.user.account') }}"><i class="fa fa-arrow-left"></i> {{ __('Quay lại đăng nhập') }}</a>
                 </div>
             </div>
         </div>

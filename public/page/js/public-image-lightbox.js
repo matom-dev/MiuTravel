@@ -3,7 +3,7 @@
 
     var images = [];
     var index = 0;
-    var title = 'Xem ảnh';
+    var title = window.miuT('Xem ảnh');
 
     function ensureLightbox() {
         if ($('#public-image-lightbox').length) {
@@ -57,7 +57,7 @@
         images.forEach(function (src, thumbIndex) {
             $('<button type="button" class="public-image-lightbox__thumb"></button>')
                 .toggleClass('is-active', thumbIndex === index)
-                .append($('<img>').attr('src', src).attr('alt', 'Ảnh ' + (thumbIndex + 1)))
+                .append($('<img>').attr('src', src).attr('alt', window.miuT('Ảnh ') + (thumbIndex + 1)))
                 .on('click', function () {
                     index = thumbIndex;
                     render();
@@ -93,7 +93,7 @@
         }
 
         index = parseInt($(this).attr('data-public-index'), 10) || 0;
-        title = $(this).data('public-title') || $(this).attr('alt') || 'Xem ảnh';
+        title = $(this).data('public-title') || $(this).attr('alt') || window.miuT('Xem ảnh');
 
         if (!images.length) {
             return;

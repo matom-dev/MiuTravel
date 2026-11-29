@@ -12,7 +12,7 @@
 <div class="agency-page">
     <header class="agency-hero">
         <div class="d-flex justify-content-between align-items-start flex-wrap" style="gap:15px">
-            <div><small>{{ $agency->name }} · NHÂN SỰ CÔNG TY</small><h1>@yield('agency-heading')</h1><p>@yield('agency-description')</p></div>
+            <div><small>{{ $agency->name }} · ĐỐI TÁC ĐẠI LÝ</small><h1>@yield('agency-heading')</h1><p>@yield('agency-description')</p></div>
             @yield('agency-action')
         </div>
         <nav class="agency-nav" aria-label="Điều hướng đại lý">

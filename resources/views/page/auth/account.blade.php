@@ -1,5 +1,5 @@
 @extends('page.layouts.page')
-@section('title', 'Thông tin tài khoản | Miu Travel')
+@section('title', __('Thông tin tài khoản | Miu Travel'))
 @section('style')
 <style>
     /* ═══════════════════════════════════════════════
@@ -535,11 +535,11 @@
             style="min-height:200px;padding-bottom:30px;">
             <div class="col-md-9 ftco-animate pb-5 text-left">
                 <p class="breadcrumbs">
-                    <span class="mr-2"><a href="{{ route('page.home') }}">Trang chủ <i
+                    <span class="mr-2"><a href="{{ route('page.home') }}">{{ __('Trang chủ') }} <i
                                 class="fa fa-chevron-right"></i></a></span>
-                    <span>Tài khoản <i class="fa fa-chevron-right"></i></span>
+                    <span>{{ __('Tài khoản') }} <i class="fa fa-chevron-right"></i></span>
                 </p>
-                <h1 class="mb-0 bread">Thông tin tài khoản</h1>
+                <h1 class="mb-0 bread">{{ __('Thông tin tài khoản') }}</h1>
             </div>
         </div>
     </div>
@@ -558,8 +558,8 @@
                 <div class="ac-head">
                     <div class="ac-head-ic"><i class="fa fa-user"></i></div>
                     <div>
-                        <h2>Thông tin cá nhân</h2>
-                        <p>Cập nhật họ tên, email, số điện thoại và địa chỉ của bạn</p>
+                        <h2>{{ __('Thông tin cá nhân') }}</h2>
+                        <p>{{ __('Cập nhật họ tên, email, số điện thoại và địa chỉ của bạn') }}</p>
                     </div>
                 </div>
 
@@ -568,7 +568,7 @@
                     @if ($errors->any())
                         <div class="ac-alert ac-alert-err">
                             <i class="fa fa-exclamation-circle"></i>
-                            {{ $errors->first() }}
+                            {{ __($errors->first()) }}
                         </div>
                     @endif
                     @if (session('success'))
@@ -585,16 +585,16 @@
                         {{-- Avatar --}}
                         <div class="av-section">
                             <button type="button" class="av-img" id="avatarPreview" data-avatar-viewer
-                                aria-label="Xem ảnh đại diện">
+                                aria-label="{{ __('Xem ảnh đại diện') }}">
                                 <img src="{{ $user->avatar ? asset(pare_url_file($user->avatar)) : asset('page/images/user_default.png') }}"
                                     alt="Avatar" id="avatarImg">
                             </button>
                             <div class="av-info">
-                                <h4>Ảnh đại diện</h4>
-                                <p>Định dạng JPG, PNG, GIF. Dung lượng tối đa 2MB.<br>Kích thước tối ưu: 200×200 px.</p>
+                                <h4>{{ __('Ảnh đại diện') }}</h4>
+                                <p>{{ __('Định dạng JPG, PNG, GIF. Dung lượng tối đa 2MB.') }}<br>{{ __('Kích thước tối ưu: 200×200 px.') }}</p>
                                 <button type="button" class="av-btn"
                                     onclick="document.getElementById('avatarFile').click()">
-                                    <i class="fa fa-camera"></i> Thay đổi ảnh
+                                    <i class="fa fa-camera"></i> {{ __('Thay đổi ảnh') }}
                                 </button>
                                 <input type="file" id="avatarFile" name="images" class="av-file" accept="image/*"
                                     onchange="previewAvatar(event)">
@@ -602,35 +602,35 @@
                         </div>
 
                         {{-- Fields --}}
-                        <div class="ac-sec"><i class="fa fa-id-card"></i> Thông tin cá nhân</div>
+                        <div class="ac-sec"><i class="fa fa-id-card"></i> {{ __('Thông tin cá nhân') }}</div>
 
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="ac-group">
-                                    <label for="acc-name">Họ và tên <sup>*</sup></label>
+                                    <label for="acc-name">{{ __('Họ và tên') }} <sup>*</sup></label>
                                     <div class="ac-field">
                                         <i class="fa fa-user ac-ico"></i>
-                                        <input type="text" id="acc-name" name="name" placeholder="Họ và tên đầy đủ"
+                                        <input type="text" id="acc-name" name="name" placeholder="{{ __('Họ và tên đầy đủ') }}"
                                             value="{{ old('name', $user->name) }}"
                                             class="{{ $errors->has('name') ? 'err' : '' }}">
                                     </div>
                                     @if ($errors->first('name'))
-                                        <div class="ac-err"><i class="fa fa-times-circle"></i> {{ $errors->first('name') }}
+                                        <div class="ac-err"><i class="fa fa-times-circle"></i> {{ __($errors->first('name')) }}
                                         </div>
                                     @endif
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="ac-group">
-                                    <label for="acc-phone">Số điện thoại <sup>*</sup></label>
+                                    <label for="acc-phone">{{ __('Số điện thoại') }} <sup>*</sup></label>
                                     <div class="ac-field">
                                         <i class="fa fa-phone ac-ico"></i>
                                         <input type="tel" id="acc-phone" name="phone"
-                                            placeholder="Số điện thoại liên hệ" value="{{ old('phone', $user->phone) }}"
+                                            placeholder="{{ __('Số điện thoại liên hệ') }}" value="{{ old('phone', $user->phone) }}"
                                             class="{{ $errors->has('phone') ? 'err' : '' }}">
                                     </div>
                                     @if ($errors->first('phone'))
-                                        <div class="ac-err"><i class="fa fa-times-circle"></i> {{ $errors->first('phone') }}
+                                        <div class="ac-err"><i class="fa fa-times-circle"></i> {{ __($errors->first('phone')) }}
                                         </div>
                                     @endif
                                 </div>
@@ -640,28 +640,28 @@
                                     <label for="acc-email">Email <sup>*</sup></label>
                                     <div class="ac-field">
                                         <i class="fa fa-envelope ac-ico"></i>
-                                        <input type="email" id="acc-email" name="email" placeholder="Địa chỉ email"
+                                        <input type="email" id="acc-email" name="email" placeholder="{{ __('Địa chỉ email') }}"
                                             value="{{ old('email', $user->email) }}"
                                             class="{{ $errors->has('email') ? 'err' : '' }}">
                                     </div>
                                     @if ($errors->first('email'))
-                                        <div class="ac-err"><i class="fa fa-times-circle"></i> {{ $errors->first('email') }}
+                                        <div class="ac-err"><i class="fa fa-times-circle"></i> {{ __($errors->first('email')) }}
                                         </div>
                                     @endif
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="ac-group">
-                                    <label for="acc-address">Địa chỉ <sup>*</sup></label>
+                                    <label for="acc-address">{{ __('Địa chỉ') }} <sup>*</sup></label>
                                     <div class="ac-field">
                                         <i class="fa fa-map-marker ac-ico"></i>
-                                        <input type="text" id="acc-address" name="address" placeholder="Địa chỉ của bạn"
+                                        <input type="text" id="acc-address" name="address" placeholder="{{ __('Địa chỉ của bạn') }}"
                                             value="{{ old('address', $user->address) }}"
                                             class="{{ $errors->has('address') ? 'err' : '' }}">
                                     </div>
                                     @if ($errors->first('address'))
                                         <div class="ac-err"><i class="fa fa-times-circle"></i>
-                                            {{ $errors->first('address') }}
+                                            {{ __($errors->first('address')) }}
                                         </div>
                                     @endif
                                 </div>
@@ -670,10 +670,10 @@
 
                         <div class="ac-actions">
                             <button type="submit" class="ac-save" id="accSaveBtn">
-                                <i class="fa fa-save"></i> Lưu thay đổi
+                                <i class="fa fa-save"></i> {{ __('Lưu thay đổi') }}
                             </button>
                             <a href="{{ route('page.home') }}" class="ac-cancel">
-                                <i class="fa fa-times"></i> Hủy
+                                <i class="fa fa-times"></i> {{ __('Hủy') }}
                             </a>
                         </div>
 

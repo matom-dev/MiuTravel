@@ -1,5 +1,5 @@
 @extends('page.layouts.page')
-@section('title', 'Thuê xe du lịch | Miu Travel')
+@section('title', __('Thuê xe du lịch | Miu Travel'))
 @section('style')
 <style>
     .car-rental-hero {
@@ -346,11 +346,11 @@
         <div class="car-rental-hero__inner">
             <div class="car-rental-hero__copy">
                 <p class="breadcrumbs">
-                    <span class="mr-2"><a href="{{ route('page.home') }}">Trang chủ <i
+                    <span class="mr-2"><a href="{{ route('page.home') }}">{{ __('Trang chủ') }} <i
                                 class="fa fa-chevron-right"></i></a></span>
-                    <span>Thuê xe <i class="fa fa-chevron-right"></i></span>
+                    <span>{{ __('Thuê xe') }} <i class="fa fa-chevron-right"></i></span>
                 </p>
-                <h1>Thuê xe du lịch</h1>
+                <h1>{{ __('Thuê xe du lịch') }}</h1>
             </div>
         </div>
     </div>
@@ -364,24 +364,24 @@
                     <div class="car-connect-search__field">
                         <label for="car-page-key">
                             <i class="fa fa-search"></i>
-                            Tìm xe
+                            {{ __('Tìm xe') }}
                         </label>
                         <div>
                             <input type="text" id="car-page-key" name="key_car" value="{{ request('key_car') }}"
-                                placeholder="Nhập tên xe hoặc dịch vụ" autocomplete="off">
+                                placeholder="{{ __('Nhập tên xe hoặc dịch vụ') }}" autocomplete="off">
                         </div>
                     </div>
                     <div class="car-connect-search__field">
                         <label for="car-page-seats">
                             <i class="fa fa-users"></i>
-                            Số chỗ
+                            {{ __('Số chỗ') }}
                         </label>
                         <div class="car-connect-search__select">
                             <select id="car-page-seats" name="seats">
-                                <option value="">Bất kỳ</option>
+                                <option value="">{{ __('Bất kỳ') }}</option>
                                 @foreach([4, 5, 7, 16, 29, 45] as $seat)
                                     <option value="{{ $seat }}" {{ request('seats') == $seat ? 'selected' : '' }}>
-                                        {{ $seat }} chỗ
+                                        {{ __(':value1 chỗ', ['value1' => ($seat)]) }}
                                     </option>
                                 @endforeach
                             </select>
@@ -390,14 +390,14 @@
                     <div class="car-connect-search__field">
                         <label for="car-page-type">
                             <i class="fa fa-car"></i>
-                            Loại xe
+                            {{ __('Loại xe') }}
                         </label>
                         <div class="car-connect-search__select">
                             <select id="car-page-type" name="vehicle_type">
-                                <option value="">Tất cả</option>
+                                <option value="">{{ __('Tất cả') }}</option>
                                 @foreach(\App\Models\CarRental::VEHICLE_TYPES as $value => $label)
                                     <option value="{{ $value }}" {{ request('vehicle_type') === $value ? 'selected' : '' }}>
-                                        {{ $label }}
+                                        {{ __($label) }}
                                     </option>
                                 @endforeach
                             </select>
@@ -406,14 +406,14 @@
                     <div class="car-connect-search__field">
                         <label for="car-page-location">
                             <i class="fa fa-map-marker"></i>
-                            Khu vực
+                            {{ __('Khu vực') }}
                         </label>
                         <div class="car-connect-search__select">
                             <select id="car-page-location" name="location_id">
-                                <option value="">Mọi khu vực</option>
+                                <option value="">{{ __('Mọi khu vực') }}</option>
                                 @foreach($locations as $location)
                                     <option value="{{ $location->id }}" {{ (string) request('location_id') === (string) $location->id ? 'selected' : '' }}>
-                                        {{ $location->l_name }}
+                                        {{ public_content($location->l_name) }}
                                     </option>
                                 @endforeach
                             </select>
@@ -422,21 +422,21 @@
                     <div class="car-connect-search__field">
                         <label for="car-page-driver">
                             <i class="fa fa-id-card-o"></i>
-                            Hình thức
+                            {{ __('Hình thức') }}
                         </label>
                         <div class="car-connect-search__select">
                             <select id="car-page-driver" name="driver_option">
-                                <option value="">Linh hoạt</option>
+                                <option value="">{{ __('Linh hoạt') }}</option>
                                 @foreach(\App\Models\CarRental::DRIVER_OPTIONS as $value => $label)
                                     <option value="{{ $value }}" {{ request('driver_option') === $value ? 'selected' : '' }}>
-                                        {{ $label }}
+                                        {{ __($label) }}
                                     </option>
                                 @endforeach
                             </select>
                         </div>
                     </div>
-                    <button type="submit" class="car-connect-search__submit" aria-label="Tìm kiếm xe">
-                        <i class="fa fa-search"></i> Tìm xe
+                    <button type="submit" class="car-connect-search__submit" aria-label="{{ __('Tìm kiếm xe') }}">
+                        <i class="fa fa-search"></i> {{ __('Tìm xe') }}
                     </button>
                 </form>
             </div>
@@ -447,7 +447,7 @@
 <section class="car-rental-section">
     <div class="container">
         <div class="car-count-bar">
-            <div>Tìm thấy <strong>{{ $carRentals->total() }}</strong> dịch vụ thuê xe</div>
+            <div>{{ __('Tìm thấy') }} <strong>{{ $carRentals->total() }}</strong> {{ __('dịch vụ thuê xe') }}</div>
         </div>
 
         <div class="row">
@@ -467,8 +467,8 @@
                 @endphp
                 <div class="col-sm-6 col-lg-3 ftco-animate fadeInUp ftco-animated" style="margin-bottom:22px;">
                     <article class="hotel-card car-rental-card js-car-card-link" data-card-url="{{ $carDetailUrl }}"
-                        tabindex="0" role="link" aria-label="Xem xe {{ $carRental->cr_name }}">
-                        <a href="{{ $carDetailUrl }}" class="hotel-card__img" title="Xem xe {{ $carRental->cr_name }}"
+                        tabindex="0" role="link" aria-label="Xem xe {{ public_content($carRental->cr_name) }}">
+                        <a href="{{ $carDetailUrl }}" class="hotel-card__img" title="Xem xe {{ public_content($carRental->cr_name) }}"
                             style="background-image:url({{ $carImages[0] }});">
                             <div class="hotel-card__img-overlay"></div>
                             <div class="hotel-card__stars">
@@ -481,41 +481,41 @@
                         <div class="hotel-card__body">
                             <div class="hotel-card__location">
                                 <i class="fa fa-map-marker"></i>
-                                <span>{{ optional($carRental->location)->l_name ?: 'Linh hoạt' }}</span>
+                                <span>{{ optional($carRental->location)->l_name ?: __('Linh hoạt') }}</span>
                             </div>
 
                             <h3 class="hotel-card__title">
-                                <a href="{{ $carDetailUrl }}" title="{{ $carRental->cr_name }}">
-                                    {{ the_excerpt($carRental->cr_name, 70) }}
+                                <a href="{{ $carDetailUrl }}" title="{{ public_content($carRental->cr_name) }}">
+                                    {{ the_excerpt(public_content($carRental->cr_name), 70) }}
                                 </a>
                             </h3>
 
-                            @if($carRental->cr_description)
-                                <p class="hotel-card__desc">{!! the_excerpt(strip_tags($carRental->cr_description), 95) !!}</p>
+                            @if(public_content($carRental->cr_description))
+                                <p class="hotel-card__desc">{!! the_excerpt(strip_tags(public_content($carRental->cr_description)), 95) !!}</p>
                             @endif
 
                             <div class="hotel-card__amenities">
                                 <span class="hotel-card__amenity"><i class="fa fa-users"></i>
-                                    {{ $carRental->cr_number_seats ? $carRental->cr_number_seats . ' chỗ' : 'Số chỗ' }}</span>
+                                    {{ $carRental->cr_number_seats ? $carRental->cr_number_seats . (' ' . __('chỗ') . '') : __('Số chỗ') }}</span>
                                 <span class="hotel-card__amenity"><i class="fa fa-car"></i>
-                                    {{ $carRental->vehicle_type_label }}</span>
+                                    {{ __($carRental->vehicle_type_label) }}</span>
                                 <span class="hotel-card__amenity"><i class="fa fa-id-card-o"></i>
-                                    {{ $carRental->driver_option_label }}</span>
+                                    {{ __($carRental->driver_option_label) }}</span>
                                 <span class="hotel-card__amenity"><i class="fa fa-cog"></i>
-                                    {{ $carRental->cr_transmission ?: 'Hộp số' }}</span>
+                                    {{ public_content($carRental->cr_transmission) ?: __('Hộp số') }}</span>
                                 <span class="hotel-card__amenity"><i class="fa fa-tint"></i>
-                                    {{ $carRental->cr_fuel ?: 'Nhiên liệu' }}</span>
+                                    {{ public_content($carRental->cr_fuel) ?: __('Nhiên liệu') }}</span>
                             </div>
 
                             <div class="hotel-card__divider"></div>
 
                             <div class="hotel-card__footer">
                                 <div class="car-rental-contact">
-                                    <span>Báo giá</span>
-                                    <strong>Liên hệ trực tiếp</strong>
+                                    <span>{{ __('Báo giá') }}</span>
+                                    <strong>{{ __('Liên hệ trực tiếp') }}</strong>
                                 </div>
                                 <a href="{{ $carDetailUrl }}" class="hotel-card__btn">
-                                    Xem thông tin <i class="fa fa-arrow-right"></i>
+                                    {{ __('Xem thông tin') }} <i class="fa fa-arrow-right"></i>
                                 </a>
                             </div>
                         </div>
@@ -525,7 +525,7 @@
                 <div class="col-12">
                     <div class="car-empty">
                         <i class="fa fa-car" style="font-size:34px;color:#f15d30;margin-bottom:10px;display:block;"></i>
-                        Chưa có dịch vụ thuê xe nào phù hợp.
+                        {{ __('Chưa có dịch vụ thuê xe nào phù hợp.') }}
                     </div>
                 </div>
             @endforelse

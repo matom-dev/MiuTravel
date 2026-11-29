@@ -24,21 +24,21 @@
     <div class="row no-gutters">
         <div class="col-md d-flex">
             <div class="form-group p-4 border-0">
-                <label for="#">Tour</label>
+                <label for="#">{{ __('Tour') }}</label>
                 <div class="form-field">
                     <div class="icon"><span class="fa fa-search"></span></div>
-                    <input type="text" name="key_tour" value="{{ Request::get('key_tour') }}" class="form-control" placeholder="Tìm kiếm">
+                    <input type="text" name="key_tour" value="{{ Request::get('key_tour') }}" class="form-control" placeholder="{{ __('Tìm kiếm') }}">
                 </div>
             </div>
         </div>
         <div class="col-md d-flex">
             <div class="form-group p-4">
-                <label for="#">Khoảng giá</label>
+                <label for="#">{{ __('Khoảng giá') }}</label>
                 <div class="form-field">
                     <div class="select-wrap">
                         <div class="icon"><span class="fa fa-chevron-down"></span></div>
                         <select name="price" id="" class="form-control">
-                            <option value="">Chọn khoảng giá</option>
+                            <option value="">{{ __('Chọn khoảng giá') }}</option>
                             @foreach([
                                 '0-1000000' => '0->1.000.000',
                                 '1000000-2000000' => '1.000.000->2.000.000',
@@ -55,9 +55,9 @@
                                 '12000000-13000000' => '12.000.000->13.000.000',
                                 '13000000-14000000' => '13.000.000->14.000.000',
                                 '14000000-15000000' => '14.000.000->15.000.000',
-                                '15000000-100000000' => 'Trên 15.000.000',
+                                '15000000-100000000' => __('Trên 15.000.000'),
                             ] as $value => $label)
-                                <option value="{{ $value }}" {{ Request::get('price') === $value ? 'selected' : '' }}>{{ $label }}</option>
+                                <option value="{{ $value }}" {{ Request::get('price') === $value ? 'selected' : '' }}>{{ __($label) }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -66,14 +66,14 @@
         </div>
         <div class="col-md d-flex">
             <div class="form-group p-4">
-                <label for="#">Thời lượng</label>
+                <label for="#">{{ __('Thời lượng') }}</label>
                 <div class="form-field">
                     <div class="select-wrap">
                         <div class="icon"><span class="fa fa-chevron-down"></span></div>
                         <select name="duration" class="form-control">
-                            <option value="">Bất kỳ</option>
-                            @foreach(['1' => '1 ngày', '2-3' => '2-3 ngày', '4-5' => '4-5 ngày', '6+' => 'Từ 6 ngày'] as $value => $label)
-                                <option value="{{ $value }}" {{ Request::get('duration') === $value ? 'selected' : '' }}>{{ $label }}</option>
+                            <option value="">{{ __('Bất kỳ') }}</option>
+                            @foreach(['1' => __('1 ngày'), '2-3' => __('2-3 ngày'), '4-5' => __('4-5 ngày'), '6+' => __('Từ 6 ngày')] as $value => $label)
+                                <option value="{{ $value }}" {{ Request::get('duration') === $value ? 'selected' : '' }}>{{ __($label) }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -82,14 +82,14 @@
         </div>
         <div class="col-md d-flex">
             <div class="form-group p-4">
-                <label for="#">Loại tour</label>
+                <label for="#">{{ __('Loại tour') }}</label>
                 <div class="form-field">
                     <div class="select-wrap">
                         <div class="icon"><span class="fa fa-chevron-down"></span></div>
                         <select name="tour_type" class="form-control">
-                            <option value="">Tất cả</option>
+                            <option value="">{{ __('Tất cả') }}</option>
                             @foreach(($tourTypes ?? \App\Models\Tour::TOUR_TYPES) as $value => $label)
-                                <option value="{{ $value }}" {{ Request::get('tour_type') === $value ? 'selected' : '' }}>{{ $label }}</option>
+                                <option value="{{ $value }}" {{ Request::get('tour_type') === $value ? 'selected' : '' }}>{{ __($label) }}</option>
                             @endforeach
                         </select>
                     </div>

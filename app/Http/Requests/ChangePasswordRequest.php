@@ -35,10 +35,10 @@ class ChangePasswordRequest extends FormRequest
     public function messages()
     {
         return [
-            'c_password.required' => 'Vui lòng nhập mật khẩu hiện tại',
-            'password.required' => 'Vui lòng nhập vào mật khẩu mới',
-            'r_password.required' => 'Vui lòng nhập lại mật khẩu',
-            'r_password.same' => 'Mật khẩu không trùng khớp',
+            'c_password.required' => __('Vui lòng nhập mật khẩu hiện tại'),
+            'password.required' => __('Vui lòng nhập vào mật khẩu mới'),
+            'r_password.required' => __('Vui lòng nhập lại mật khẩu'),
+            'r_password.same' => __('Mật khẩu không trùng khớp'),
 
         ];
     }

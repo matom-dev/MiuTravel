@@ -9,8 +9,11 @@ use App\Http\Requests\UpdateInfoAccountRequest;
 use App\Http\Requests\ChangePasswordRequest;
 use App\Models\User;
 use App\Models\BookTour;
+use App\Models\Tour;
 use App\Services\BookingDocumentService;
 use App\Services\BookingService;
+use App\Services\PublicContentTranslator;
+use Illuminate\Validation\Rule;
 use Mail;
 
 class AccountController extends Controller
@@ -51,10 +54,10 @@ class AccountController extends Controller
 
             $user->save();
             \DB::commit();
-            return redirect()->back()->with('success', 'Cập nhật thành công.');
+            return redirect()->back()->with('success', __('Cập nhật thành công.'));
         } catch (\Exception $exception) {
             \DB::rollBack();
-            return redirect()->back()->with('error', 'Đã xảy ra lỗi không thể cập nhật tài khoản');
+            return redirect()->back()->with('error', __('Đã xảy ra lỗi không thể cập nhật tài khoản'));
         }
     }
 
@@ -73,24 +76,81 @@ class AccountController extends Controller
             $user->save();
             \DB::commit();
             Auth::guard('users')->logout();
-            return redirect()->route('page.user.account')->with('success', 'Đổi mật khẩu thành công.');
+            return redirect()->route('page.user.account')->with('success', __('Đổi mật khẩu thành công.'));
         } catch (\Exception $exception) {
             \DB::rollBack();
-            return redirect()->back()->with('error', 'Đã xảy ra lỗi không thể đổi mật khẩu');
+            return redirect()->back()->with('error', __('Đã xảy ra lỗi không thể đổi mật khẩu'));
         }
     }
 
 
 
 
-    public function myTour()
+    public function myTour(Request $request)
     {
         $user = Auth::guard('users')->user();
-        $bookTours = BookTour::with([
-            'tour',
-            'schedule',
-        ])->where('b_user_id', $user->id)->orderByDesc('id')->paginate(NUMBER_PAGINATION_PAGE);
-        return view('page.auth.my_tour', compact('bookTours', 'user'));
+        $filters = $this->bookingFilters($request);
+        $query = BookTour::with('tour')->where('b_user_id', $user->id);
+
+        if (isset($filters['q']) && trim($filters['q']) !== '') {
+            $term = trim($filters['q']);
+            $translatedIds = app()->getLocale() === 'vi' ? [] : app(PublicContentTranslator::class)->matchingIds(
+                Tour::whereHas('booktour', fn ($bookings) => $bookings->where('b_user_id', $user->id))
+                    ->get(['id', 't_title']), 't_title', $term
+            );
+            $query->where(function ($search) use ($term, $translatedIds) {
+                $search->where('b_code', 'like', '%'.$term.'%')
+                    ->orWhereHas('tour', fn ($tour) => $tour->where('t_title', 'like', '%'.$term.'%'));
+                if ($translatedIds) {
+                    $search->orWhereIn('b_tour_id', $translatedIds);
+                }
+                // Older orders can still use their generated display code before backfilling b_code.
+                if (preg_match('/^MT-(\d{4})-(\d+)$/i', $term, $match)) {
+                    $search->orWhere(function ($legacy) use ($match) {
+                        $legacy->whereNull('b_code')->whereKey((int) $match[2])->whereYear('created_at', $match[1]);
+                    });
+                }
+            });
+        }
+        if (!empty($filters['status'])) {
+            $query->where('b_status', $filters['status']);
+        }
+        if (!empty($filters['date_from'])) {
+            $query->whereDate('b_start_date', '>=', $filters['date_from']);
+        }
+        if (!empty($filters['date_to'])) {
+            $query->whereDate('b_start_date', '<=', $filters['date_to']);
+        }
+
+        $bookTours = $query->orderByDesc('id')->paginate(NUMBER_PAGINATION_PAGE)->appends($filters);
+
+        return response()->view('page.auth.my_tour', compact('bookTours', 'user', 'filters'))
+            ->header('Cache-Control', 'private, no-store');
+    }
+
+    public function myTourDetail(Request $request, $id)
+    {
+        $user = Auth::guard('users')->user();
+        $book = BookTour::with(['tour', 'vnpayPayments'])
+            ->where('b_user_id', $user->id)->findOrFail($id);
+        $filters = $this->bookingFilters($request);
+        $backUrl = route('my.tour', array_filter($filters, fn ($value) => $value !== null && $value !== ''));
+
+        return response()->view(
+            $request->ajax() ? 'page.auth.partials.booking_detail' : 'page.auth.my_tour_detail',
+            compact('book', 'user', 'backUrl')
+        )->header('Cache-Control', 'private, no-store');
+    }
+
+    private function bookingFilters(Request $request): array
+    {
+        return $request->validate([
+            'q' => ['nullable', 'string', 'max:150'],
+            'status' => ['nullable', Rule::in(array_keys(BookTour::STATUS))],
+            'date_from' => ['nullable', 'date_format:Y-m-d'],
+            'date_to' => array_filter(['nullable', 'date_format:Y-m-d', $request->filled('date_from') ? 'after_or_equal:date_from' : null]),
+            'page' => ['nullable', 'integer', 'min:1'],
+        ]);
     }
 
     public function downloadBookingConfirmation($id, BookingDocumentService $documents)
@@ -110,14 +170,14 @@ class AccountController extends Controller
 
         if (!$bookTour) {
             return $request->ajax()
-                ? response(['status_code' => 404, 'message' => 'Dữ liệu không tồn tại'])
-                : redirect()->back()->with('error', 'Dữ liệu không tồn tại');
+                ? response(['status_code' => 404, 'message' => __('Dữ liệu không tồn tại')])
+                : redirect()->back()->with('error', __('Dữ liệu không tồn tại'));
         }
 
         if ((int) $bookTour->b_status !== 1) {
             return $request->ajax()
-                ? response(['status_code' => 400, 'message' => 'Chỉ có thể hủy booking đang chờ xác nhận'])
-                : redirect()->back()->with('error', 'Chỉ có thể hủy booking đang chờ xác nhận');
+                ? response(['status_code' => 400, 'message' => __('Chỉ có thể hủy booking đang chờ xác nhận')])
+                : redirect()->back()->with('error', __('Chỉ có thể hủy booking đang chờ xác nhận'));
         }
 
         $data = $request->validate([
@@ -132,7 +192,7 @@ class AccountController extends Controller
                 $bookTour = $result['bookTour'];
                 $tour = $result['tour'];
                 Mail::send('emailhuy', compact('user', 'bookTour', 'tour'), function ($email) use ($mailuser) {
-                    $email->subject('Xác nhận HUỶ BOOKING');
+                    $email->subject(__('Xác nhận HUỶ BOOKING'));
                     $email->to($mailuser);
                 });
             } catch (\Exception $mailException) {
@@ -140,16 +200,16 @@ class AccountController extends Controller
             }
 
             return $request->ajax()
-                ? response(['status_code' => 200, 'message' => 'Hủy thành công đơn hàng'])
-                : redirect()->back()->with('success', 'Hủy thành công đơn hàng');
+                ? response(['status_code' => 200, 'message' => __('Hủy thành công đơn hàng')])
+                : redirect()->back()->with('success', __('Hủy thành công đơn hàng'));
         } catch (\DomainException $exception) {
             return $request->ajax()
-                ? response(['status_code' => 400, 'message' => $exception->getMessage()])
-                : redirect()->back()->with('error', $exception->getMessage());
+                ? response(['status_code' => 400, 'message' => __($exception->getMessage())])
+                : redirect()->back()->with('error', __($exception->getMessage()));
         } catch (\Exception $exception) {
             return $request->ajax()
-                ? response(['status_code' => 500, 'message' => 'Không thể hủy đơn hàng'])
-                : redirect()->back()->with('error', 'Không thể hủy đơn hàng');
+                ? response(['status_code' => 500, 'message' => __('Không thể hủy đơn hàng')])
+                : redirect()->back()->with('error', __('Không thể hủy đơn hàng'));
         }
     }
 }

@@ -1,5 +1,5 @@
 @extends('page.layouts.page')
-@section('title', 'Đăng nhập | Miu Travel')
+@section('title', __('Đăng nhập | Miu Travel'))
 @section('style')
 <style>
 /* ═══════════════════════════════════════════════
@@ -320,10 +320,10 @@
         <div class="row no-gutters slider-text align-items-end justify-content-start" style="min-height:200px;padding-bottom:30px;">
             <div class="col-md-9 ftco-animate pb-5 text-left">
                 <p class="breadcrumbs">
-                    <span class="mr-2"><a href="{{ route('page.home') }}">Trang chủ <i class="fa fa-chevron-right"></i></a></span>
-                    <span>Đăng nhập <i class="fa fa-chevron-right"></i></span>
+                    <span class="mr-2"><a href="{{ route('page.home') }}">{{ __('Trang chủ') }} <i class="fa fa-chevron-right"></i></a></span>
+                    <span>{{ __('Đăng nhập') }} <i class="fa fa-chevron-right"></i></span>
                 </p>
-                <h1 class="mb-0 bread">Đăng nhập</h1>
+                <h1 class="mb-0 bread">{{ __('Đăng nhập') }}</h1>
             </div>
         </div>
     </div>
@@ -339,31 +339,31 @@
                     <div class="ap-logo-mark"><i class="fa fa-paper-plane"></i></div>
                     <div class="ap-logo-text">
                         Miu Travel
-                        <span>Du Lịch Việt Nam</span>
+                        <span>{{ __('Du Lịch Việt Nam') }}</span>
                     </div>
                 </div>
 
                 <div class="ap-body">
-                    <h2>Chào mừng<br>trở lại! 🌏</h2>
-                    <p>Đăng nhập để quản lý tour, theo dõi lịch trình và khám phá ưu đãi dành riêng cho thành viên.</p>
+                    <h2>{{ __('Chào mừng') }}<br>{{ __('trở lại! 🌏') }}</h2>
+                    <p>{{ __('Đăng nhập để quản lý tour, theo dõi lịch trình và khám phá ưu đãi dành riêng cho thành viên.') }}</p>
 
                     <div class="ap-features">
                         <div class="ap-feat">
                             <div class="ap-feat-ic"><i class="fa fa-map-signs"></i></div>
-                            <div class="ap-feat-tx">Quản lý tour & lịch trình</div>
+                            <div class="ap-feat-tx">{{ __('Quản lý tour & lịch trình') }}</div>
                         </div>
                         <div class="ap-feat">
                             <div class="ap-feat-ic"><i class="fa fa-tag"></i></div>
-                            <div class="ap-feat-tx">Ưu đãi độc quyền thành viên</div>
+                            <div class="ap-feat-tx">{{ __('Ưu đãi độc quyền thành viên') }}</div>
                         </div>
                         <div class="ap-feat">
                             <div class="ap-feat-ic"><i class="fa fa-headphones"></i></div>
-                            <div class="ap-feat-tx">Hỗ trợ 24/7 tận tâm</div>
+                            <div class="ap-feat-tx">{{ __('Hỗ trợ 24/7 tận tâm') }}</div>
                         </div>
                     </div>
 
                     <div class="ap-footer">
-                        "Mỗi chuyến đi là một cuốn sách — hãy để Miu Travel giúp bạn viết những trang đẹp nhất."
+                        {{ __('"Mỗi chuyến đi là một cuốn sách — hãy để Miu Travel giúp bạn viết những trang đẹp nhất."') }}
                     </div>
                 </div>
             </div>
@@ -371,14 +371,20 @@
             {{-- RIGHT FORM --}}
             <div class="auth-form">
                 <div class="af-head">
-                    <h3>Đăng nhập</h3>
-                    <p>Nhập email và mật khẩu để tiếp tục hành trình ✈️</p>
+                    <h3>{{ __('Đăng nhập') }}</h3>
+                    <p>{{ __('Nhập email và mật khẩu để tiếp tục hành trình ✈️') }}</p>
                 </div>
 
+                @if (session('info'))
+                    <div class="af-alert af-alert-ok" role="status">
+                        <i class="fa fa-info-circle" aria-hidden="true"></i>
+                        {{ session('info') }}
+                    </div>
+                @endif
                 @if ($errors->any())
                     <div class="af-alert af-alert-err">
                         <i class="fa fa-exclamation-circle"></i>
-                        {{ $errors->first() }}
+                        {{ __($errors->first()) }}
                     </div>
                 @endif
                 @if (session('success'))
@@ -392,7 +398,7 @@
                     @csrf
 
                     <div class="af-group">
-                        <label for="lg-email">Địa chỉ Email <sup>*</sup></label>
+                        <label for="lg-email">{{ __('Địa chỉ Email') }} <sup>*</sup></label>
                         <div class="af-field">
                             <i class="fa fa-envelope af-ico"></i>
                             <input type="email" id="lg-email" name="email"
@@ -402,16 +408,16 @@
                                 class="{{ $errors->has('email') ? 'err' : '' }}">
                         </div>
                         @if ($errors->first('email'))
-                            <div class="af-err"><i class="fa fa-times-circle"></i> {{ $errors->first('email') }}</div>
+                            <div class="af-err"><i class="fa fa-times-circle"></i> {{ __($errors->first('email')) }}</div>
                         @endif
                     </div>
 
                     <div class="af-group">
-                        <label for="lg-password">Mật khẩu <sup>*</sup></label>
+                        <label for="lg-password">{{ __('Mật khẩu') }} <sup>*</sup></label>
                         <div class="af-field">
                             <i class="fa fa-lock af-ico"></i>
                             <input type="password" id="lg-password" name="password"
-                                placeholder="Nhập mật khẩu của bạn"
+                                placeholder="{{ __('Nhập mật khẩu của bạn') }}"
                                 autocomplete="current-password"
                                 class="{{ $errors->has('password') ? 'err' : '' }}">
                             <button type="button" class="af-eye" onclick="toggleP('lg-password',this)" tabindex="-1">
@@ -419,22 +425,22 @@
                             </button>
                         </div>
                         @if ($errors->first('password'))
-                            <div class="af-err"><i class="fa fa-times-circle"></i> {{ $errors->first('password') }}</div>
+                            <div class="af-err"><i class="fa fa-times-circle"></i> {{ __($errors->first('password')) }}</div>
                         @endif
                     </div>
 
                     <div class="af-forgot">
                         <a href="{{ route('page.user.forgot.password') }}">
-                            <i class="fa fa-key"></i> Quên mật khẩu?
+                            <i class="fa fa-key"></i> {{ __('Quên mật khẩu?') }}
                         </a>
                     </div>
 
                     <button type="submit" class="af-submit" id="lgBtn">
-                        <i class="fa fa-sign-in"></i> Đăng nhập
+                        <i class="fa fa-sign-in"></i> {{ __('Đăng nhập') }}
                     </button>
                 </form>
 
-                <div class="af-or">hoặc tiếp tục với</div>
+                <div class="af-or">{{ __('hoặc tiếp tục với') }}</div>
 
                 <div class="af-socials">
                     <a href="#" class="af-soc">
@@ -448,7 +454,7 @@
                 </div>
 
                 <div class="af-switch">
-                    Chưa có tài khoản? <a href="{{ route('user.register') }}">Đăng ký miễn phí →</a>
+                    {{ __('Chưa có tài khoản?') }} <a href="{{ route('user.register') }}">{{ __('Đăng ký miễn phí →') }}</a>
                 </div>
             </div>
 

@@ -48,6 +48,6 @@ class ChangePassword implements Rule
      */
     public function message()
     {
-        return 'Mật khẩu hiện tại không trùng khớp';
+        return __('Mật khẩu hiện tại không trùng khớp');
     }
 }

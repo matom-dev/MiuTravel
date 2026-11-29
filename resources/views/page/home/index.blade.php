@@ -1952,19 +1952,18 @@
         <div class="home-hero__copy">
             <div class="hero-badge">
                 <span class="dot"></span>
-                Tour có lịch khởi hành cố định
+                {{ __('Tour có lịch khởi hành cố định') }}
             </div>
-            <h1>Chọn lịch khởi hành, sẵn sàng khám phá</h1>
-            <p>Khám phá tour yêu thích với ngày đi, ngày về đã ấn định. Chọn đợt khởi hành còn chỗ
-                và cùng Miu Travel bắt đầu chuyến đi.</p>
+            <h1>{{ __('Chọn lịch khởi hành, sẵn sàng khám phá') }}</h1>
+            <p>{{ __('Khám phá tour yêu thích với ngày đi, ngày về đã ấn định. Chọn đợt khởi hành còn chỗ và cùng Miu Travel bắt đầu chuyến đi.') }}</p>
             <div class="hero-cta-group">
                 <a href="{{ route('tour') }}" class="btn-hero-primary">
                     <i class="fa fa-calendar-check-o"></i>
-                    Chọn tour ngay
+                    {{ __('Chọn tour ngay') }}
                 </a>
                 <a href="{{ route('contact.index') }}" class="btn-hero-video">
                     <span class="play-circle"><i class="fa fa-phone"></i></span>
-                    Tư vấn lịch trình
+                    {{ __('Tư vấn lịch trình') }}
                 </a>
             </div>
         </div>
@@ -1979,30 +1978,30 @@
                 <div class="home-search-pill__field">
                     <label class="home-search-pill__label" for="home-tour-key">
                         <i class="fa fa-map-marker"></i>
-                        Chuyến du lịch
+                        {{ __('Chuyến du lịch') }}
                     </label>
                     <div class="home-search-pill__control">
                         <input type="text" id="home-tour-key" name="key_tour" value="{{ request('key_tour') }}"
-                            placeholder="Tìm kiếm tour bạn muốn đi" autocomplete="off">
+                            placeholder="{{ __('Tìm kiếm tour bạn muốn đi') }}" autocomplete="off">
                     </div>
                 </div>
                 <div class="home-search-pill__field">
                     <label class="home-search-pill__label" for="home-tour-location">
                         <i class="fa fa-map-marker"></i>
-                        Địa điểm
+                        {{ __('Địa điểm') }}
                     </label>
                     <div class="home-search-pill__control">
                         <select id="home-tour-location" name="location_id">
-                            <option value="">Tất cả địa điểm</option>
+                            <option value="">{{ __('Tất cả địa điểm') }}</option>
                             @foreach($locations as $location)
                                 <option value="{{ $location->id }}" {{ request('location_id') == $location->id ? 'selected' : '' }}>
-                                    {{ $location->l_name }}
+                                    {{ public_content($location->l_name) }}
                                 </option>
                             @endforeach
                         </select>
                     </div>
                 </div>
-                <button type="submit" class="home-search-pill__btn" aria-label="Tìm kiếm tour">
+                <button type="submit" class="home-search-pill__btn" aria-label="{{ __('Tìm kiếm tour') }}">
                     <i class="fa fa-search"></i>
                 </button>
             </form>
@@ -2033,7 +2032,7 @@
                             <a href="{{ $destinationUrl($location) }}" class="destination-scroll-card"
                                 style="background-image:url({{ asset(pare_url_file($location->l_image, '')) }});">
                                 <span class="destination-scroll-card__content">
-                                    <span class="destination-scroll-card__title">{{ $location->l_name }}</span>
+                                    <span class="destination-scroll-card__title">{{ public_content($location->l_name) }}</span>
                                 </span>
                             </a>
                         @endforeach
@@ -2042,15 +2041,12 @@
             @endif
 
             <div class="destination-showcase__copy ftco-animate">
-                <h2 class="destination-showcase__title">Chuyên các Tour Quảng Trị</h2>
+                <h2 class="destination-showcase__title">{{ __('Chuyên các Tour Quảng Trị') }}</h2>
                 <p class="destination-showcase__desc">
-                    Không ngừng đa dạng hóa trải nghiệm du lịch Quảng Trị, Miu Travel đồng hành cùng quý khách bằng sự
-                    tận tâm, để mỗi hành trình là một cơ hội khám phá nét đẹp riêng của vùng đất và lưu giữ những kỷ
-                    niệm đáng nhớ.
+                    {{ __('Không ngừng đa dạng hóa trải nghiệm du lịch Quảng Trị, Miu Travel đồng hành cùng quý khách bằng sự tận tâm, để mỗi hành trình là một cơ hội khám phá nét đẹp riêng của vùng đất và lưu giữ những kỷ niệm đáng nhớ.') }}
                 </p>
                 <p class="destination-showcase__desc">
-                    Luôn luôn sáng tạo, luôn luôn đổi mới, phục vụ những sản phẩm mà quý khách mong
-                    muốn đã trở thành tâm nguyện, cũng như phương châm của chúng tôi.
+                    {{ __('Luôn luôn sáng tạo, luôn luôn đổi mới, phục vụ những sản phẩm mà quý khách mong muốn đã trở thành tâm nguyện, cũng như phương châm của chúng tôi.') }}
                 </p>
             </div>
 
@@ -2061,7 +2057,7 @@
                             <a href="{{ $destinationUrl($location) }}" class="destination-scroll-card"
                                 style="background-image:url({{ asset(pare_url_file($location->l_image, '')) }});">
                                 <span class="destination-scroll-card__content">
-                                    <span class="destination-scroll-card__title">{{ $location->l_name }}</span>
+                                    <span class="destination-scroll-card__title">{{ public_content($location->l_name) }}</span>
                                 </span>
                             </a>
                         @endforeach
@@ -2080,28 +2076,28 @@
                 <div class="stat-box">
                     <div class="stat-icon"><i class="fa fa-map-signs"></i></div>
                     <div class="stat-number">500<span class="plus">+</span></div>
-                    <div class="stat-label">Tours hoàn thành</div>
+                    <div class="stat-label">{{ __('Tours hoàn thành') }}</div>
                 </div>
             </div>
             <div class="col-6 col-md-3">
                 <div class="stat-box">
                     <div class="stat-icon"><i class="fa fa-smile-o"></i></div>
                     <div class="stat-number">10.000<span class="plus">+</span></div>
-                    <div class="stat-label">Khách hài lòng</div>
+                    <div class="stat-label">{{ __('Khách hài lòng') }}</div>
                 </div>
             </div>
             <div class="col-6 col-md-3">
                 <div class="stat-box">
                     <div class="stat-icon"><i class="fa fa-globe"></i></div>
                     <div class="stat-number">50<span class="plus">+</span></div>
-                    <div class="stat-label">Điểm đến</div>
+                    <div class="stat-label">{{ __('Điểm đến') }}</div>
                 </div>
             </div>
             <div class="col-6 col-md-3">
                 <div class="stat-box">
                     <div class="stat-icon"><i class="fa fa-trophy"></i></div>
                     <div class="stat-number">10<span class="plus">+</span></div>
-                    <div class="stat-label">Năm kinh nghiệm</div>
+                    <div class="stat-label">{{ __('Năm kinh nghiệm') }}</div>
                 </div>
             </div>
         </div>
@@ -2114,10 +2110,9 @@
     <div class="container">
         <div class="row justify-content-center pb-2">
             <div class="col-12 col-md-8 heading-section text-center ftco-animate">
-                <span class="home-section-kicker">Tour nổi bật</span>
-                <h2 class="home-section-title mb-2">Tour hấp dẫn, lịch khởi hành rõ ràng</h2>
-                <p style="color:#6b7280;font-size:15px;">Xem lịch trình, chọn đợt khởi hành còn chỗ với ngày đi, ngày về
-                    và giá đã công bố.</p>
+                <span class="home-section-kicker">{{ __('Tour nổi bật') }}</span>
+                <h2 class="home-section-title mb-2">{{ __('Tour hấp dẫn, lịch khởi hành rõ ràng') }}</h2>
+                <p style="color:#6b7280;font-size:15px;">{{ __('Xem lịch trình, chọn đợt khởi hành còn chỗ với ngày đi, ngày về và giá đã công bố.') }}</p>
             </div>
         </div>
 
@@ -2126,7 +2121,7 @@
             <div class="home-tour-loading" id="home-tour-loading" role="status" aria-live="polite">
                 <span class="home-tour-loading__box">
                     <i class="fa fa-spinner fa-spin" aria-hidden="true"></i>
-                    Đang tải tour...
+                    {{ __('Đang tải tour...') }}
                 </span>
             </div>
             <div class="row" id="home-tour-grid" aria-busy="false">
@@ -2137,7 +2132,7 @@
                 @else
                     <div class="col-12 text-center py-5" style="color:#94a3b8;">
                         <i class="fa fa-compass" style="font-size:3rem;opacity:.3;"></i>
-                        <p class="mt-3">Chưa có tour nào.</p>
+                        <p class="mt-3">{{ __('Chưa có tour nào.') }}</p>
                     </div>
                 @endif
             </div>
@@ -2149,7 +2144,7 @@
                 <ul class="htp-list">
                     {{-- Prev --}}
                     <li class="htp-item htp-prev" id="htp-prev">
-                        <button class="htp-btn" aria-label="Trang trước" disabled>
+                        <button class="htp-btn" aria-label="{{ __('Trang trước') }}" disabled>
                             <i class="fa fa-chevron-left"></i>
                         </button>
                     </li>
@@ -2163,7 +2158,7 @@
 
                     {{-- Next --}}
                     <li class="htp-item htp-next" id="htp-next">
-                        <button class="htp-btn" aria-label="Trang sau">
+                        <button class="htp-btn" aria-label="{{ __('Trang sau') }}">
                             <i class="fa fa-chevron-right"></i>
                         </button>
                     </li>
@@ -2173,7 +2168,7 @@
 
         <div class="section-viewall" style="margin-top:10px;">
             <a href="{{ route('tour') }}" class="btn-viewall">
-                <i class="fa fa-compass"></i> Xem tất cả tour
+                <i class="fa fa-compass"></i> {{ __('Xem tất cả tour') }}
             </a>
         </div>
     </div>
@@ -2184,10 +2179,9 @@
     <div class="container">
         <div class="row justify-content-center pb-2">
             <div class="col-12 col-md-8 heading-section text-center ftco-animate">
-                <span class="home-section-kicker">Dịch vụ</span>
-                <h2 class="home-section-title mb-2">Một hành trình, bốn nhu cầu chính</h2>
-                <p style="color:#6b7280;font-size:15px;">Miu Travel tách rõ từng nhóm dịch vụ để khách dễ chọn tour, nơi
-                    nghỉ, phương tiện và kinh nghiệm trước chuyến đi.</p>
+                <span class="home-section-kicker">{{ __('Dịch vụ') }}</span>
+                <h2 class="home-section-title mb-2">{{ __('Một hành trình, bốn nhu cầu chính') }}</h2>
+                <p style="color:#6b7280;font-size:15px;">{{ __('Miu Travel tách rõ từng nhóm dịch vụ để khách dễ chọn tour, nơi nghỉ, phương tiện và kinh nghiệm trước chuyến đi.') }}</p>
             </div>
         </div>
 
@@ -2196,9 +2190,9 @@
                 style="background-image:url({{ asset('page/images/services-1.jpg') }});">
                 <span class="home-service-body">
                     <span class="home-service-icon"><i class="fa fa-map-signs"></i></span>
-                    <h3>Tour du lịch</h3>
-                    <p>Chọn tour theo điểm đến và thời gian, sau đó chọn đợt khởi hành còn chỗ.</p>
-                    <span class="home-service-link">Xem chi tiết<i class="fa fa-angle-right"></i></span>
+                    <h3>{{ __('Tour du lịch') }}</h3>
+                    <p>{{ __('Chọn tour theo điểm đến và thời gian, sau đó chọn đợt khởi hành còn chỗ.') }}</p>
+                    <span class="home-service-link">{{ __('Xem chi tiết') }}<i class="fa fa-angle-right"></i></span>
                 </span>
             </a>
 
@@ -2206,9 +2200,9 @@
                 style="background-image:url({{ asset('page/images/services-2.jpg') }});">
                 <span class="home-service-body">
                     <span class="home-service-icon"><i class="fa fa-building"></i></span>
-                    <h3>Khách sạn</h3>
-                    <p>Gợi ý nơi lưu trú phù hợp với điểm đến và lịch trình.</p>
-                    <span class="home-service-link">Xem chi tiết<i class="fa fa-angle-right"></i></span>
+                    <h3>{{ __('Khách sạn') }}</h3>
+                    <p>{{ __('Gợi ý nơi lưu trú phù hợp với điểm đến và lịch trình.') }}</p>
+                    <span class="home-service-link">{{ __('Xem chi tiết') }}<i class="fa fa-angle-right"></i></span>
                 </span>
             </a>
 
@@ -2216,9 +2210,9 @@
                 style="background-image:url({{ asset('page/images/services-3.jpg') }});">
                 <span class="home-service-body">
                     <span class="home-service-icon"><i class="fa fa-car"></i></span>
-                    <h3>Thuê xe</h3>
-                    <p>Chủ động phương tiện theo số lượng khách, cung đường và thời gian sử dụng.</p>
-                    <span class="home-service-link">Xem chi tiết<i class="fa fa-angle-right"></i></span>
+                    <h3>{{ __('Thuê xe') }}</h3>
+                    <p>{{ __('Chủ động phương tiện theo số lượng khách, cung đường và thời gian sử dụng.') }}</p>
+                    <span class="home-service-link">{{ __('Xem chi tiết') }}<i class="fa fa-angle-right"></i></span>
                 </span>
             </a>
 
@@ -2226,9 +2220,9 @@
                 style="background-image:url({{ asset('page/images/services-4.jpg') }});">
                 <span class="home-service-body">
                     <span class="home-service-icon"><i class="fa fa-map-o"></i></span>
-                    <h3>Kinh nghiệm du lịch</h3>
-                    <p>Tham khảo gợi ý điểm đến, thời điểm nên đi và lưu ý trước khi khởi hành.</p>
-                    <span class="home-service-link">Xem chi tiết<i class="fa fa-angle-right"></i></span>
+                    <h3>{{ __('Kinh nghiệm du lịch') }}</h3>
+                    <p>{{ __('Tham khảo gợi ý điểm đến, thời điểm nên đi và lưu ý trước khi khởi hành.') }}</p>
+                    <span class="home-service-link">{{ __('Xem chi tiết') }}<i class="fa fa-angle-right"></i></span>
                 </span>
             </a>
         </div>
@@ -2244,66 +2238,65 @@
                 <div class="col-lg-7 mb-5 mb-lg-0 home-about-visual">
                     <div class="img w-100">
                         <img id="home-why-image" src="{{ asset('page/images/about_1.jpg') }}"
-                            alt="Miu Travel Quảng Bình Quảng Trị">
+                            alt="{{ __('Miu Travel Quảng Bình Quảng Trị') }}">
                     </div>
                 </div>
                 <div class="col-lg-5 pl-lg-4 home-about-content">
                     <div class="home-about-copy">
-                        <h2 class="home-about-title">Tại sao chọn Miu Travel</h2>
+                        <h2 class="home-about-title">{{ __('Tại sao chọn Miu Travel') }}</h2>
                         <p class="home-about-desc">
-                            Miu Travel đồng hành cùng bạn từ lúc lên lịch trình đến từng khoảnh khắc trên đường đi,
-                            để mỗi chuyến du lịch không chỉ an toàn, thuận tiện mà còn đầy cảm xúc và dấu ấn riêng.
+                            {{ __('Miu Travel đồng hành cùng bạn từ lúc lên lịch trình đến từng khoảnh khắc trên đường đi, để mỗi chuyến du lịch không chỉ an toàn, thuận tiện mà còn đầy cảm xúc và dấu ấn riêng.') }}
                         </p>
 
                         <button type="button" class="home-about-feature is-active"
                             data-feature-image="{{ asset('page/images/about_1.jpg') }}"
-                            data-feature-alt="Miu Travel Quảng Bình Quảng Trị" aria-pressed="true">
+                            data-feature-alt="{{ __('Miu Travel Quảng Bình Quảng Trị') }}" aria-pressed="true">
                             <div class="home-about-feature__icon"
                                 style="background:linear-gradient(135deg,#f15d30,#e04422);">
                                 <i class="fa fa-shield"></i>
                             </div>
                             <div>
-                                <h5>An tâm trên mọi hành trình</h5>
-                                <p>Tour được chuẩn bị kỹ lưỡng, có bảo hiểm và phương án hỗ trợ rõ ràng cho khách hàng.
+                                <h5>{{ __('An tâm trên mọi hành trình') }}</h5>
+                                <p>{{ __('Tour được chuẩn bị kỹ lưỡng, có bảo hiểm và phương án hỗ trợ rõ ràng cho khách hàng.') }}
                                 </p>
                             </div>
                         </button>
                         <button type="button" class="home-about-feature"
                             data-feature-image="{{ asset('page/images/about_2.jpg') }}"
-                            data-feature-alt="Hướng dẫn viên địa phương đồng hành cùng du khách" aria-pressed="false">
+                            data-feature-alt="{{ __('Hướng dẫn viên địa phương đồng hành cùng du khách') }}" aria-pressed="false">
                             <div class="home-about-feature__icon"
                                 style="background:linear-gradient(135deg,#4776e6,#8e54e9);">
                                 <i class="fa fa-user-circle-o"></i>
                             </div>
                             <div>
-                                <h5>Người đồng hành am hiểu địa phương</h5>
-                                <p>Đội ngũ HDV nhiệt tình, giàu kinh nghiệm và luôn biết cách làm chuyến đi thêm thú vị.
+                                <h5>{{ __('Người đồng hành am hiểu địa phương') }}</h5>
+                                <p>{{ __('Đội ngũ HDV nhiệt tình, giàu kinh nghiệm và luôn biết cách làm chuyến đi thêm thú vị.') }}
                                 </p>
                             </div>
                         </button>
                         <button type="button" class="home-about-feature"
                             data-feature-image="{{ asset('page/images/about_3.jpg') }}"
-                            data-feature-alt="Lịch trình du lịch Quảng Bình được sắp xếp hợp lý" aria-pressed="false">
+                            data-feature-alt="{{ __('Lịch trình du lịch Quảng Bình được sắp xếp hợp lý') }}" aria-pressed="false">
                             <div class="home-about-feature__icon"
                                 style="background:linear-gradient(135deg,#11998e,#38ef7d);">
                                 <i class="fa fa-tag"></i>
                             </div>
                             <div>
-                                <h5>Lịch trình hợp lý, chi phí rõ ràng</h5>
-                                <p>Tư vấn tour phù hợp ngân sách, minh bạch chi phí và có nhiều ưu đãi theo mùa.</p>
+                                <h5>{{ __('Lịch trình hợp lý, chi phí rõ ràng') }}</h5>
+                                <p>{{ __('Tư vấn tour phù hợp ngân sách, minh bạch chi phí và có nhiều ưu đãi theo mùa.') }}</p>
                             </div>
                         </button>
                         <button type="button" class="home-about-feature"
                             data-feature-image="{{ asset('page/images/about_4.jpg') }}"
-                            data-feature-alt="Miu Travel luôn hỗ trợ du khách trong suốt chuyến đi"
+                            data-feature-alt="{{ __('Miu Travel luôn hỗ trợ du khách trong suốt chuyến đi') }}"
                             aria-pressed="false">
                             <div class="home-about-feature__icon"
                                 style="background:linear-gradient(135deg,#f7971e,#ffd200);">
                                 <i class="fa fa-headphones"></i>
                             </div>
                             <div>
-                                <h5>Luôn sẵn sàng hỗ trợ</h5>
-                                <p>Đội ngũ chăm sóc khách hàng theo sát trước, trong và sau chuyến đi.</p>
+                                <h5>{{ __('Luôn sẵn sàng hỗ trợ') }}</h5>
+                                <p>{{ __('Đội ngũ chăm sóc khách hàng theo sát trước, trong và sau chuyến đi.') }}</p>
                             </div>
                         </button>
 
@@ -2321,24 +2314,24 @@
     <div class="container">
         <div class="articles-section-head ftco-animate">
             <div class="articles-section-copy">
-                <span class="home-section-kicker">Cẩm nang du lịch</span>
-                <h2 class="home-section-title mb-2">Tin tức cập nhật</h2>
-                <p>Những thông tin hữu ích về du lịch, cẩm nang du lịch, kinh nghiệm du lịch,...</p>
+                <span class="home-section-kicker">{{ __('Cẩm nang du lịch') }}</span>
+                <h2 class="home-section-title mb-2">{{ __('Tin tức cập nhật') }}</h2>
+                <p>{{ __('Những thông tin hữu ích về du lịch, cẩm nang du lịch, kinh nghiệm du lịch,...') }}</p>
             </div>
             <div class="articles-section-stats">
                 <div class="articles-stat">
                     <span class="articles-stat__number">{{ $articles->count() }}+</span>
-                    <span class="articles-stat__label">Bài viết</span>
+                    <span class="articles-stat__label">{{ __('Bài viết') }}</span>
                 </div>
                 <div class="articles-stat-divider"></div>
                 <div class="articles-stat">
                     <span class="articles-stat__number"><i class="fa fa-map-o"></i></span>
-                    <span class="articles-stat__label">Cẩm nang</span>
+                    <span class="articles-stat__label">{{ __('Cẩm nang') }}</span>
                 </div>
                 <div class="articles-stat-divider"></div>
                 <a href="{{ route('articles.index') }}" class="articles-stat articles-stat--link">
                     <span class="articles-stat__number"><i class="fa fa-angle-right"></i></span>
-                    <span class="articles-stat__label">Xem tất cả</span>
+                    <span class="articles-stat__label">{{ __('Xem tất cả') }}</span>
                 </a>
             </div>
         </div>
@@ -2352,18 +2345,18 @@
                 <a href="{{ $featuredArticleUrl }}" class="article-featured-card">
                     <div class="article-featured-media">
                         <img src="{{ $featuredArticle->a_avatar ? asset(pare_url_file($featuredArticle->a_avatar)) : asset('admin/dist/img/no-image.png') }}"
-                            alt="{{ $featuredArticle->a_title }}" loading="lazy">
-                        <span class="article-featured-badge">Mới nhất</span>
+                            alt="{{ public_content($featuredArticle->a_title) }}" loading="lazy">
+                        <span class="article-featured-badge">{{ __('Mới nhất') }}</span>
                     </div>
                     <div class="article-featured-body">
                         <span class="article-date-line">
                             <i class="fa fa-calendar-o"></i>
                             {{ date('d/m/Y', strtotime($featuredArticle->created_at)) }}
                         </span>
-                        <h3>{{ the_excerpt($featuredArticle->a_title, 95) }}</h3>
-                        <p>{{ the_excerpt(strip_tags($featuredArticle->a_description ?? ''), 240) }}</p>
+                        <h3>{{ the_excerpt(public_content($featuredArticle->a_title), 95) }}</h3>
+                        <p>{{ the_excerpt(strip_tags(public_content($featuredArticle->a_description) ?? ''), 240) }}</p>
                         <span class="article-featured-cta">
-                            Đọc bài viết <i class="fa fa-angle-right"></i>
+                            {{ __('Đọc bài viết') }} <i class="fa fa-angle-right"></i>
                         </span>
                     </div>
                 </a>
@@ -2373,23 +2366,23 @@
                         @php $articleUrl = article_url($article); @endphp
                         <a href="{{ $articleUrl }}" class="article-side-card">
                             <img src="{{ $article->a_avatar ? asset(pare_url_file($article->a_avatar)) : asset('admin/dist/img/no-image.png') }}"
-                                alt="{{ $article->a_title }}" loading="lazy">
+                                alt="{{ public_content($article->a_title) }}" loading="lazy">
                             <div class="article-side-body">
                                 <span class="article-date-line">
                                     <i class="fa fa-calendar-o"></i>
                                     {{ date('d/m/Y', strtotime($article->created_at)) }}
                                 </span>
-                                <h3>{{ the_excerpt($article->a_title, 76) }}</h3>
-                                <p>{{ the_excerpt(strip_tags($article->a_description ?? ''), 190) }}</p>
+                                <h3>{{ the_excerpt(public_content($article->a_title), 76) }}</h3>
+                                <p>{{ the_excerpt(strip_tags(public_content($article->a_description) ?? ''), 190) }}</p>
                                 <span class="article-side-cta">
-                                    Đọc bài viết <i class="fa fa-angle-right"></i>
+                                    {{ __('Đọc bài viết') }} <i class="fa fa-angle-right"></i>
                                 </span>
                             </div>
                         </a>
                     @empty
                         <div class="article-side-empty">
                             <i class="fa fa-newspaper-o"></i>
-                            <span>Các bài viết tiếp theo đang được cập nhật.</span>
+                            <span>{{ __('Các bài viết tiếp theo đang được cập nhật.') }}</span>
                         </div>
                     @endforelse
                 </div>
@@ -2397,7 +2390,7 @@
         @else
             <div class="articles-empty">
                 <i class="fa fa-newspaper-o"></i>
-                <p>Chưa có bài viết nào.</p>
+                <p>{{ __('Chưa có bài viết nào.') }}</p>
             </div>
         @endif
     </div>
@@ -2846,88 +2839,87 @@
             <div class="cta-modern__copy">
                 <div class="cta-modern__tag">
                     <span class="dot"></span>
-                    Tour khởi hành cố định
+                    {{ __('Tour khởi hành cố định') }}
                 </div>
-                <h2>Chọn tour và đợt khởi hành phù hợp</h2>
-                <p>Bạn chỉ cần chọn hành trình phù hợp, chọn đợt khởi hành và Miu Travel sẽ liên hệ xác nhận lại
-                    lịch trình trước khi chốt booking.</p>
-                <div class="cta-modern__highlights" aria-label="Lợi ích đặt tour khởi hành cố định">
+                <h2>{{ __('Chọn tour và đợt khởi hành phù hợp') }}</h2>
+                <p>{{ __('Bạn chỉ cần chọn hành trình phù hợp, chọn đợt khởi hành và Miu Travel sẽ liên hệ xác nhận lại lịch trình trước khi chốt booking.') }}</p>
+                <div class="cta-modern__highlights" aria-label="{{ __('Lợi ích đặt tour khởi hành cố định') }}">
                     <div class="cta-modern__highlight">
                         <i class="fa fa-calendar-check-o"></i>
-                        Ngày đi, ngày về cố định
+                        {{ __('Ngày đi, ngày về cố định') }}
                     </div>
                     <div class="cta-modern__highlight">
                         <i class="fa fa-map-signs"></i>
-                        Lịch trình rõ ràng
+                        {{ __('Lịch trình rõ ràng') }}
                     </div>
                     <div class="cta-modern__highlight">
                         <i class="fa fa-headphones"></i>
-                        Tư vấn trước khi chốt
+                        {{ __('Tư vấn trước khi chốt') }}
                     </div>
                 </div>
             </div>
             <div class="cta-modern__planner">
                 <div class="cta-modern__planner-title">
                     <i class="fa fa-paper-plane-o"></i>
-                    Tìm hành trình phù hợp
+                    {{ __('Tìm hành trình phù hợp') }}
                 </div>
                 <form action="{{ route('tour') }}" method="GET" class="cta-modern__form">
                     <div class="cta-modern__field cta-modern__field--wide">
-                        <label for="cta-tour-key">Bạn muốn đi đâu?</label>
+                        <label for="cta-tour-key">{{ __('Bạn muốn đi đâu?') }}</label>
                         <div class="cta-modern__control">
                             <i class="fa fa-search"></i>
                             <input type="text" id="cta-tour-key" name="key_tour" value="{{ request('key_tour') }}"
-                                placeholder="VD: Đà Lạt, Phú Quốc, tour biển..." autocomplete="off">
+                                placeholder="{{ __('VD: Đà Lạt, Phú Quốc, tour biển...') }}" autocomplete="off">
                         </div>
                     </div>
                     <div class="cta-modern__field">
-                        <label for="cta-tour-location">Điểm đến</label>
+                        <label for="cta-tour-location">{{ __('Điểm đến') }}</label>
                         <div class="cta-modern__control cta-modern__control--select">
                             <i class="fa fa-map-marker"></i>
                             <select id="cta-tour-location" name="location_id">
-                                <option value="">Tất cả điểm đến</option>
+                                <option value="">{{ __('Tất cả điểm đến') }}</option>
                                 @foreach($locations as $location)
                                     <option value="{{ $location->id }}" {{ request('location_id') == $location->id ? 'selected' : '' }}>
-                                        {{ $location->l_name }}
+                                        {{ public_content($location->l_name) }}
                                     </option>
                                 @endforeach
                             </select>
                         </div>
                     </div>
                     <div class="cta-modern__field">
-                        <label for="cta-tour-duration">Thời lượng tour</label>
+                        <label for="cta-tour-duration">{{ __('Thời lượng tour') }}</label>
                         <div class="cta-modern__control cta-modern__control--select">
                             <i class="fa fa-calendar"></i>
                             <select id="cta-tour-duration" name="duration">
-                                <option value="">Tất cả thời lượng</option>
-                                <option value="1" @selected(request('duration') === '1')>1 ngày</option>
-                                <option value="2-3" @selected(request('duration') === '2-3')>2–3 ngày</option>
-                                <option value="4-5" @selected(request('duration') === '4-5')>4–5 ngày</option>
-                                <option value="6+" @selected(request('duration') === '6+')>Từ 6 ngày</option>
+                                <option value="">{{ __('Tất cả thời lượng') }}</option>
+                                <option value="1" @selected(request('duration') === '1')>{{ __('1 ngày') }}</option>
+                                <option value="2-3" @selected(request('duration') === '2-3')>{{ __('2–3 ngày') }}</option>
+                                <option value="4-5" @selected(request('duration') === '4-5')>{{ __('4–5 ngày') }}</option>
+                                <option value="6+" @selected(request('duration') === '6+')>{{ __('Từ 6 ngày') }}</option>
                             </select>
                         </div>
                     </div>
                     <div class="cta-modern__field cta-modern__field--wide">
-                        <label for="cta-tour-guests">Số khách</label>
+                        <label for="cta-tour-guests">{{ __('Số khách') }}</label>
                         <div class="cta-modern__control cta-modern__control--select">
                             <i class="fa fa-users"></i>
                             <select id="cta-tour-guests" name="guests">
-                                <option value="">Chưa xác định</option>
+                                <option value="">{{ __('Chưa xác định') }}</option>
                                 @for($guestCount = 1; $guestCount <= 10; $guestCount++)
                                     <option value="{{ $guestCount }}" {{ request('guests') == $guestCount ? 'selected' : '' }}>
-                                        {{ $guestCount }} khách
+                                        {{ __(':count khách', ['count' => $guestCount]) }}
                                     </option>
                                 @endfor
-                                <option value="11" {{ request('guests') == 11 ? 'selected' : '' }}>Trên 10 khách</option>
+                                <option value="11" {{ request('guests') == 11 ? 'selected' : '' }}>{{ __('Trên 10 khách') }}</option>
                             </select>
                         </div>
                     </div>
                     <div class="cta-modern__actions">
                         <button type="submit" class="cta-modern__btn-primary cta-modern__submit">
-                            <i class="fa fa-compass"></i> Tìm tour phù hợp
+                            <i class="fa fa-compass"></i> {{ __('Tìm tour phù hợp') }}
                         </button>
                         <a href="{{ route('contact.index') }}" class="cta-modern__btn-outline">
-                            <i class="fa fa-phone"></i> Tư vấn
+                            <i class="fa fa-phone"></i> {{ __('Tư vấn') }}
                         </a>
                     </div>
                 </form>
@@ -2975,7 +2967,7 @@
                 data: { page: page },
                 success: function (res) {
                     /* Render tours */
-                    $grid.html(res.html || '<div class="col-12 text-center py-5" style="color:#94a3b8;"><i class="fa fa-compass" style="font-size:3rem;opacity:.3;"></i><p class="mt-3">Không có tour nào.</p></div>');
+                    $grid.html(res.html || '<div class="col-12 text-center py-5" style="color:#94a3b8;"><i class="fa fa-compass" style="font-size:3rem;opacity:.3;"></i><p class="mt-3">' + {{ \Illuminate\Support\Js::from(__('Không có tour nào.')) }} + '</p></div>');
 
                     currentPage = res.currentPage;
 
@@ -2991,7 +2983,7 @@
                     }, 400);
                 },
                 error: function () {
-                    $grid.html('<div class="col-12 text-center py-5" style="color:#b91c1c;"><i class="fa fa-exclamation-circle" style="font-size:2rem;"></i><p class="mt-3">Không tải được danh sách tour. Vui lòng thử lại.</p></div>');
+                    $grid.html('<div class="col-12 text-center py-5" style="color:#b91c1c;"><i class="fa fa-exclamation-circle" style="font-size:2rem;"></i><p class="mt-3">' + {{ \Illuminate\Support\Js::from(__('Không tải được danh sách tour. Vui lòng thử lại.')) }} + '</p></div>');
                 },
                 complete: function () {
                     setLoading(false);

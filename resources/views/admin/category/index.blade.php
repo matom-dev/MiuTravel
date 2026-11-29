@@ -31,14 +31,14 @@
                     <h3 class="card-title font-weight-bold">Danh sách Danh mục</h3>
                     <div class="card-tools ml-auto">
                         @if($canCreateCategory)
-                        <a href="{{ route('category.create') }}" class="btn btn-primary btn-sm">
+                        <a data-admin-drawer data-drawer-title="Thêm danh mục" href="{{ route('category.create') }}" class="btn btn-primary btn-sm">
                             <i class="fas fa-plus-circle mr-1"></i> Thêm Mới
                         </a>
                         @endif
                     </div>
                 </div>
                 <div class="card-body p-0 table-responsive">
-                    <table class="table table-hover table-striped m-0">
+                    <table class="table table-hover table-striped m-0 admin-record-table">
                         <thead>
                             <tr>
                                 <th width="5%" class="text-center">STT</th>
@@ -64,7 +64,7 @@
                                         <td class="text-center">
                                             <div class="btn-group">
                                                 @if($canEditCategory)
-                                                <a href="{{ route('category.update', $category->id) }}" class="btn btn-info btn-sm" title="Chỉnh sửa">
+                                                <a data-admin-drawer data-drawer-title="Chỉnh sửa thông tin" href="{{ route('category.update', $category->id) }}" class="btn btn-info btn-sm" title="Chỉnh sửa">
                                                     <i class="fas fa-edit"></i>
                                                 </a>
                                                 @endif

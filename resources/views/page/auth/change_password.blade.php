@@ -1,5 +1,5 @@
 @extends('page.layouts.page')
-@section('title', 'Đổi mật khẩu | Miu Travel')
+@section('title', __('Đổi mật khẩu | Miu Travel'))
 @section('style')
 <style>
 /* Reuse account-wrap & shared styles */
@@ -138,10 +138,10 @@
         <div class="row no-gutters slider-text align-items-end justify-content-start" style="min-height:200px;padding-bottom:30px;">
             <div class="col-md-9 ftco-animate pb-5 text-left">
                 <p class="breadcrumbs">
-                    <span class="mr-2"><a href="{{ route('page.home') }}">Trang chủ <i class="fa fa-chevron-right"></i></a></span>
-                    <span>Đổi mật khẩu <i class="fa fa-chevron-right"></i></span>
+                    <span class="mr-2"><a href="{{ route('page.home') }}">{{ __('Trang chủ') }} <i class="fa fa-chevron-right"></i></a></span>
+                    <span>{{ __('Đổi mật khẩu') }} <i class="fa fa-chevron-right"></i></span>
                 </p>
-                <h1 class="mb-0 bread">Đổi mật khẩu</h1>
+                <h1 class="mb-0 bread">{{ __('Đổi mật khẩu') }}</h1>
             </div>
         </div>
     </div>
@@ -158,8 +158,8 @@
                 <div class="ac-head">
                     <div class="ac-head-ic"><i class="fa fa-lock"></i></div>
                     <div>
-                        <h2>Đổi mật khẩu</h2>
-                        <p>Nhập mật khẩu hiện tại và mật khẩu mới để cập nhật</p>
+                        <h2>{{ __('Đổi mật khẩu') }}</h2>
+                        <p>{{ __('Nhập mật khẩu hiện tại và mật khẩu mới để cập nhật') }}</p>
                     </div>
                 </div>
 
@@ -168,7 +168,7 @@
                     @if ($errors->any())
                         <div class="ac-alert ac-alert-err">
                             <i class="fa fa-exclamation-circle"></i>
-                            {{ $errors->first() }}
+                            {{ __($errors->first()) }}
                         </div>
                     @endif
                     @if (session('success'))
@@ -179,43 +179,43 @@
                     @endif
 
                     <div class="pwd-hint">
-                        <h5><i class="fa fa-info-circle" style="color:#f15d30;margin-right:6px;"></i>Yêu cầu mật khẩu</h5>
+                        <h5><i class="fa fa-info-circle" style="color:#f15d30;margin-right:6px;"></i>{{ __('Yêu cầu mật khẩu') }}</h5>
                         <ul>
-                            <li>Tối thiểu <strong>6 ký tự</strong></li>
-                            <li>Nên kết hợp chữ hoa, chữ thường và số</li>
-                            <li>Không sử dụng mật khẩu giống tài khoản khác</li>
+                            <li>{{ __('Tối thiểu') }} <strong>{{ __('6 ký tự') }}</strong></li>
+                            <li>{{ __('Nên kết hợp chữ hoa, chữ thường và số') }}</li>
+                            <li>{{ __('Không sử dụng mật khẩu giống tài khoản khác') }}</li>
                         </ul>
                     </div>
 
                     <form action="{{ route('post.change.password') }}" method="POST">
                         @csrf
 
-                        <div class="ac-sec"><i class="fa fa-lock"></i> Thay đổi mật khẩu</div>
+                        <div class="ac-sec"><i class="fa fa-lock"></i> {{ __('Thay đổi mật khẩu') }}</div>
 
                         <div class="ac-group">
-                            <label for="cp-current">Mật khẩu hiện tại <sup>*</sup></label>
+                            <label for="cp-current">{{ __('Mật khẩu hiện tại') }} <sup>*</sup></label>
                             <div class="ac-field">
                                 <i class="fa fa-lock ac-ico"></i>
                                 <input type="password" id="cp-current" name="c_password"
-                                    placeholder="Nhập mật khẩu đang dùng"
+                                    placeholder="{{ __('Nhập mật khẩu đang dùng') }}"
                                     class="{{ $errors->has('c_password') ? 'err' : '' }}">
                                 <button type="button" class="ac-eye" onclick="toggleP('cp-current',this)" tabindex="-1">
                                     <i class="fa fa-eye"></i>
                                 </button>
                             </div>
                             @if ($errors->first('c_password'))
-                                <div class="ac-err"><i class="fa fa-times-circle"></i> {{ $errors->first('c_password') }}</div>
+                                <div class="ac-err"><i class="fa fa-times-circle"></i> {{ __($errors->first('c_password')) }}</div>
                             @endif
                         </div>
 
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="ac-group">
-                                    <label for="cp-new">Mật khẩu mới <sup>*</sup></label>
+                                    <label for="cp-new">{{ __('Mật khẩu mới') }} <sup>*</sup></label>
                                     <div class="ac-field">
                                         <i class="fa fa-key ac-ico"></i>
                                         <input type="password" id="cp-new" name="password"
-                                            placeholder="Tối thiểu 6 ký tự"
+                                            placeholder="{{ __('Tối thiểu 6 ký tự') }}"
                                             oninput="checkStr(this.value)"
                                             class="{{ $errors->has('password') ? 'err' : '' }}">
                                         <button type="button" class="ac-eye" onclick="toggleP('cp-new',this)" tabindex="-1">
@@ -230,24 +230,24 @@
                                         <div class="pwd-str-lbl" id="psLbl"></div>
                                     </div>
                                     @if ($errors->first('password'))
-                                        <div class="ac-err"><i class="fa fa-times-circle"></i> {{ $errors->first('password') }}</div>
+                                        <div class="ac-err"><i class="fa fa-times-circle"></i> {{ __($errors->first('password')) }}</div>
                                     @endif
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="ac-group">
-                                    <label for="cp-confirm">Xác nhận mật khẩu mới <sup>*</sup></label>
+                                    <label for="cp-confirm">{{ __('Xác nhận mật khẩu mới') }} <sup>*</sup></label>
                                     <div class="ac-field">
                                         <i class="fa fa-key ac-ico"></i>
                                         <input type="password" id="cp-confirm" name="r_password"
-                                            placeholder="Nhập lại mật khẩu mới"
+                                            placeholder="{{ __('Nhập lại mật khẩu mới') }}"
                                             class="{{ $errors->has('r_password') ? 'err' : '' }}">
                                         <button type="button" class="ac-eye" onclick="toggleP('cp-confirm',this)" tabindex="-1">
                                             <i class="fa fa-eye"></i>
                                         </button>
                                     </div>
                                     @if ($errors->first('r_password'))
-                                        <div class="ac-err"><i class="fa fa-times-circle"></i> {{ $errors->first('r_password') }}</div>
+                                        <div class="ac-err"><i class="fa fa-times-circle"></i> {{ __($errors->first('r_password')) }}</div>
                                     @endif
                                 </div>
                             </div>
@@ -255,10 +255,10 @@
 
                         <div class="ac-actions">
                             <button type="submit" class="ac-save" id="cpSaveBtn">
-                                <i class="fa fa-check"></i> Cập nhật mật khẩu
+                                <i class="fa fa-check"></i> {{ __('Cập nhật mật khẩu') }}
                             </button>
                             <a href="{{ route('info.account') }}" class="ac-cancel">
-                                <i class="fa fa-arrow-left"></i> Quay lại
+                                <i class="fa fa-arrow-left"></i> {{ __('Quay lại') }}
                             </a>
                         </div>
 
@@ -293,7 +293,7 @@ function checkStr(v) {
     if (/[A-Z]/.test(v) && /[0-9]/.test(v)) sc++;
     if (/[^A-Za-z0-9]/.test(v)) sc++;
     const cl = ['#f87171','#fb923c','#facc15','#4ade80'];
-    const tx = ['Rất yếu','Yếu','Trung bình','Mạnh 💪'];
+    const tx = [window.miuT('Rất yếu'),window.miuT('Yếu'),window.miuT('Trung bình'),window.miuT('Mạnh 💪')];
     ss.forEach((s, i) => s.style.background = i < sc ? cl[sc-1] : '#ebe8e5');
     lb.textContent = tx[sc-1] || '';
     lb.style.color = cl[sc-1] || '#b0aaa4';

@@ -38,15 +38,15 @@ class UpdateInfoAccountRequest extends FormRequest
     public function messages()
     {
         return [
-            'name.required' => 'Vui lòng nhập vào họ tên',
-            'email.required' => 'Vui lòng nhập vào email đăng nhập',
-            'email.unique' => 'Email đăng nhập không thể trùng lặp',
-            'email.max' => 'Email vượt quá số ký tự cho phép',
-            'phone.required' => 'Vui lòng nhập số điện thoại liên hệ',
-            'address.required' => 'Vui lòng nhập địa chỉ',
-            'images.image' => 'Vui lòng nhập đúng định dạng file ảnh',
-            'images.mimes' => 'Vui lòng nhập đúng định dạng file ảnh',
-            'images.max' => 'Dung lượng ảnh không được vượt quá 5MB',
+            'name.required' => __('Vui lòng nhập vào họ tên'),
+            'email.required' => __('Vui lòng nhập vào email đăng nhập'),
+            'email.unique' => __('Email đăng nhập không thể trùng lặp'),
+            'email.max' => __('Email vượt quá số ký tự cho phép'),
+            'phone.required' => __('Vui lòng nhập số điện thoại liên hệ'),
+            'address.required' => __('Vui lòng nhập địa chỉ'),
+            'images.image' => __('Vui lòng nhập đúng định dạng file ảnh'),
+            'images.mimes' => __('Vui lòng nhập đúng định dạng file ảnh'),
+            'images.max' => __('Dung lượng ảnh không được vượt quá 5MB'),
 
         ];
     }

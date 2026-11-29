@@ -143,8 +143,7 @@
                 <div class="card-header border-0 bg-white pb-0">
                     <h3 class="card-title font-weight-bold text-muted"><i class="fas fa-filter mr-1"></i> Lọc doanh thu</h3>
                 </div>
-                <div class="card-body">
-                    <form action="{{ route('admin.revenue.month') }}" method="GET" class="admin-search-form">
+                <x-admin.filters :action="route('admin.revenue.month')">
                         <div class="row align-items-end">
                             <div class="col-sm-12 col-md-3 mb-3 mb-md-0">
                                 <label class="text-muted" style="font-size: 13px;">Tháng</label>
@@ -176,8 +175,8 @@
                                 <a href="{{ route('admin.home') }}" class="btn btn-secondary admin-reset-btn"><i class="fas fa-arrow-left mr-1"></i> Về dashboard</a>
                             </div>
                         </div>
-                    </form>
-                </div>
+
+</x-admin.filters>
             </div>
 
             <div class="card shadow-sm">

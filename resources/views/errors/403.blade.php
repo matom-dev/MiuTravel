@@ -1,4 +1,9 @@
-@extends('admin.layouts.main')
+@extends(request()->is('admin', 'admin/*') ? 'admin.layouts.main' : 'errors.customer')
+@section('code', '403')
+@section('title', __('Bạn không có quyền truy cập chức năng này.'))
+@section('message', __('Vui lòng đăng nhập bằng tài khoản có quyền truy cập hoặc quay lại trang chủ.'))
+@section('primary-url', route('page.user.account'))
+@section('primary-label', __('Đăng nhập'))
 @section('content')
     <section class="content-header">
         <link href='https://fonts.googleapis.com/css?family=Anton|Passion+One|PT+Sans+Caption' rel='stylesheet' type='text/css'>

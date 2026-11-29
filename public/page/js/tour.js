@@ -13,13 +13,13 @@ $(function () {
 
             if (result.status_code == 200) {
                 __that.parent().find('.btn-status-order').css('display', 'none');
-                __that.text('Đã hủy');
+                __that.text(window.miuT('Đã hủy'));
                 toastr.success(result.message, {timeOut: 3000});
             } else {
-                swal('Thông báo', result.message, "error");
+                swal(window.miuT('Thông báo'), result.message, "error");
             }
         }).fail(function (XMLHttpRequest, textStatus, thrownError) {
-            toastr.error('Đã sảy ra lỗi không thể hủy tour', {timeOut: 3000});
+            toastr.error(window.miuT('Đã sảy ra lỗi không thể hủy tour'), {timeOut: 3000});
         });
     })
 })

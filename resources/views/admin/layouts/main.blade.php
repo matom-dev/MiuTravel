@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
     <meta charset="utf-8">
+    <script>try { if (window.frameElement && window.frameElement.hasAttribute('data-admin-frame')) document.documentElement.classList.add('admin-embedded'); } catch (error) {}</script>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>@yield('title', 'Quản trị Du lịch')</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -21,6 +22,9 @@
     <!-- Custom styles (override AdminLTE) -->
     <link rel="stylesheet" href="{!! asset('admin/dist/css/admin_custom.css') !!}">
 
+    <link rel="stylesheet" href="{{ asset('shared/typography.css') }}?v={{ filemtime(public_path('shared/typography.css')) }}">
+    <link rel="stylesheet" href="{{ asset('admin/dist/css/admin-experience.css') }}?v={{ filemtime(public_path('admin/dist/css/admin-experience.css')) }}">
+
     <!-- CKEditor -->
     <script src="{!! asset('admin/ckeditor/ckeditor.js') !!}"></script>
     <script src="{!! asset('admin/ckfinder/ckfinder.js') !!}"></script>
@@ -28,6 +32,7 @@
     <script>var baseURL = "{!! url('/')!!}"</script>
 
     @yield('style-css')
+    <link rel="stylesheet" href="{{ asset('admin/dist/css/admin-workspace.css') }}?v={{ filemtime(public_path('admin/dist/css/admin-workspace.css')) }}">
 </head>
 <body class="hold-transition sidebar-mini layout-fixed">
 <div class="wrapper">
@@ -60,6 +65,8 @@
 
 </div><!-- /.wrapper -->
 
+@include('admin.common.drawer')
+<script type="application/json" id="admin-panel-state">@json(['success'=>session('success'),'warning'=>session('warning'),'error'=>session('error')])</script>
 <!-- jQuery -->
 <script src="{!! asset('admin/plugins/jquery/jquery.min.js') !!}"></script>
 <!-- Bootstrap 4 -->
@@ -100,6 +107,8 @@
         $('.select2').select2({ width: '100%' });
     });
 </script>
+<script src="{{ asset('admin/dist/js/admin-experience.js') }}?v={{ filemtime(public_path('admin/dist/js/admin-experience.js')) }}" defer></script>
+<script src="{{ asset('admin/dist/js/admin-workspace.js') }}?v={{ filemtime(public_path('admin/dist/js/admin-workspace.js')) }}" defer></script>
 @yield('script')
 </body>
 </html>

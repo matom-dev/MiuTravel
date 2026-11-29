@@ -25,8 +25,7 @@
                 <div class="card-header border-0 bg-white pb-0">
                     <h3 class="card-title font-weight-bold text-muted"><i class="fas fa-search mr-1"></i> Tìm kiếm Bình luận</h3>
                 </div>
-                <div class="card-body">
-                    <form action="" method="GET" class="admin-search-form">
+                <x-admin.filters>
                         <div class="row align-items-end">
                             <div class="col-sm-12 col-md-3 mb-3 mb-md-0">
                                 <label class="text-muted" style="font-size: 13px;">Tên người bình luận</label>
@@ -59,8 +58,8 @@
                                 <a href="{{ route('comment.index') }}" class="btn btn-secondary admin-reset-btn"><i class="fas fa-sync-alt mr-1"></i> Xóa lọc</a>
                             </div>
                         </div>
-                    </form>
-                </div>
+
+</x-admin.filters>
             </div>
 
             <!-- Danh sách -->
@@ -69,7 +68,7 @@
                     <h3 class="card-title font-weight-bold">Danh sách Bình luận</h3>
                 </div>
                 <div class="card-body p-0 table-responsive">
-                    <table class="table table-hover table-striped m-0">
+                    <table class="table table-hover table-striped m-0 admin-record-table">
                         <thead>
                             <tr>
                                 <th width="5%" class="text-center">STT</th>
@@ -100,7 +99,10 @@
                                             </div>
                                         </td>
                                         <td class="align-middle">
-                                            <p class="mb-1 text-break" style="font-size: 14.5px;">{{ $comment->cm_content }}</p>
+                                            @if(mb_strlen($comment->cm_content) > 160)
+                                                <p class="mb-1 text-break">{{ \Illuminate\Support\Str::limit($comment->cm_content,160) }}</p>
+                                                <details class="admin-inline-details"><summary>Đọc đầy đủ</summary><div class="admin-preline">{{ $comment->cm_content }}</div></details>
+                                            @else<p class="mb-1 text-break">{{ $comment->cm_content }}</p>@endif
                                             @php
                                                 $cmLink = null;
                                                 $cmLabel = null;
@@ -126,22 +128,16 @@
                                                     <i class="fas fa-external-link-alt ml-1" style="font-size: 10px;"></i>
                                                 </a>
                                             @endif
-                                            @if($comment->cm_rating)
-                                                <div class="mt-2 text-warning" style="font-size:13px;">
-                                                    @for($star = 1; $star <= 5; $star++)
-                                                        <i class="{{ $star <= $comment->cm_rating ? 'fas' : 'far' }} fa-star"></i>
-                                                    @endfor
-                                                </div>
-                                            @endif
                                             @php $commentImages = is_array($comment->cm_images) ? $comment->cm_images : []; @endphp
                                             @if(!empty($commentImages))
+                                                <details class="admin-inline-details"><summary>{{ count($commentImages) }} ảnh đính kèm</summary>
                                                 <div class="d-flex flex-wrap mt-2" style="gap:6px;">
                                                     @foreach($commentImages as $image)
                                                         <a href="{{ asset(pare_url_file($image)) }}" target="_blank" class="d-inline-block rounded overflow-hidden border" style="width:54px;height:54px;background:#f8f9fa;">
                                                             <img src="{{ asset(pare_url_file($image)) }}" alt="Ảnh check-in" style="width:100%;height:100%;object-fit:cover;">
                                                         </a>
                                                     @endforeach
-                                                </div>
+                                                </div></details>
                                             @endif
                                         </td>
                                         <td class="text-center align-middle">

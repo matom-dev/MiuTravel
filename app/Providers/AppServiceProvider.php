@@ -19,7 +19,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+        $this->app->scoped(\App\Services\PublicContentTranslator::class);
     }
 
     /**
@@ -31,6 +31,12 @@ class AppServiceProvider extends ServiceProvider
     {
         //
         Paginator::useBootstrap();
+
+        View::composer('page.*', function ($view) {
+            if (!request()->is('admin', 'admin/*', 'agency', 'agency/*')) {
+                app(\App\Services\PublicContentTranslator::class)->warm($view->getData());
+            }
+        });
 
         View::composer(['admin.common.navbar', 'page.common.navbar'], function ($view) {
             $adminNotifications = collect();

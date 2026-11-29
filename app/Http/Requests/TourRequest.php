@@ -37,10 +37,11 @@ class TourRequest extends FormRequest
         $rules = [
             //
             't_title' => 'required | max:191 | unique:tours,t_title,'.$this->id,
-            't_location_id' => ['required'],
+            't_location_id' => ['required', 'integer', 'exists:locations,id'],
             't_type' => ['nullable', 'string', Rule::in(array_keys(Tour::TOUR_TYPES))],
-            't_price_adults' => ['required'],
-            't_price_children' => ['required'],
+            't_price_adults' => ['required', 'integer', 'between:0,2000000000'],
+            't_price_children' => ['required', 'integer', 'between:0,2000000000'],
+            't_sale' => ['nullable', 'numeric', 'between:0,100'],
             't_journeys' => ['nullable', 'string', 'max:255'],
             't_duration_days' => ['required', 'integer', 'min:1', 'max:60'],
             't_duration_nights' => ['required', 'integer', 'min:0', 'max:59'],

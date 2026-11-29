@@ -1,0 +1,1 @@
+<span class="cb-status cb-status--{{ ['1' => 'pending', '2' => 'confirmed', '3' => 'paid', '4' => 'completed', '5' => 'cancelled'][$book->b_status] ?? 'unknown' }}"><span aria-hidden="true"></span>{{ __($status[$book->b_status] ?? 'Không rõ') }}</span>

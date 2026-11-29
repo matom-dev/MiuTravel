@@ -1,5 +1,5 @@
 @extends('page.layouts.page')
-@section('title', 'Liên hệ | Miu Travel - Du lịch Việt')
+@section('title', __('Liên hệ | Miu Travel - Du lịch Việt'))
 @section('style')
 <style>
 /* ════════════════════════════════════════════
@@ -334,7 +334,7 @@
 </style>
 @stop
 @section('seo')
-<meta name="description" content="Liên hệ với Miu Travel để được tư vấn tour du lịch tốt nhất. Chúng tôi luôn sẵn sàng hỗ trợ bạn 24/7.">
+<meta name="description" content="{{ __('Liên hệ với Miu Travel để được tư vấn tour du lịch tốt nhất. Chúng tôi luôn sẵn sàng hỗ trợ bạn 24/7.') }}">
 @stop
 
 @section('content')
@@ -346,10 +346,10 @@
         <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-start">
             <div class="col-md-9 ftco-animate pb-5 text-left">
                 <p class="breadcrumbs">
-                    <span class="mr-2"><a href="{{ route('page.home') }}">Trang chủ <i class="fa fa-chevron-right"></i></a></span>
-                    <span>Liên hệ <i class="fa fa-chevron-right"></i></span>
+                    <span class="mr-2"><a href="{{ route('page.home') }}">{{ __('Trang chủ') }} <i class="fa fa-chevron-right"></i></a></span>
+                    <span>{{ __('Liên hệ') }} <i class="fa fa-chevron-right"></i></span>
                 </p>
-                <h1 class="mb-0 bread">Liên hệ với chúng tôi</h1>
+                <h1 class="mb-0 bread">{{ __('Liên hệ với chúng tôi') }}</h1>
             </div>
         </div>
     </div>
@@ -363,8 +363,8 @@
             <div class="contact-info-grid">
                 <div class="contact-info-card">
                     <div class="contact-info-icon"><i class="fa fa-map-marker"></i></div>
-                    <h4>Địa chỉ</h4>
-                    <p>Phường An Hải, Tp. Đà Nẵng</p>
+                    <h4>{{ __('Địa chỉ') }}</h4>
+                    <p>{{ __('Phường An Hải, Tp. Đà Nẵng') }}</p>
                 </div>
                 <div class="contact-info-card">
                     <div class="contact-info-icon"><i class="fa fa-phone"></i></div>
@@ -373,13 +373,13 @@
                 </div>
                 <div class="contact-info-card">
                     <div class="contact-info-icon"><i class="fa fa-envelope"></i></div>
-                    <h4>Email</h4>
+                    <h4>{{ __('Email') }}</h4>
                     <a href="mailto:letoantrung73@gmail.com">letoantrung73@gmail.com</a>
                 </div>
                 <div class="contact-info-card">
                     <div class="contact-info-icon"><i class="fa fa-clock-o"></i></div>
-                    <h4>Giờ làm việc</h4>
-                    <p>T2 – T7: 8:00 – 17:30<br><small style="color:#94a3b8;font-weight:400;">CN: Nghỉ</small></p>
+                    <h4>{{ __('Giờ làm việc') }}</h4>
+                    <p>T2 – T7: 8:00 – 17:30<br><small style="color:#94a3b8;font-weight:400;">{{ __('CN: Nghỉ') }}</small></p>
                 </div>
             </div>
         </div>
@@ -393,9 +393,9 @@
                 {{-- Form gửi tin nhắn --}}
                 <div class="contact-form-card">
                     <div class="contact-form-header">
-                        <span class="sub"><i class="fa fa-paper-plane" style="margin-right:5px;"></i> Gửi tin nhắn</span>
-                        <h2>Chúng tôi luôn lắng nghe bạn</h2>
-                        <p>Hãy để lại thông tin, đội ngũ tư vấn của Miu Travel sẽ liên hệ lại trong vòng 24 giờ.</p>
+                        <span class="sub"><i class="fa fa-paper-plane" style="margin-right:5px;"></i> {{ __('Gửi tin nhắn') }}</span>
+                        <h2>{{ __('Chúng tôi luôn lắng nghe bạn') }}</h2>
+                        <p>{{ __('Hãy để lại thông tin, đội ngũ tư vấn của Miu Travel sẽ liên hệ lại trong vòng 24 giờ.') }}</p>
                     </div>
 
                     @if(session('success'))
@@ -416,27 +416,27 @@
 
                         <div class="cf-row">
                             <div class="cf-group">
-                                <label>Họ và tên <span style="color:#ef4444;">*</span></label>
+                                <label>{{ __('Họ và tên') }} <span style="color:#ef4444;">*</span></label>
                                 <div class="cf-input-wrap">
                                     <i class="fa fa-user cf-icon"></i>
                                     <input type="text" name="name" value="{{ old('name') }}"
-                                        placeholder="Nguyễn Văn A" required>
+                                        placeholder="{{ __('Nguyễn Văn A') }}" required>
                                 </div>
-                                @error('name')<span style="color:#ef4444;font-size:12px;margin-top:4px;">{{ $message }}</span>@enderror
+                                @error('name')<span style="color:#ef4444;font-size:12px;margin-top:4px;">{{ __($message) }}</span>@enderror
                             </div>
                             <div class="cf-group">
-                                <label>Số điện thoại <span style="color:#ef4444;">*</span></label>
+                                <label>{{ __('Số điện thoại') }} <span style="color:#ef4444;">*</span></label>
                                 <div class="cf-input-wrap">
                                     <i class="fa fa-phone cf-icon"></i>
                                     <input type="tel" name="phone" value="{{ old('phone') }}"
                                         placeholder="0886 733 538" required>
                                 </div>
-                                @error('phone')<span style="color:#ef4444;font-size:12px;margin-top:4px;">{{ $message }}</span>@enderror
+                                @error('phone')<span style="color:#ef4444;font-size:12px;margin-top:4px;">{{ __($message) }}</span>@enderror
                             </div>
                         </div>
 
                         <div class="cf-group">
-                            <label>Email</label>
+                            <label>{{ __('Email') }}</label>
                             <div class="cf-input-wrap">
                                 <i class="fa fa-envelope cf-icon"></i>
                                 <input type="email" name="email" value="{{ old('email') }}"
@@ -445,38 +445,38 @@
                         </div>
 
                         <div class="cf-group">
-                            <label>Dịch vụ quan tâm</label>
+                            <label>{{ __('Dịch vụ quan tâm') }}</label>
                             <div class="cf-input-wrap">
                                 <i class="fa fa-compass cf-icon"></i>
                                 <select name="service">
-                                    <option value="">-- Chọn dịch vụ --</option>
-                                    <option value="tour_domestic" {{ old('service') == 'tour_domestic' ? 'selected' : '' }}>Tour du lịch trong nước</option>
-                                    <option value="tour_international" {{ old('service') == 'tour_international' ? 'selected' : '' }}>Tour du lịch nước ngoài</option>
-                                    <option value="hotel" {{ old('service') == 'hotel' ? 'selected' : '' }}>Tư vấn nơi lưu trú</option>
-                                    <option value="custom" {{ old('service') == 'custom' ? 'selected' : '' }}>Tour theo yêu cầu</option>
-                                    <option value="other" {{ old('service') == 'other' ? 'selected' : '' }}>Khác</option>
+                                    <option value="">{{ __('-- Chọn dịch vụ --') }}</option>
+                                    <option value="tour_domestic" {{ old('service') == 'tour_domestic' ? 'selected' : '' }}>{{ __('Tour du lịch trong nước') }}</option>
+                                    <option value="tour_international" {{ old('service') == 'tour_international' ? 'selected' : '' }}>{{ __('Tour du lịch nước ngoài') }}</option>
+                                    <option value="hotel" {{ old('service') == 'hotel' ? 'selected' : '' }}>{{ __('Tư vấn nơi lưu trú') }}</option>
+                                    <option value="custom" {{ old('service') == 'custom' ? 'selected' : '' }}>{{ __('Tour theo yêu cầu') }}</option>
+                                    <option value="other" {{ old('service') == 'other' ? 'selected' : '' }}>{{ __('Khác') }}</option>
                                 </select>
                             </div>
                         </div>
 
                         <div class="cf-group cf-group--textarea">
-                            <label>Nội dung <span style="color:#ef4444;">*</span></label>
+                            <label>{{ __('Nội dung') }} <span style="color:#ef4444;">*</span></label>
                             <div class="cf-input-wrap">
                                 <i class="fa fa-comment cf-icon"></i>
-                                <textarea name="message" placeholder="Bạn cần tư vấn về tour nào? Số lượng người, thời gian, ngân sách dự kiến..." required>{{ old('message') }}</textarea>
+                                <textarea name="message" placeholder="{{ __('Bạn cần tư vấn về tour nào? Số lượng người, thời gian, ngân sách dự kiến...') }}" required>{{ old('message') }}</textarea>
                             </div>
-                            @error('message')<span style="color:#ef4444;font-size:12px;margin-top:4px;">{{ $message }}</span>@enderror
+                            @error('message')<span style="color:#ef4444;font-size:12px;margin-top:4px;">{{ __($message) }}</span>@enderror
                         </div>
 
                         <button type="submit" class="cf-submit" id="contact-submit-btn">
                             <i class="fa fa-paper-plane-o"></i>
-                            Gửi tin nhắn ngay
+                            {{ __('Gửi tin nhắn ngay') }}
                         </button>
 
                         <div class="cf-guarantee">
-                            <span class="cf-guarantee-item"><i class="fa fa-check-circle"></i> Miễn phí tư vấn</span>
-                            <span class="cf-guarantee-item"><i class="fa fa-check-circle"></i> Phản hồi trong 24h</span>
-                            <span class="cf-guarantee-item"><i class="fa fa-check-circle"></i> Bảo mật thông tin</span>
+                            <span class="cf-guarantee-item"><i class="fa fa-check-circle"></i> {{ __('Miễn phí tư vấn') }}</span>
+                            <span class="cf-guarantee-item"><i class="fa fa-check-circle"></i> {{ __('Phản hồi trong 24h') }}</span>
+                            <span class="cf-guarantee-item"><i class="fa fa-check-circle"></i> {{ __('Bảo mật thông tin') }}</span>
                         </div>
                     </form>
                 </div>
@@ -493,7 +493,7 @@
 
                     {{-- Social links --}}
                     <div class="contact-social-card">
-                        <h4><i class="fa fa-share-alt" style="color:var(--primary,#f15d30);margin-right:8px;"></i>Kết nối với Miu Travel</h4>
+                        <h4><i class="fa fa-share-alt" style="color:var(--primary,#f15d30);margin-right:8px;"></i>{{ __('Kết nối với Miu Travel') }}</h4>
                         <div class="contact-social-links">
                             <a href="https://www.facebook.com/toantrung.tomle" target="_blank" class="contact-social-link contact-social-link--fb">
                                 <i class="fa fa-facebook"></i> Facebook
@@ -520,7 +520,7 @@
                             <i class="fa fa-phone" style="font-size:20px;"></i>
                         </div>
                         <div>
-                            <div style="font-size:12px;font-weight:600;opacity:.85;letter-spacing:1px;text-transform:uppercase;">Gọi ngay để được tư vấn</div>
+                            <div style="font-size:12px;font-weight:600;opacity:.85;letter-spacing:1px;text-transform:uppercase;">{{ __('Gọi ngay để được tư vấn') }}</div>
                             <div style="font-size:1.5rem;font-weight:900;line-height:1.2;">0886 733 538</div>
                         </div>
                     </a>

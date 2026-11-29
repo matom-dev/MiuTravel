@@ -1,7 +1,7 @@
 @extends('page.layouts.page')
-@section('title', $agency->name.' | Đại lý du lịch | Miu Travel')
+@section('title', $agency->name.(' ' . __('| Đại lý du lịch | Miu Travel') . ''))
 @section('seo')
-<meta name="description" content="Tìm hiểu về {{ $agency->name }} và {{ $tourCount }} tour du lịch đang giới thiệu trên Miu Travel.">
+<meta name="description" content="{{ __('Tìm hiểu về :value1 và :value2 tour du lịch đang giới thiệu trên Miu Travel.', ['value1' => ($agency->name), 'value2' => ($tourCount)]) }}">
 @endsection
 @section('style')
 <style>
@@ -12,37 +12,37 @@
 </style>
 @endsection
 @section('content')
-<section class="public-agency-hero"><div class="container"><div><a href="{{ route('tour') }}">Tour du lịch</a> / Đại lý tổ chức</div><h1>{{ $agency->name }}</h1></div></section>
+<section class="public-agency-hero"><div class="container"><div><a href="{{ route('tour') }}">{{ __('Tour du lịch') }}</a> {{ __('/ Đại lý tổ chức') }}</div><h1>{{ $agency->name }}</h1></div></section>
 <section class="public-agency-section"><div class="container">
     <div class="public-agency-card"><div class="public-agency-grid">
         <div class="public-agency-logo">@if($agency->logo)<img src="{{ asset(pare_url_file($agency->logo)) }}" alt="Logo {{ $agency->name }}">@else<i class="fa fa-building-o" aria-hidden="true"></i>@endif</div>
-        <div><h2>Về {{ $agency->name }}</h2>
-            @if($agency->description)<p class="public-agency-desc">{{ $agency->description }}</p>@endif
-            <div class="public-agency-stats"><div class="public-agency-stat"><strong>{{ number_format($tourCount) }}</strong><span>Tour công khai do đại lý tổ chức</span></div></div>
-            <div class="public-agency-contacts">@if($agency->address)<span><i class="fa fa-map-marker"></i> {{ $agency->address }}</span>@endif @if($agency->phone)<a href="tel:{{ preg_replace('/[^0-9+]/','',$agency->phone) }}"><i class="fa fa-phone"></i> {{ $agency->phone }}</a>@endif @if($agency->email)<a href="mailto:{{ $agency->email }}"><i class="fa fa-envelope-o"></i> {{ $agency->email }}</a>@endif</div>
+        <div><h2>{{ __('Về :value1', ['value1' => ($agency->name)]) }}</h2>
+            @if($agency->description)<p class="public-agency-desc">{{ public_content($agency->description) }}</p>@endif
+            <div class="public-agency-stats"><div class="public-agency-stat"><strong>{{ number_format($tourCount) }}</strong><span>{{ __('Tour công khai do đại lý tổ chức') }}</span></div></div>
+            <div class="public-agency-contacts">@if($agency->address)<span><i class="fa fa-map-marker"></i> {{ public_content($agency->address) }}</span>@endif @if($agency->phone)<a href="tel:{{ preg_replace('/[^0-9+]/','',$agency->phone) }}"><i class="fa fa-phone"></i> {{ $agency->phone }}</a>@endif @if($agency->email)<a href="mailto:{{ $agency->email }}"><i class="fa fa-envelope-o"></i> {{ $agency->email }}</a>@endif</div>
         </div>
     </div></div>
-    <h3 class="mb-3">Tour và đánh giá của khách hàng</h3>
+    <h3 class="mb-3">{{ __('Tour và đánh giá của khách hàng') }}</h3>
     <div class="public-agency-list">
         @foreach($tours as $tour)
             @php $tourUrl = route('tour.detail', ['id' => $tour->id, 'slug' => safeTitle($tour->t_title)]); @endphp
             <article class="public-agency-tour">
-                <a class="public-agency-tour__image" href="{{ $tourUrl }}" aria-label="Xem tour {{ $tour->t_title }}"><img src="{{ $tour->t_image ? asset(pare_url_file($tour->t_image)) : asset('admin/dist/img/no-image.png') }}" alt="{{ $tour->t_title }}" loading="lazy"></a>
+                <a class="public-agency-tour__image" href="{{ $tourUrl }}" aria-label="{{ __('Xem tour :value1', ['value1' => public_content($tour->t_title)]) }}"><img src="{{ $tour->t_image ? asset(pare_url_file($tour->t_image)) : asset('admin/dist/img/no-image.png') }}" alt="{{ public_content($tour->t_title) }}" loading="lazy"></a>
                 <div class="public-agency-tour__body">
-                    <p class="public-agency-tour__organizer"><i class="fa fa-building-o" aria-hidden="true"></i> Tổ chức bởi <a href="{{ route('agency.public', $agency->id) }}">{{ $agency->name }}</a></p>
-                    <h4 class="public-agency-tour__title"><a href="{{ $tourUrl }}">{{ $tour->t_title }}</a></h4>
+                    <p class="public-agency-tour__organizer"><i class="fa fa-building-o" aria-hidden="true"></i> {{ __('Tổ chức bởi') }} <a href="{{ route('agency.public', $agency->id) }}">{{ $agency->name }}</a></p>
+                    <h4 class="public-agency-tour__title"><a href="{{ $tourUrl }}">{{ public_content($tour->t_title) }}</a></h4>
                     @if($tour->review_count)
                         <div class="public-agency-tour__rating">
                             @if($tour->average_rating)<span><i class="fa fa-star" aria-hidden="true"></i> <strong>{{ number_format($tour->average_rating, 1, ',', '.') }}/5</strong></span>@endif
-                            <span>{{ $tour->review_count }} đánh giá đã duyệt</span>
+                            <span>{{ __(':value1 đánh giá đã duyệt', ['value1' => ($tour->review_count)]) }}</span>
                         </div>
                         @if($tour->latestApprovedReview)
-                            <div class="public-agency-tour__review"><p>“{{ $tour->latestApprovedReview->cm_content }}”</p><small>{{ $tour->latestApprovedReview->user?->name ?: 'Khách hàng' }}</small></div>
+                            <div class="public-agency-tour__review"><p>“{{ $tour->latestApprovedReview->cm_content }}”</p><small>{{ $tour->latestApprovedReview->user?->name ?: __('Khách hàng') }}</small></div>
                         @endif
                     @else
-                        <p class="public-agency-tour__empty">Chưa có đánh giá từ khách hàng.</p>
+                        <p class="public-agency-tour__empty">{{ __('Chưa có đánh giá từ khách hàng.') }}</p>
                     @endif
-                    <a class="public-agency-tour__link" href="{{ $tourUrl }}#comments">Xem đánh giá và thông tin tour <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                    <a class="public-agency-tour__link" href="{{ $tourUrl }}#comments">{{ __('Xem đánh giá và thông tin tour') }} <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
             </article>
         @endforeach

@@ -26,7 +26,7 @@ class BookTourController extends Controller
             'classStatus'      => $bookTour::CLASS_STATUS,
         ]);
 
-        view()->composer(['admin.book_tour.*'], function ($view) use ($tour) {
+        view()->composer(['admin.book_tour.index'], function ($view) use ($tour) {
             $view->with('tours', $tour::get());
         });
 
@@ -63,9 +63,22 @@ class BookTourController extends Controller
             : $documents->exportPdf($bookTours);
     }
 
+    public function show(Request $request, int $id)
+    {
+        // Apply the same assignment scope as the list, independently of its filters.
+        $book = $this->filteredBookings(new Request)->whereKey($id)->firstOrFail();
+        $admin = auth('admins')->user();
+        $canManageAllBookings = $this->canManageAllBookings($admin);
+        $canOperateThisBooking = $this->canOperateAssignedBooking($book, $admin);
+        $staffUsers = $canManageAllBookings ? $this->staffUsers() : collect();
+        $backUrl = route('book.tour.index', $request->query());
+
+        return view('admin.book_tour.show', compact('book', 'staffUsers', 'canManageAllBookings', 'canOperateThisBooking', 'backUrl'));
+    }
+
     public function downloadConfirmation($id, BookingDocumentService $documents)
     {
-        $bookTour = BookTour::with(['tour', 'user'])->findOrFail($id);
+        $bookTour = $this->filteredBookings(new Request)->whereKey($id)->firstOrFail();
 
         return $documents->confirmation($bookTour);
     }
@@ -147,7 +160,9 @@ class BookTourController extends Controller
                 'cancel_reason' => $newStatus === BookTour::STATUS_CANCELLED ? $note : null,
             ]);
 
-            return redirect()->route('book.tour.index')->with('success', 'Cập nhật trạng thái thành công');
+            return redirect()->route($request->boolean('return_to_detail') ? 'book.tour.show' : 'book.tour.index',
+                $request->boolean('return_to_detail') ? ['id' => $bookTour->id] : [])
+                ->with('success', 'Cập nhật trạng thái thành công');
         } catch (\DomainException $exception) {
             return redirect()->back()->with('error', $exception->getMessage());
         } catch (\Exception $exception) {

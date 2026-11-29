@@ -1,6 +1,13 @@
 <div class="container-fluid admin-form-page">
+    @if(isset($user) && $user->invitation_token)
+    <div class="invitation-notice"><i class="fas fa-envelope-open-text" aria-hidden="true"></i><div><strong>Đang chờ kích hoạt tài khoản</strong><p>{{ $user->invitation_sent_at ? 'Lần gửi gần nhất: '.$user->invitation_sent_at->format('d/m/Y H:i') : 'Chưa gửi được email mời.' }} · Lời mời có hiệu lực 48 giờ.</p>
+    <form method="post" action="{{ route('user.invitation.resend', $user->id) }}" class="mt-3">@csrf<button class="btn btn-outline-primary btn-sm">Gửi lại lời mời</button></form></div></div>
+    @elseif(!isset($user))
+    <div class="invitation-notice"><i class="fas fa-paper-plane" aria-hidden="true"></i><div><strong>Cấp tài khoản qua email</strong><p>Người dùng nhận email, tự tạo mật khẩu và kích hoạt tài khoản. Vui lòng kiểm tra địa chỉ email trước khi gửi.</p></div></div>
+    @endif
     <form role="form" action="" method="post" enctype="multipart/form-data">
         @csrf
+        <input type="hidden" name="account_type" value="{{ $accountType ?? 'staff' }}">
         <div class="row">
             <!-- Cột trái: Avatar -->
             <div class="col-md-3 admin-sticky-sidebar">
@@ -66,7 +73,7 @@
                         <button type="submit" name="submit" class="btn btn-primary w-100 py-2 font-weight-bold mb-2"
                                 value="{{ isset($user) ? 'update' : 'create' }}">
                             <i class="fas fa-save mr-1"></i>
-                            {{ isset($user) ? 'Cập nhật người dùng' : 'Tạo người dùng mới' }}
+                            {{ isset($user) ? 'Lưu thay đổi' : 'Tạo tài khoản & gửi lời mời' }}
                         </button>
                         <button type="reset" class="btn btn-outline-secondary w-100 py-2">
                             <i class="fas fa-undo mr-1"></i> Hủy thay đổi
@@ -93,7 +100,7 @@
                                     </label>
                                     <input type="text"
                                            class="form-control px-3 py-2"
-                                           id="inputName"
+                                           id="inputName" required maxlength="191"
                                            placeholder="Nhập họ và tên..."
                                            name="name"
                                            value="{{ old('name', isset($user->name) ? $user->name : '') }}"
@@ -114,7 +121,7 @@
                                     </label>
                                     <input type="email"
                                            class="form-control px-3 py-2"
-                                           id="inputEmail"
+                                           id="inputEmail" required maxlength="191"
                                            placeholder="Nhập địa chỉ email..."
                                            name="email"
                                            value="{{ old('email', isset($user->email) ? $user->email : '') }}"
@@ -151,14 +158,14 @@
                             <!-- Vai trò -->
                             <div class="col-md-6">
                                 <div class="form-group mb-4">
-                                    <label class="font-weight-bold text-muted">
-                                        Vai trò <sup class="text-danger">(*)</sup>
+                                    <label for="roleSelect" class="font-weight-bold text-muted">
+                                        Vai trò @if(($accountType ?? 'staff') !== 'customers')<sup class="text-danger">(*)</sup>@endif
                                     </label>
-                                    <select name="role" id="roleSelect" class="form-control custom-select px-3 py-2" style="border-radius: 8px;">
-                                        <option value="">-- Chọn vai trò --</option>
-                                        @if($roles)
-                                            @foreach($roles as $role)
-                                                <option {{ old('role', isset($listRoleUser->role_id) ? $listRoleUser->role_id : '') == $role->id ? 'selected' : '' }}
+                                    <select name="role" id="roleSelect" @required(($accountType ?? 'staff') !== 'customers') class="form-control custom-select px-3 py-2" style="border-radius: 8px;">
+                                        <option value="">{{ ($accountType ?? '') === 'customers' ? 'Khách hàng · không có quyền quản trị' : '-- Chọn vai trò --' }}</option>
+                                        @if($formRoles ?? $roles)
+                                            @foreach(($formRoles ?? $roles) as $role)
+                                                <option {{ old('role', $listRoleUser->role_id ?? (($accountType ?? '') === 'agencies' ? ($formRoles ?? $roles)->first()?->id : '')) == $role->id ? 'selected' : '' }}
                                                         data-agency="{{ $role->name === 'dai-ly-du-lich' ? '1' : '0' }}"
                                                         value="{{ $role->id }}">
                                                     {{ $role->display_name }}
@@ -180,31 +187,9 @@
                                     <input type="text" id="agencyName" name="agency_name" class="form-control px-3 py-2"
                                            value="{{ old('agency_name', $user->agency->name ?? '') }}" maxlength="255">
                                     @error('agency_name')<span class="text-danger small mt-1 d-block">{{ $message }}</span>@enderror
-                                    <small class="text-muted">Nhân sự này chỉ quản lý tour và đăng ký thuộc đại lý được cấp.</small>
+                                    <small class="text-muted">Tài khoản này chỉ quản lý tour và đăng ký thuộc đại lý được cấp.</small>
                                 </div>
                             </div>
-
-                            <!-- Mật khẩu (chỉ hiện khi tạo mới) -->
-                            @if(!isset($user->password) && empty($user->password ?? ''))
-                                <div class="col-md-6">
-                                    <div class="form-group mb-4 {{ $errors->has('password') ? 'has-error' : '' }}">
-                                        <label for="inputPassword" class="font-weight-bold text-muted">
-                                            Mật khẩu <sup class="text-danger">(*)</sup>
-                                        </label>
-                                        <input type="password"
-                                               name="password"
-                                               class="form-control px-3 py-2"
-                                               id="inputPassword"
-                                               placeholder="Nhập mật khẩu..."
-                                               style="border-radius: 8px;">
-                                        @if($errors->has('password'))
-                                            <span class="text-danger small mt-1 d-block">
-                                                <i class="fas fa-exclamation-circle mr-1"></i>{{ $errors->first('password') }}
-                                            </span>
-                                        @endif
-                                    </div>
-                                </div>
-                            @endif
 
                             <!-- Trạng thái -->
                             <div class="col-md-12">

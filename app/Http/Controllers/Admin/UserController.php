@@ -8,8 +8,10 @@ use App\Models\Agency;
 use App\Models\Role;
 use App\Models\User;
 use App\Services\AdminAuditLogger;
+use App\Services\AccountInvitationService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Str;
 
 class UserController extends Controller
 {
@@ -55,12 +57,19 @@ class UserController extends Controller
         return $this->renderUserList($request, 'customers');
     }
 
+    public function agencies(Request $request)
+    {
+        return $this->renderUserList($request, 'agencies');
+    }
+
     private function renderUserList(Request $request, string $listType)
     {
-        $users = User::with('userRole');
+        $users = User::with(['userRole', 'agency']);
 
         if ($listType === 'customers') {
             $this->scopeCustomers($users);
+        } elseif ($listType === 'agencies') {
+            $this->scopeAgencies($users);
         } else {
             $this->scopeStaff($users);
         }
@@ -73,15 +82,19 @@ class UserController extends Controller
 
         $staffCount = $this->countStaffUsers();
         $customerCount = $this->countCustomerUsers();
+        $agencyQuery = User::query();
+        $this->scopeAgencies($agencyQuery);
+        $agencyCount = $agencyQuery->count();
         $filterRoles = $this->getFilterRoles($listType);
 
-        return view('admin.user.index', compact('users', 'listType', 'staffCount', 'customerCount', 'filterRoles'));
+        return view('admin.user.index', compact('users', 'listType', 'staffCount', 'customerCount', 'agencyCount', 'filterRoles'));
     }
 
     private function applyFilters($users, Request $request): void
     {
         if ($request->name) {
-            $users->where('name', 'like', '%'.$request->name.'%');
+            $users->where(fn ($query) => $query->where('name', 'like', '%'.$request->name.'%')
+                ->orWhereHas('agency', fn ($agency) => $agency->where('name', 'like', '%'.$request->name.'%')));
         }
         if ($request->email) {
             $users->where('email', 'like', '%'.$request->email.'%');
@@ -102,6 +115,7 @@ class UserController extends Controller
 
     private function scopeStaff($users): void
     {
+        $users->whereDoesntHave('agency')->whereDoesntHave('userRole', fn ($role) => $role->where('name', 'dai-ly-du-lich'));
         $users->whereHas('userRole', function ($role) {
             $this->scopeInternalRole($role);
         });
@@ -109,15 +123,21 @@ class UserController extends Controller
 
     private function scopeCustomers($users): void
     {
+        $users->whereDoesntHave('agency')->whereDoesntHave('userRole', fn ($role) => $role->where('name', 'dai-ly-du-lich'));
         $users->whereDoesntHave('userRole', function ($role) {
             $this->scopeInternalRole($role);
         });
     }
 
+    private function scopeAgencies($users): void
+    {
+        $users->where(fn ($query) => $query->whereHas('agency')->orWhereHas('userRole', fn ($role) => $role->where('name', 'dai-ly-du-lich')));
+    }
+
     private function scopeInternalRole($role): void
     {
         $role->where(function ($query) {
-            $query->whereNotIn('name', self::CUSTOMER_ROLE_NAMES)
+            $query->whereNotIn('name', [...self::CUSTOMER_ROLE_NAMES, 'dai-ly-du-lich'])
                 ->orWhereNull('name');
         })->where(function ($query) {
             $query->whereNotIn('display_name', self::CUSTOMER_ROLE_DISPLAY_NAMES)
@@ -150,6 +170,8 @@ class UserController extends Controller
                 $query->whereIn('name', self::CUSTOMER_ROLE_NAMES)
                     ->orWhereIn('display_name', self::CUSTOMER_ROLE_DISPLAY_NAMES);
             });
+        } elseif ($listType === 'agencies') {
+            $roles->where('name', 'dai-ly-du-lich');
         } else {
             $this->scopeInternalRole($roles);
         }
@@ -162,10 +184,11 @@ class UserController extends Controller
      *
      * @return Response
      */
-    public function create()
+    public function create(Request $request)
     {
-        //
-        return view('admin.user.create');
+        $accountType = in_array($request->query('type'), ['agencies', 'customers'], true) ? $request->query('type') : 'staff';
+
+        return view('admin.user.create', ['accountType' => $accountType, 'formRoles' => $this->getFilterRoles($accountType)]);
     }
 
     /**
@@ -183,7 +206,8 @@ class UserController extends Controller
             $user->name = $request->name;
             $user->email = $request->email;
             $user->phone = $request->phone;
-            $user->password = bcrypt($request->password);
+            $user->password = bcrypt(Str::random(64));
+            $user->invitation_token = hash('sha256', Str::random(64));
             $user->status = $request->status;
             if ($request->hasFile('images')) {
                 $image = upload_image('images');
@@ -192,21 +216,45 @@ class UserController extends Controller
                 }
             }
             if ($user->save()) {
-                \DB::table('role_user')->insert(['role_id' => $request->role, 'user_id' => $user->id]);
+                if ($request->filled('role')) {
+                    \DB::table('role_user')->insert(['role_id' => $request->role, 'user_id' => $user->id]);
+                }
                 $this->syncAgencyProfile($user, $request);
             }
             $this->auditLogger->log('user.created', $user, [
-                'role_id' => (int) $request->role,
+                'role_id' => $request->filled('role') ? (int) $request->role : null,
                 'status' => (int) $user->status,
             ], $request);
 
             \DB::commit();
-
-            return redirect()->back()->with('success', 'Thêm mới thành công');
         } catch (\Exception $exception) {
             \DB::rollBack();
 
             return redirect()->back()->with('error', 'Đã xảy ra lỗi khi lưu dữ liệu');
+        }
+
+        return $this->sendInvitation($user);
+    }
+
+    public function resendInvitation(int $id)
+    {
+        $user = User::findOrFail($id);
+        abort_unless($user->invitation_token, 422, 'Tài khoản đã được kích hoạt.');
+
+        return $this->sendInvitation($user);
+    }
+
+    private function sendInvitation(User $user)
+    {
+        try {
+            app(AccountInvitationService::class)->send($user);
+            $this->auditLogger->log('user.invited', $user);
+
+            return redirect()->route('user.update', $user->id)->with('success', 'Đã gửi email mời tạo mật khẩu. Liên kết có hiệu lực 48 giờ.');
+        } catch (\Throwable $exception) {
+            report($exception);
+
+            return redirect()->route('user.update', $user->id)->with('warning', 'Đã lưu tài khoản nhưng chưa gửi được email. Kiểm tra cấu hình email rồi chọn Gửi lại lời mời.');
         }
     }
 
@@ -226,15 +274,18 @@ class UserController extends Controller
         ])->find($id);
         $listRoleUser = \DB::table('role_user')->where('user_id', $id)->first();
         if (! $user) {
-            return redirect()->route('get.list.user')->with('danger', 'Quyền không tồn tại');
+            return redirect()->route('user.index')->with('error', 'Tài khoản không tồn tại');
         }
 
+        $accountType = $user->agency || $user->hasRoleName('dai-ly-du-lich') ? 'agencies' : ($user->userRole->isEmpty() || $user->hasRoleName(self::CUSTOMER_ROLE_NAMES) ? 'customers' : 'staff');
         $viewData = [
             'user' => $user,
             'listRoleUser' => $listRoleUser,
+            'accountType' => $accountType,
+            'formRoles' => $this->getFilterRoles($accountType),
         ];
 
-        return view('admin.user.create', $viewData);
+        return view('admin.user.edit', $viewData);
     }
 
     /**
@@ -250,6 +301,7 @@ class UserController extends Controller
         \DB::beginTransaction();
         try {
             $user = User::find($id);
+            $resendForChangedEmail = $user->invitation_token && $user->email !== $request->email;
             $user->name = $request->name;
             $user->email = $request->email;
             $user->phone = $request->phone;
@@ -264,16 +316,22 @@ class UserController extends Controller
             if ($user->save()) {
                 $oldRole = \DB::table('role_user')->where('user_id', $id)->value('role_id');
                 \DB::table('role_user')->where('user_id', $id)->delete();
-                \DB::table('role_user')->insert(['role_id' => $request->role, 'user_id' => $user->id]);
+                if ($request->filled('role')) {
+                    \DB::table('role_user')->insert(['role_id' => $request->role, 'user_id' => $user->id]);
+                }
                 $this->syncAgencyProfile($user, $request);
             }
             $this->auditLogger->log('user.updated', $user, [
                 'old_role_id' => isset($oldRole) ? (int) $oldRole : null,
-                'new_role_id' => (int) $request->role,
+                'new_role_id' => $request->filled('role') ? (int) $request->role : null,
                 'status' => (int) $user->status,
             ], $request);
 
             \DB::commit();
+
+            if ($resendForChangedEmail) {
+                return $this->sendInvitation($user);
+            }
 
             return redirect()->back()->with('success', 'Chỉnh sửa thành công');
         } catch (\Exception $exception) {

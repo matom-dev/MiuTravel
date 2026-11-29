@@ -1,5 +1,5 @@
 @extends('admin.layouts.main')
-@section('title', '')
+@section('title', 'Nhóm quyền')
 @section('content')
     <section class="content-header">
         <div class="container-fluid">
@@ -21,16 +21,16 @@
             <div class="row">
                 <div class="col-12">
                     <div class="card">
-                        <div class="card-header">
+                        <div class="card-header"><h1 class="card-title">Nhóm quyền</h1>
                             <div class="card-tools">
                                 <div class="btn-group">
-                                    <a href="{{ route('group.permission.create') }}"><button type="button" class="btn btn-block btn-info"><i class="fa fa-plus"></i> Tạo mới</button></a>
+                                    <a data-admin-drawer data-drawer-title="Thêm nhóm quyền" href="{{ route('group.permission.create') }}" class="btn btn-primary"><i class="fa fa-plus"></i> Tạo mới</a>
                                 </div>
                             </div>
                         </div>
                         <!-- /.card-header -->
                         <div class="card-body table-responsive p-0">
-                            <table class="table table-hover text-nowrap table-bordered">
+                            <table class="table table-hover text-nowrap table-bordered admin-record-table">
                                 <thead>
                                     <tr>
                                         <th width="4%" class=" text-center">STT</th>
@@ -48,7 +48,7 @@
                                                 <td>{{ $permissionGroup->name }}</td>
                                                 <td>{{ $permissionGroup->description }}</td>
                                                 <td class="text-center">
-                                                    <a class="btn btn-primary btn-sm" href="{{ route('group.permission.update', $permissionGroup->id) }}">
+                                                    <a data-admin-drawer data-drawer-title="Chỉnh sửa thông tin" class="btn btn-primary btn-sm" href="{{ route('group.permission.update', $permissionGroup->id) }}">
                                                         <i class="fas fa-pencil-alt"></i>
                                                     </a>
                                                     <a class="btn btn-danger btn-sm btn-delete btn-confirm-delete" href="{{ route('group.permission.delete', $permissionGroup->id) }}">

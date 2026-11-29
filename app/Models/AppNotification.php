@@ -44,4 +44,17 @@ class AppNotification extends Model
         return $this->belongsTo(User::class, 'receiver_id');
     }
 
+    public function localizedMessage(): string
+    {
+        // Render booking updates locally; notification data never goes to a translation API.
+        if ($this->type === 'booking_status_updated' && preg_match('/^Đơn "(.*)" khởi hành ngày (.*?) - ngày về (.*?) đã chuyển sang trạng thái .*?\. Tổng tiền tạm tính: (.*?) đ\.$/u', $this->message, $parts)) {
+            return __('Đơn ":tour" khởi hành ngày :start - ngày về :end đã chuyển sang trạng thái :status. Tổng tiền tạm tính: :total đ.', [
+                'tour' => public_content($parts[1]), 'start' => $parts[2], 'end' => $parts[3],
+                'status' => __(BookTour::STATUS[$this->data['new_status'] ?? 0] ?? 'mới'), 'total' => $parts[4],
+            ]);
+        }
+
+        return __($this->message);
+    }
+
 }

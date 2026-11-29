@@ -1,5 +1,5 @@
 @extends('page.layouts.page')
-@section('title', 'Giới thiệu & Liên hệ | Miu Travel')
+@section('title', __('Giới thiệu & Liên hệ | Miu Travel'))
 @section('style')
 <style>
     /* ═══════════════════════════════════════════════
@@ -1270,7 +1270,7 @@
 @stop
 @section('seo')
 <meta name="description"
-    content="Giới thiệu Miu Travel và liên hệ tư vấn tour, khách sạn, thuê xe. Chúng tôi luôn sẵn sàng hỗ trợ bạn.">
+    content="{{ __('Giới thiệu Miu Travel và liên hệ tư vấn tour, khách sạn, thuê xe. Chúng tôi luôn sẵn sàng hỗ trợ bạn.') }}">
 @stop
 
 @section('content')
@@ -1278,11 +1278,11 @@
     <section class="miu-page-banner">
         <div class="container">
             <p class="breadcrumbs">
-                <span class="mr-2"><a href="{{ route('page.home') }}">Trang chủ <i
+                <span class="mr-2"><a href="{{ route('page.home') }}">{{ __('Trang chủ') }} <i
                             class="fa fa-chevron-right"></i></a></span>
-                <span>Giới thiệu</span>
+                <span>{{ __('Giới thiệu') }}</span>
             </p>
-            <h1 class="miu-page-banner-title">Công ty du lịch địa phương</h1>
+            <h1 class="miu-page-banner-title">{{ __('Công ty du lịch địa phương') }}</h1>
         </div>
     </section>
 
@@ -1292,36 +1292,33 @@
                 <div>
                     <h1 class="miu-heading">Miu Travel</h1>
                     <p class="miu-copy">
-                        Miu Travel đồng hành cùng du khách khám phá Quảng Bình, Quảng Trị và miền Trung bằng những
-                        lịch trình rõ ràng, dịch vụ được chọn lọc và đội ngũ tư vấn am hiểu địa phương. Chúng tôi kết
-                        nối tour tham quan, khách sạn, thuê xe và kinh nghiệm điểm đến thành một hành trình liền mạch,
-                        giúp khách dễ chuẩn bị, dễ lựa chọn và yên tâm hơn trước mỗi chuyến đi.
+                        {{ __('Miu Travel đồng hành cùng du khách khám phá Quảng Bình, Quảng Trị và miền Trung bằng những lịch trình rõ ràng, dịch vụ được chọn lọc và đội ngũ tư vấn am hiểu địa phương. Chúng tôi kết nối tour tham quan, khách sạn, thuê xe và kinh nghiệm điểm đến thành một hành trình liền mạch, giúp khách dễ chuẩn bị, dễ lựa chọn và yên tâm hơn trước mỗi chuyến đi.') }}
                     </p>
 
                     <div class="miu-actions">
                         <a href="{{ route('tour') }}" class="miu-btn miu-btn-primary">
-                            <i class="fa fa-compass"></i> Xem tour đang mở
+                            <i class="fa fa-compass"></i> {{ __('Xem tour đang mở') }}
                         </a>
                         <a href="#lien-he" class="miu-btn miu-btn-ghost">
-                            <i class="fa fa-phone"></i> Liên hệ Miu Travel
+                            <i class="fa fa-phone"></i> {{ __('Liên hệ Miu Travel') }}
                         </a>
                     </div>
 
-                    <img src="{{ asset('page/images/rating-5-sao.png') }}" alt="Đánh giá 5 sao từ khách hàng"
+                    <img src="{{ asset('page/images/rating-5-sao.png') }}" alt="{{ __('Đánh giá 5 sao từ khách hàng') }}"
                         class="miu-rating-image">
 
-                    <div class="miu-hero-stats" aria-label="Số liệu nổi bật của Miu Travel">
+                    <div class="miu-hero-stats" aria-label="{{ __('Số liệu nổi bật của Miu Travel') }}">
                         <div class="miu-hero-stat">
                             <b>10+</b>
-                            <span>Năm kinh nghiệm</span>
+                            <span>{{ __('Năm kinh nghiệm') }}</span>
                         </div>
                         <div class="miu-hero-stat">
                             <b>500+</b>
-                            <span>Tour đã thực hiện</span>
+                            <span>{{ __('Tour đã thực hiện') }}</span>
                         </div>
                         <div class="miu-hero-stat">
                             <b>24/7</b>
-                            <span>Hỗ trợ du khách</span>
+                            <span>{{ __('Hỗ trợ du khách') }}</span>
                         </div>
                     </div>
 
@@ -1330,9 +1327,8 @@
                 <div class="miu-hero-media" aria-hidden="true">
                     <div class="miu-hero-photo miu-hero-photo-main"></div>
                     <div class="miu-hero-note">
-                        <b>Đi để khám phá</b>
-                        <span>Mỗi chuyến đi được chuẩn bị kỹ từ lịch trình, lưu trú, di chuyển đến trải nghiệm tại điểm
-                            đến.</span>
+                        <b>{{ __('Đi để khám phá') }}</b>
+                        <span>{{ __('Mỗi chuyến đi được chuẩn bị kỹ từ lịch trình, lưu trú, di chuyển đến trải nghiệm tại điểm đến.') }}</span>
                     </div>
                 </div>
             </div>
@@ -1352,39 +1348,36 @@
                 </div>
 
                 <div>
-                    <span class="miu-eyebrow"><i class="fa fa-leaf"></i> Câu chuyện Miu Travel</span>
-                    <h2 class="miu-heading">Từ hiểu địa phương đến tạo nên hành trình đáng nhớ</h2>
+                    <span class="miu-eyebrow"><i class="fa fa-leaf"></i> {{ __('Câu chuyện Miu Travel') }}</span>
+                    <h2 class="miu-heading">{{ __('Từ hiểu địa phương đến tạo nên hành trình đáng nhớ') }}</h2>
                     <p class="miu-story-lead">
-                        Miu Travel không chỉ bán tour, chúng tôi giúp khách chọn đúng trải nghiệm, đúng thời điểm và
-                        đúng nhu cầu của từng nhóm đi.
+                        {{ __('Miu Travel không chỉ bán tour, chúng tôi giúp khách chọn đúng trải nghiệm, đúng thời điểm và đúng nhu cầu của từng nhóm đi.') }}
                     </p>
                     <p class="miu-copy">
-                        Với lợi thế am hiểu điểm đến miền Trung, Miu Travel tập trung xây dựng các hành trình thực tế:
-                        lịch trình dễ theo dõi, chi phí minh bạch, dịch vụ lưu trú và vận chuyển được kiểm tra kỹ trước
-                        khi giới thiệu đến khách hàng.
+                        {{ __('Với lợi thế am hiểu điểm đến miền Trung, Miu Travel tập trung xây dựng các hành trình thực tế: lịch trình dễ theo dõi, chi phí minh bạch, dịch vụ lưu trú và vận chuyển được kiểm tra kỹ trước khi giới thiệu đến khách hàng.') }}
                     </p>
 
                     <div class="miu-principles">
                         <div class="miu-principle">
                             <i class="fa fa-map-signs"></i>
-                            <h3>Rõ lịch trình</h3>
-                            <p>Thông tin điểm đến, thời gian, dịch vụ và chi phí được trình bày dễ hiểu trước khi đặt.
+                            <h3>{{ __('Rõ lịch trình') }}</h3>
+                            <p>{{ __('Thông tin điểm đến, thời gian, dịch vụ và chi phí được trình bày dễ hiểu trước khi đặt.') }}
                             </p>
                         </div>
                         <div class="miu-principle">
                             <i class="fa fa-handshake-o"></i>
-                            <h3>Đồng hành thật</h3>
-                            <p>Đội ngũ tư vấn hỗ trợ trước, trong và sau chuyến đi để khách luôn yên tâm.</p>
+                            <h3>{{ __('Đồng hành thật') }}</h3>
+                            <p>{{ __('Đội ngũ tư vấn hỗ trợ trước, trong và sau chuyến đi để khách luôn yên tâm.') }}</p>
                         </div>
                         <div class="miu-principle">
                             <i class="fa fa-shield"></i>
-                            <h3>An toàn ưu tiên</h3>
-                            <p>Chúng tôi chú trọng hướng dẫn, bảo hiểm và lựa chọn đối tác vận hành phù hợp.</p>
+                            <h3>{{ __('An toàn ưu tiên') }}</h3>
+                            <p>{{ __('Chúng tôi chú trọng hướng dẫn, bảo hiểm và lựa chọn đối tác vận hành phù hợp.') }}</p>
                         </div>
                         <div class="miu-principle">
                             <i class="fa fa-heart"></i>
-                            <h3>Trải nghiệm có tâm</h3>
-                            <p>Mỗi lịch trình được cân bằng giữa tham quan, nghỉ ngơi và trải nghiệm văn hóa địa phương.
+                            <h3>{{ __('Trải nghiệm có tâm') }}</h3>
+                            <p>{{ __('Mỗi lịch trình được cân bằng giữa tham quan, nghỉ ngơi và trải nghiệm văn hóa địa phương.') }}
                             </p>
                         </div>
                     </div>
@@ -1397,28 +1390,20 @@
         <div class="container">
             <div class="miu-depth-grid">
                 <div>
-                    <span class="miu-eyebrow"><i class="fa fa-compass"></i> Cách Miu Travel xây dựng hành trình</span>
-                    <h2 class="miu-heading">Mỗi chuyến đi bắt đầu từ sự hiểu đúng về khách hàng</h2>
+                    <span class="miu-eyebrow"><i class="fa fa-compass"></i> {{ __('Cách Miu Travel xây dựng hành trình') }}</span>
+                    <h2 class="miu-heading">{{ __('Mỗi chuyến đi bắt đầu từ sự hiểu đúng về khách hàng') }}</h2>
                     <div class="miu-depth-text">
                         <p class="miu-copy">
-                            Một lịch trình đẹp không chỉ là ghép nhiều điểm đến vào cùng một ngày. Với Miu Travel, hành
-                            trình cần có nhịp đi hợp lý, thời gian nghỉ đủ, điểm ăn uống phù hợp và những khoảng dừng để
-                            du khách thật sự cảm nhận được nơi mình đang đến.
+                            {{ __('Một lịch trình đẹp không chỉ là ghép nhiều điểm đến vào cùng một ngày. Với Miu Travel, hành trình cần có nhịp đi hợp lý, thời gian nghỉ đủ, điểm ăn uống phù hợp và những khoảng dừng để du khách thật sự cảm nhận được nơi mình đang đến.') }}
                         </p>
                         <p class="miu-copy">
-                            Chúng tôi ưu tiên tư vấn theo nhu cầu thực tế: nhóm gia đình cần sự thoải mái, nhóm bạn trẻ
-                            thích trải nghiệm nhiều hoạt động, khách đoàn cần sự đúng giờ và rõ ràng, còn khách tự túc
-                            thường cần những gợi ý linh hoạt để chủ động hơn trong chuyến đi.
+                            {{ __('Chúng tôi ưu tiên tư vấn theo nhu cầu thực tế: nhóm gia đình cần sự thoải mái, nhóm bạn trẻ thích trải nghiệm nhiều hoạt động, khách đoàn cần sự đúng giờ và rõ ràng, còn khách tự túc thường cần những gợi ý linh hoạt để chủ động hơn trong chuyến đi.') }}
                         </p>
                         <p class="miu-copy">
-                            Vì vậy, Miu Travel luôn xem khâu tư vấn là một phần quan trọng của dịch vụ. Trước khi khách
-                            đặt tour, đội ngũ sẽ trao đổi kỹ về thời gian, ngân sách, phương tiện, lưu trú và mong muốn
-                            riêng để đưa ra phương án phù hợp, dễ hiểu và dễ quyết định.
+                            {{ __('Vì vậy, Miu Travel luôn xem khâu tư vấn là một phần quan trọng của dịch vụ. Trước khi khách đặt tour, đội ngũ sẽ trao đổi kỹ về thời gian, ngân sách, phương tiện, lưu trú và mong muốn riêng để đưa ra phương án phù hợp, dễ hiểu và dễ quyết định.') }}
                         </p>
                         <p class="miu-copy">
-                            Sau mỗi hành trình, chúng tôi tiếp tục ghi nhận phản hồi để điều chỉnh điểm dừng, thời gian
-                            tham quan và chất lượng đối tác. Nhờ vậy, các sản phẩm của Miu Travel luôn được cập nhật
-                            gần với trải nghiệm thực tế thay vì chỉ dừng lại ở thông tin giới thiệu.
+                            {{ __('Sau mỗi hành trình, chúng tôi tiếp tục ghi nhận phản hồi để điều chỉnh điểm dừng, thời gian tham quan và chất lượng đối tác. Nhờ vậy, các sản phẩm của Miu Travel luôn được cập nhật gần với trải nghiệm thực tế thay vì chỉ dừng lại ở thông tin giới thiệu.') }}
                         </p>
                     </div>
                 </div>
@@ -1427,51 +1412,45 @@
                     <div class="miu-depth-row">
                         <div class="miu-depth-icon"><i class="fa fa-calendar-plus-o"></i></div>
                         <div>
-                            <h3>Tour theo lịch khởi hành cố định</h3>
+                            <h3>{{ __('Tour theo lịch khởi hành cố định') }}</h3>
                             <p>
-                                Mỗi tour có các đợt khởi hành với ngày đi, ngày về, giá và số chỗ được công bố rõ ràng.
-                                Bạn chọn đợt còn chỗ phù hợp; Miu Travel liên hệ xác nhận thông tin đặt tour.
+                                {{ __('Mỗi tour có các đợt khởi hành với ngày đi, ngày về, giá và số chỗ được công bố rõ ràng. Bạn chọn đợt còn chỗ phù hợp; Miu Travel liên hệ xác nhận thông tin đặt tour.') }}
                             </p>
                         </div>
                     </div>
                     <div class="miu-depth-row">
                         <div class="miu-depth-icon"><i class="fa fa-map-marker"></i></div>
                         <div>
-                            <h3>Am hiểu tuyến điểm miền Trung</h3>
+                            <h3>{{ __('Am hiểu tuyến điểm miền Trung') }}</h3>
                             <p>
-                                Từ hang động, biển, di tích lịch sử đến đặc sản địa phương, chúng tôi chọn điểm đến theo
-                                mùa, thời tiết và khả năng di chuyển thực tế của từng nhóm khách.
+                                {{ __('Từ hang động, biển, di tích lịch sử đến đặc sản địa phương, chúng tôi chọn điểm đến theo mùa, thời tiết và khả năng di chuyển thực tế của từng nhóm khách.') }}
                             </p>
                         </div>
                     </div>
                     <div class="miu-depth-row">
                         <div class="miu-depth-icon"><i class="fa fa-calendar-check-o"></i></div>
                         <div>
-                            <h3>Lịch trình có nhịp đi rõ ràng</h3>
+                            <h3>{{ __('Lịch trình có nhịp đi rõ ràng') }}</h3>
                             <p>
-                                Miu Travel cân đối thời gian tham quan, nghỉ ngơi, ăn uống và di chuyển để hành trình
-                                không bị quá gấp, đặc biệt với gia đình có trẻ em hoặc người lớn tuổi.
+                                {{ __('Miu Travel cân đối thời gian tham quan, nghỉ ngơi, ăn uống và di chuyển để hành trình không bị quá gấp, đặc biệt với gia đình có trẻ em hoặc người lớn tuổi.') }}
                             </p>
                         </div>
                     </div>
                     <div class="miu-depth-row">
                         <div class="miu-depth-icon"><i class="fa fa-users"></i></div>
                         <div>
-                            <h3>Phù hợp từng kiểu khách</h3>
+                            <h3>{{ __('Phù hợp từng kiểu khách') }}</h3>
                             <p>
-                                Mỗi nhóm khách có một cách đi khác nhau. Chúng tôi tư vấn linh hoạt cho khách lẻ, nhóm
-                                bạn, gia đình, doanh nghiệp và đoàn trường học.
+                                {{ __('Mỗi nhóm khách có một cách đi khác nhau. Chúng tôi tư vấn linh hoạt cho khách lẻ, nhóm bạn, gia đình, doanh nghiệp và đoàn trường học.') }}
                             </p>
                         </div>
                     </div>
                     <div class="miu-depth-row">
                         <div class="miu-depth-icon"><i class="fa fa-comments-o"></i></div>
                         <div>
-                            <h3>Trao đổi rõ trước khi đặt</h3>
+                            <h3>{{ __('Trao đổi rõ trước khi đặt') }}</h3>
                             <p>
-                                Các thông tin về dịch vụ, chi phí, điểm đón, đợt khởi hành cố định và những lưu ý
-                                quan trọng
-                                được gửi trước để khách chủ động chuẩn bị.
+                                {{ __('Các thông tin về dịch vụ, chi phí, điểm đón, đợt khởi hành cố định và những lưu ý quan trọng được gửi trước để khách chủ động chuẩn bị.') }}
                             </p>
                         </div>
                     </div>
@@ -1484,12 +1463,11 @@
         <div class="container">
             <div class="miu-section-head">
                 <div>
-                    <span class="miu-eyebrow"><i class="fa fa-briefcase"></i> Dịch vụ của chúng tôi</span>
-                    <h2 class="miu-heading">Một điểm chạm cho chuyến đi trọn vẹn</h2>
+                    <span class="miu-eyebrow"><i class="fa fa-briefcase"></i> {{ __('Dịch vụ của chúng tôi') }}</span>
+                    <h2 class="miu-heading">{{ __('Một điểm chạm cho chuyến đi trọn vẹn') }}</h2>
                     <p class="miu-copy">
-                        Miu Travel kết nối các nhu cầu chính của chuyến đi, từ tour tham quan đến lưu trú, thuê xe và tư
-                        vấn trải nghiệm địa phương.<br>
-                        Mỗi dịch vụ được sắp xếp để khách dễ chọn, dễ đặt và nhận được hỗ trợ xuyên suốt hành trình.
+                        {{ __('Miu Travel kết nối các nhu cầu chính của chuyến đi, từ tour tham quan đến lưu trú, thuê xe và tư vấn trải nghiệm địa phương.') }}<br>
+                        {{ __('Mỗi dịch vụ được sắp xếp để khách dễ chọn, dễ đặt và nhận được hỗ trợ xuyên suốt hành trình.') }}
                     </p>
                 </div>
             </div>
@@ -1499,13 +1477,9 @@
                     <div class="miu-service-photo"
                         style="background-image: url({{ asset('page/images/services-1.jpg') }});"></div>
                     <div class="miu-service-body">
-                        <h3>Khám phá và trải nghiệm</h3>
+                        <h3>{{ __('Khám phá và trải nghiệm') }}</h3>
                         <p>
-                            Miu Travel thiết kế tour theo nhu cầu từng nhóm khách: gia đình, khách lẻ, nhóm bạn hoặc
-                            đoàn
-                            doanh nghiệp. Lịch trình được tư vấn rõ điểm đến, thời gian, chi phí, dịch vụ đi kèm và
-                            những
-                            lưu ý cần chuẩn bị trước khi khởi hành.
+                            {{ __('Miu Travel thiết kế tour theo nhu cầu từng nhóm khách: gia đình, khách lẻ, nhóm bạn hoặc đoàn doanh nghiệp. Lịch trình được tư vấn rõ điểm đến, thời gian, chi phí, dịch vụ đi kèm và những lưu ý cần chuẩn bị trước khi khởi hành.') }}
                         </p>
                     </div>
                 </div>
@@ -1513,13 +1487,9 @@
                     <div class="miu-service-photo"
                         style="background-image: url({{ asset('page/images/services-4.jpg') }});"></div>
                     <div class="miu-service-body">
-                        <h3>Trải nghiệm địa phương</h3>
+                        <h3>{{ __('Trải nghiệm địa phương') }}</h3>
                         <p>
-                            Ngoài tour chính, Miu Travel tư vấn thêm đặc sản, điểm check-in, thời điểm nên đi và kinh
-                            nghiệm
-                            thực tế tại địa phương. Những gợi ý này giúp chuyến đi gần gũi hơn, có nhiều khoảnh khắc
-                            đáng
-                            nhớ hơn.
+                            {{ __('Ngoài tour chính, Miu Travel tư vấn thêm đặc sản, điểm check-in, thời điểm nên đi và kinh nghiệm thực tế tại địa phương. Những gợi ý này giúp chuyến đi gần gũi hơn, có nhiều khoảnh khắc đáng nhớ hơn.') }}
                         </p>
                     </div>
                 </div>
@@ -1527,14 +1497,9 @@
                     <div class="miu-service-photo"
                         style="background-image: url({{ asset('page/images/services-2.jpg') }});"></div>
                     <div class="miu-service-body">
-                        <h3>Khách sạn</h3>
+                        <h3>{{ __('Khách sạn') }}</h3>
                         <p>
-                            Chúng tôi gợi ý nơi lưu trú dựa trên vị trí, phong cách chuyến đi và nhu cầu thực
-                            tế
-                            của khách. Miu Travel ưu tiên những khách sạn thuận tiện di chuyển, thông tin liên hệ rõ
-                            ràng
-                            và
-                            phù hợp lịch trình.
+                            {{ __('Chúng tôi gợi ý nơi lưu trú dựa trên vị trí, phong cách chuyến đi và nhu cầu thực tế của khách. Miu Travel ưu tiên những khách sạn thuận tiện di chuyển, thông tin liên hệ rõ ràng và phù hợp lịch trình.') }}
                         </p>
                     </div>
                 </div>
@@ -1542,11 +1507,9 @@
                     <div class="miu-service-photo"
                         style="background-image: url({{ asset('page/images/services-3.jpg') }});"></div>
                     <div class="miu-service-body">
-                        <h3>Thuê xe</h3>
+                        <h3>{{ __('Thuê xe') }}</h3>
                         <p>
-                            Dịch vụ thuê xe được kết nối theo số lượng khách, cung đường và thời gian sử dụng. Từ xe gia
-                            đình đến xe đoàn, Miu Travel hỗ trợ chọn phương tiện phù hợp để hành trình chủ động và thoải
-                            mái hơn.
+                            {{ __('Dịch vụ thuê xe được kết nối theo số lượng khách, cung đường và thời gian sử dụng. Từ xe gia đình đến xe đoàn, Miu Travel hỗ trợ chọn phương tiện phù hợp để hành trình chủ động và thoải mái hơn.') }}
                         </p>
                     </div>
                 </div>
@@ -1556,45 +1519,40 @@
 
     <section class="miu-section miu-process">
         <div class="container">
-            <span class="miu-eyebrow"><i class="fa fa-check-square-o"></i> Quy trình đồng hành</span>
-            <h2 class="miu-heading">Làm rõ từ đầu, hỗ trợ đến cuối</h2>
+            <span class="miu-eyebrow"><i class="fa fa-check-square-o"></i> {{ __('Quy trình đồng hành') }}</span>
+            <h2 class="miu-heading">{{ __('Làm rõ từ đầu, hỗ trợ đến cuối') }}</h2>
             <p class="miu-copy">
-                Miu Travel giữ quy trình tư vấn gọn và minh bạch để khách dễ theo dõi từng bước, từ lúc trao đổi nhu cầu
-                đến khi hoàn tất chuyến đi.
+                {{ __('Miu Travel giữ quy trình tư vấn gọn và minh bạch để khách dễ theo dõi từng bước, từ lúc trao đổi nhu cầu đến khi hoàn tất chuyến đi.') }}
             </p>
 
             <div class="miu-process-grid">
                 <div class="miu-step">
                     <div class="miu-step-num">01</div>
                     <div>
-                        <h3>Lắng nghe nhu cầu</h3>
-                        <p>Tiếp nhận thời gian, số lượng khách, ngân sách và phong cách chuyến đi mong muốn. Từ đó, Miu
-                            Travel hiểu rõ bạn cần một lịch trình nghỉ dưỡng, khám phá hay kết hợp nhiều trải nghiệm.
+                        <h3>{{ __('Lắng nghe nhu cầu') }}</h3>
+                        <p>{{ __('Tiếp nhận thời gian, số lượng khách, ngân sách và phong cách chuyến đi mong muốn. Từ đó, Miu Travel hiểu rõ bạn cần một lịch trình nghỉ dưỡng, khám phá hay kết hợp nhiều trải nghiệm.') }}
                         </p>
                     </div>
                 </div>
                 <div class="miu-step">
                     <div class="miu-step-num">02</div>
                     <div>
-                        <h3>Đề xuất phương án</h3>
-                        <p>Gợi ý tour, khách sạn, xe và lịch trình phù hợp để khách dễ so sánh. Mỗi phương án đều được
-                            trình bày rõ điểm mạnh, chi phí dự kiến và mức độ phù hợp với nhóm đi.</p>
+                        <h3>{{ __('Đề xuất phương án') }}</h3>
+                        <p>{{ __('Gợi ý tour, khách sạn, xe và lịch trình phù hợp để khách dễ so sánh. Mỗi phương án đều được trình bày rõ điểm mạnh, chi phí dự kiến và mức độ phù hợp với nhóm đi.') }}</p>
                     </div>
                 </div>
                 <div class="miu-step">
                     <div class="miu-step-num">03</div>
                     <div>
-                        <h3>Xác nhận dịch vụ</h3>
-                        <p>Chốt thông tin đặt dịch vụ, lịch trình và các lưu ý trước khi khởi hành. Đội ngũ sẽ kiểm tra
-                            lại thời gian, điểm đón, lưu trú và các hạng mục đã thống nhất.</p>
+                        <h3>{{ __('Xác nhận dịch vụ') }}</h3>
+                        <p>{{ __('Chốt thông tin đặt dịch vụ, lịch trình và các lưu ý trước khi khởi hành. Đội ngũ sẽ kiểm tra lại thời gian, điểm đón, lưu trú và các hạng mục đã thống nhất.') }}</p>
                     </div>
                 </div>
                 <div class="miu-step">
                     <div class="miu-step-num">04</div>
                     <div>
-                        <h3>Hỗ trợ hành trình</h3>
-                        <p>Luôn sẵn sàng hỗ trợ khi khách cần thay đổi, hỏi thông tin hoặc xử lý tình huống. Sau chuyến
-                            đi, Miu Travel ghi nhận phản hồi để cải thiện dịch vụ cho những hành trình tiếp theo.</p>
+                        <h3>{{ __('Hỗ trợ hành trình') }}</h3>
+                        <p>{{ __('Luôn sẵn sàng hỗ trợ khi khách cần thay đổi, hỏi thông tin hoặc xử lý tình huống. Sau chuyến đi, Miu Travel ghi nhận phản hồi để cải thiện dịch vụ cho những hành trình tiếp theo.') }}</p>
                     </div>
                 </div>
             </div>
@@ -1605,54 +1563,52 @@
         <div class="container">
             <div class="miu-commitment-grid">
                 <div>
-                    <span class="miu-eyebrow"><i class="fa fa-diamond"></i> Cam kết của Miu Travel</span>
+                    <span class="miu-eyebrow"><i class="fa fa-diamond"></i> {{ __('Cam kết của Miu Travel') }}</span>
                     <h2 class="miu-heading">
-                        <span class="miu-title-line">Chuyên nghiệp trong cách làm,</span>
-                        <span class="miu-title-line">gần gũi trong cách đồng hành</span>
+                        <span class="miu-title-line">{{ __('Chuyên nghiệp trong cách làm,') }}</span>
+                        <span class="miu-title-line">{{ __('gần gũi trong cách đồng hành') }}</span>
                     </h2>
                     <p class="miu-copy">
-                        Miu Travel chú trọng từng chi tiết nhỏ để mỗi chuyến đi diễn ra nhẹ nhàng, rõ ràng và đúng như
-                        mong đợi của khách hàng.
+                        {{ __('Miu Travel chú trọng từng chi tiết nhỏ để mỗi chuyến đi diễn ra nhẹ nhàng, rõ ràng và đúng như mong đợi của khách hàng.') }}
                     </p>
                     <p class="miu-copy">
-                        Điều quan trọng nhất với chúng tôi là sự an tâm của khách hàng: đặt dịch vụ dễ hiểu, đi đúng
-                        lịch trình và nhận được hỗ trợ khi cần.
+                        {{ __('Điều quan trọng nhất với chúng tôi là sự an tâm của khách hàng: đặt dịch vụ dễ hiểu, đi đúng lịch trình và nhận được hỗ trợ khi cần.') }}
                     </p>
 
                     <div class="miu-commitment-list">
                         <div class="miu-commitment-item">
                             <i class="fa fa-check"></i>
                             <div>
-                                <h3>Minh bạch thông tin</h3>
-                                <p>Chi phí, dịch vụ bao gồm và các điều kiện đặt tour được trao đổi rõ ràng.</p>
+                                <h3>{{ __('Minh bạch thông tin') }}</h3>
+                                <p>{{ __('Chi phí, dịch vụ bao gồm và các điều kiện đặt tour được trao đổi rõ ràng.') }}</p>
                             </div>
                         </div>
                         <div class="miu-commitment-item">
                             <i class="fa fa-check"></i>
                             <div>
-                                <h3>Chọn lọc đối tác</h3>
-                                <p>Lưu trú, xe và điểm trải nghiệm được cân nhắc theo chất lượng thực tế.</p>
+                                <h3>{{ __('Chọn lọc đối tác') }}</h3>
+                                <p>{{ __('Lưu trú, xe và điểm trải nghiệm được cân nhắc theo chất lượng thực tế.') }}</p>
                             </div>
                         </div>
                         <div class="miu-commitment-item">
                             <i class="fa fa-check"></i>
                             <div>
-                                <h3>Tư vấn đúng nhu cầu</h3>
-                                <p>Không ép lựa chọn đắt nhất; ưu tiên phương án hợp lý với từng nhóm khách.</p>
+                                <h3>{{ __('Tư vấn đúng nhu cầu') }}</h3>
+                                <p>{{ __('Không ép lựa chọn đắt nhất; ưu tiên phương án hợp lý với từng nhóm khách.') }}</p>
                             </div>
                         </div>
                         <div class="miu-commitment-item">
                             <i class="fa fa-check"></i>
                             <div>
-                                <h3>Theo sát hành trình</h3>
-                                <p>Giờ đón, điểm hẹn và thay đổi phát sinh được cập nhật kịp thời.</p>
+                                <h3>{{ __('Theo sát hành trình') }}</h3>
+                                <p>{{ __('Giờ đón, điểm hẹn và thay đổi phát sinh được cập nhật kịp thời.') }}</p>
                             </div>
                         </div>
                         <div class="miu-commitment-item">
                             <i class="fa fa-check"></i>
                             <div>
-                                <h3>Lắng nghe phản hồi</h3>
-                                <p>Ghi nhận trải nghiệm thực tế để cải thiện dịch vụ cho những chuyến đi sau.</p>
+                                <h3>{{ __('Lắng nghe phản hồi') }}</h3>
+                                <p>{{ __('Ghi nhận trải nghiệm thực tế để cải thiện dịch vụ cho những chuyến đi sau.') }}</p>
                             </div>
                         </div>
                     </div>
@@ -1667,12 +1623,11 @@
         <div class="container">
             <div class="miu-section-head">
                 <div>
-                    <span class="miu-eyebrow"><i class="fa fa-phone"></i> Liên hệ</span>
-                    <h2 class="miu-heading">Bắt đầu chuyến đi cùng Miu Travel</h2>
+                    <span class="miu-eyebrow"><i class="fa fa-phone"></i> {{ __('Liên hệ') }}</span>
+                    <h2 class="miu-heading">{{ __('Bắt đầu chuyến đi cùng Miu Travel') }}</h2>
                     <p class="miu-copy">
-                        Cần tư vấn tour, khách sạn, thuê xe hoặc lịch trình riêng?<br>
-                        Gửi thông tin và chia sẻ vài mong muốn của bạn, đội ngũ Miu Travel sẽ liên hệ lại để gợi ý
-                        phương án phù hợp.
+                        {{ __('Cần tư vấn tour, khách sạn, thuê xe hoặc lịch trình riêng?') }}<br>
+                        {{ __('Gửi thông tin và chia sẻ vài mong muốn của bạn, đội ngũ Miu Travel sẽ liên hệ lại để gợi ý phương án phù hợp.') }}
                     </p>
                 </div>
             </div>
@@ -1680,47 +1635,46 @@
             <div class="miu-contact-grid">
                 <div class="miu-contact-panel">
                     <div class="miu-contact-intro">
-                        <span><i class="fa fa-comments-o"></i> Tư vấn trực tiếp</span>
-                        <strong>Nói rõ nhu cầu, nhận gợi ý phù hợp</strong>
+                        <span><i class="fa fa-comments-o"></i> {{ __('Tư vấn trực tiếp') }}</span>
+                        <strong>{{ __('Nói rõ nhu cầu, nhận gợi ý phù hợp') }}</strong>
                         <p>
-                            Miu Travel trao đổi nhanh về thời gian, số lượng khách và ngân sách trước khi gợi ý phương
-                            án phù hợp.
+                            {{ __('Miu Travel trao đổi nhanh về thời gian, số lượng khách và ngân sách trước khi gợi ý phương án phù hợp.') }}
                         </p>
                     </div>
                     <div class="miu-contact-line">
                         <i class="fa fa-map-marker"></i>
                         <div>
-                            <span>Địa chỉ</span>
-                            <p>Phường An Hải, Tp. Đà Nẵng</p>
+                            <span>{{ __('Địa chỉ') }}</span>
+                            <p>{{ __('Phường An Hải, Tp. Đà Nẵng') }}</p>
                         </div>
                     </div>
                     <div class="miu-contact-line">
                         <i class="fa fa-phone"></i>
                         <div>
-                            <span>Số điện thoại</span>
+                            <span>{{ __('Số điện thoại') }}</span>
                             <a href="tel:0886733538">0886 733 538</a>
                         </div>
                     </div>
                     <div class="miu-contact-line">
                         <i class="fa fa-envelope"></i>
                         <div>
-                            <span>Email</span>
+                            <span>{{ __('Email') }}</span>
                             <a href="mailto:letoantrung73@gmail.com">letoantrung73@gmail.com</a>
                         </div>
                     </div>
                     <div class="miu-contact-line">
                         <i class="fa fa-clock-o"></i>
                         <div>
-                            <span>Giờ làm việc</span>
-                            <p>8:00 - 17:30 <br> Thứ 2 - Thứ 7</p>
+                            <span>{{ __('Giờ làm việc') }}</span>
+                            <p>8:00 - 17:30 <br> {{ __('Thứ 2 - Thứ 7') }}</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="miu-form-panel">
                     <div class="contact-form-header">
-                        <h2>Gửi yêu cầu tư vấn</h2>
-                        <p>Để lại thông tin, Miu Travel sẽ liên hệ lại và gợi ý phương án phù hợp nhất.</p>
+                        <h2>{{ __('Gửi yêu cầu tư vấn') }}</h2>
+                        <p>{{ __('Để lại thông tin, Miu Travel sẽ liên hệ lại và gợi ý phương án phù hợp nhất.') }}</p>
                     </div>
 
                     <?php if (session('success')): ?>
@@ -1743,10 +1697,10 @@
 
                         <div class="cf-row">
                             <div class="cf-group">
-                                <label>Họ và tên <span style="color:#ef4444;">*</span></label>
+                                <label>{{ __('Họ và tên') }} <span style="color:#ef4444;">*</span></label>
                                 <div class="cf-input-wrap">
                                     <i class="fa fa-user cf-icon"></i>
-                                    <input type="text" name="name" value="{{ old('name') }}" placeholder="Nguyễn Văn A"
+                                    <input type="text" name="name" value="{{ old('name') }}" placeholder="{{ __('Nguyễn Văn A') }}"
                                         required>
                                 </div>
                                 <?php $__errorArgs = ['name'];
@@ -1764,7 +1718,7 @@ endif;
 unset($__errorArgs, $__bag); ?>
                             </div>
                             <div class="cf-group">
-                                <label>Số điện thoại <span style="color:#ef4444;">*</span></label>
+                                <label>{{ __('Số điện thoại') }} <span style="color:#ef4444;">*</span></label>
                                 <div class="cf-input-wrap">
                                     <i class="fa fa-phone cf-icon"></i>
                                     <input type="tel" name="phone" value="{{ old('phone') }}" placeholder="0886 733 538"
@@ -1788,7 +1742,7 @@ unset($__errorArgs, $__bag); ?>
 
                         <div class="cf-row">
                             <div class="cf-group">
-                                <label>Email</label>
+                                <label>{{ __('Email') }}</label>
                                 <div class="cf-input-wrap">
                                     <i class="fa fa-envelope cf-icon"></i>
                                     <input type="email" name="email" value="{{ old('email') }}"
@@ -1797,34 +1751,31 @@ unset($__errorArgs, $__bag); ?>
                             </div>
 
                             <div class="cf-group">
-                                <label>Dịch vụ quan tâm</label>
+                                <label>{{ __('Dịch vụ quan tâm') }}</label>
                                 <div class="cf-input-wrap">
                                     <i class="fa fa-compass cf-icon"></i>
                                     <select name="service">
-                                        <option value="">-- Chọn dịch vụ --</option>
-                                        <option value="tour_domestic" <?php echo e(old('service') == 'tour_domestic' ? 'selected' : ''); ?>>Tour du lịch</option>
+                                        <option value="">{{ __('-- Chọn dịch vụ --') }}</option>
+                                        <option value="tour_domestic" <?php echo e(old('service') == 'tour_domestic' ? 'selected' : ''); ?>>{{ __('Tour du lịch') }}</option>
                                         <option value="hotel" <?php echo e(old('service') == 'hotel' ? 'selected' : ''); ?>>
-                                            Tư vấn nơi
-                                            lưu trú</option>
+                                            {{ __('Tư vấn nơi lưu trú') }}</option>
                                         <option value="car" <?php echo e(old('service') == 'car' ? 'selected' : ''); ?>>
-                                            Thuê
-                                            xe</option>
+                                            {{ __('Thuê xe') }}</option>
                                         <option value="custom" <?php echo e(old('service') == 'custom' ? 'selected' : ''); ?>>
-                                            Lịch trình
-                                            theo yêu cầu</option>
+                                            {{ __('Lịch trình theo yêu cầu') }}</option>
                                         <option value="other" <?php echo e(old('service') == 'other' ? 'selected' : ''); ?>>
-                                            Khác</option>
+                                            {{ __('Khác') }}</option>
                                     </select>
                                 </div>
                             </div>
                         </div>
 
                         <div class="cf-group cf-group--textarea">
-                            <label>Nội dung <span style="color:#ef4444;">*</span></label>
+                            <label>{{ __('Nội dung') }} <span style="color:#ef4444;">*</span></label>
                             <div class="cf-input-wrap">
                                 <i class="fa fa-comment cf-icon"></i>
                                 <textarea name="message"
-                                    placeholder="Bạn cần tư vấn tour, khách sạn, xe hay lịch trình riêng?"
+                                    placeholder="{{ __('Bạn cần tư vấn tour, khách sạn, xe hay lịch trình riêng?') }}"
                                     required>{{ old('message') }}</textarea>
                             </div>
                             <?php $__errorArgs = ['message'];
@@ -1844,13 +1795,13 @@ unset($__errorArgs, $__bag); ?>
 
                         <button type="submit" class="cf-submit" id="contact-submit-btn">
                             <i class="fa fa-paper-plane-o"></i>
-                            Gửi yêu cầu tư vấn
+                            {{ __('Gửi yêu cầu tư vấn') }}
                         </button>
 
                         <div class="cf-guarantee">
-                            <span class="cf-guarantee-item"><i class="fa fa-check-circle"></i> Miễn phí tư vấn</span>
-                            <span class="cf-guarantee-item"><i class="fa fa-check-circle"></i> Phản hồi trong 24h</span>
-                            <span class="cf-guarantee-item"><i class="fa fa-check-circle"></i> Bảo mật thông tin</span>
+                            <span class="cf-guarantee-item"><i class="fa fa-check-circle"></i> {{ __('Miễn phí tư vấn') }}</span>
+                            <span class="cf-guarantee-item"><i class="fa fa-check-circle"></i> {{ __('Phản hồi trong 24h') }}</span>
+                            <span class="cf-guarantee-item"><i class="fa fa-check-circle"></i> {{ __('Bảo mật thông tin') }}</span>
                         </div>
                     </form>
                 </div>

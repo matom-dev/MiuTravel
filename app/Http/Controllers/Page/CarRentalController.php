@@ -25,7 +25,12 @@ class CarRentalController extends Controller
         $carRentals = CarRental::with('location');
 
         if (!empty($validated['key_car'])) {
-            $carRentals->where('cr_name', 'like', '%' . $validated['key_car'] . '%');
+            $translatedIds = app()->getLocale() === 'vi' ? [] : app(\App\Services\PublicContentTranslator::class)->matchingIds(
+                CarRental::active()->get(['id', 'cr_name']), 'cr_name', $validated['key_car']
+            );
+            $carRentals->where(function ($query) use ($validated, $translatedIds) {
+                $query->where('cr_name', 'like', '%' . $validated['key_car'] . '%')->orWhereIn('id', $translatedIds);
+            });
         }
 
         if (!empty($validated['location_id'])) {
@@ -60,7 +65,7 @@ class CarRentalController extends Controller
     {
         $carRental = CarRental::with('location')->active()->find($id);
         if (!$carRental) {
-            return redirect()->back()->with('error', 'Dữ liệu không tồn tại');
+            return redirect()->back()->with('error', __('Dữ liệu không tồn tại'));
         }
 
         $relatedCars = CarRental::with('location')

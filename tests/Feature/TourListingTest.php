@@ -240,8 +240,8 @@ class TourListingTest extends TestCase
             ->assertDontSee('Đặt Tour Ngay');
 
         $this->get(route('tour.detail', ['id' => $hiddenTour->id, 'slug' => 'tour-ngung-hien-thi']))
-            ->assertStatus(302)
-            ->assertSessionHas('error', 'Dữ liệu không tồn tại');
+            ->assertNotFound()
+            ->assertSee('Không tìm thấy trang');
     }
 
     public function test_tour_detail_highlights_flexible_booking_sections(): void

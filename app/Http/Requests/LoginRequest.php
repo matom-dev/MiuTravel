@@ -32,9 +32,9 @@ class LoginRequest extends FormRequest
 
     public function messages()
     {
-        return [
+        return array_map(fn ($message) => $this->is('admin', 'admin/*') ? $message : __($message), [
             'email.required' => 'Vui lòng nhập email đăng nhập',
             'password.required' => 'Vui lòng nhập mật khẩu đăng nhập',
-        ];
+        ]);
     }
 }

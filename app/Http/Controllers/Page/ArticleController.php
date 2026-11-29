@@ -53,7 +53,12 @@ class ArticleController extends Controller
             });
 
         if ($request->key_search) {
-            $articles->where('a_title', 'like', '%'.$request->key_search.'%');
+            $translatedIds = app()->getLocale() === 'vi' ? [] : app(\App\Services\PublicContentTranslator::class)->matchingIds(
+                (clone $articles)->get(['id', 'a_title']), 'a_title', $request->key_search
+            );
+            $articles->where(function ($query) use ($request, $translatedIds) {
+                $query->where('a_title', 'like', '%'.$request->key_search.'%')->orWhereIn('id', $translatedIds);
+            });
         }
 
         $articles = $articles->orderByDesc('id')->paginate(self::ARTICLE_PER_PAGE)->withQueryString();
@@ -78,7 +83,7 @@ class ArticleController extends Controller
         }])->find($id);
 
         if (!$article) {
-            return redirect()->back()->with('error', 'Dữ liệu không tồn tại');
+            return redirect()->back()->with('error', __('Dữ liệu không tồn tại'));
         }
 
         // Tăng view count

@@ -138,8 +138,7 @@
                 <div class="card-header border-0 bg-white pb-0">
                     <h3 class="card-title font-weight-bold text-muted"><i class="fas fa-filter mr-1"></i> Lọc lịch đặt tour</h3>
                 </div>
-                <div class="card-body">
-                    <form action="{{ route('admin.booking.overview') }}" method="GET" class="admin-search-form">
+                <x-admin.filters :action="route('admin.booking.overview')">
                         <div class="row align-items-end">
                             <div class="col-sm-12 col-md-3 mb-3 mb-md-0">
                                 <label class="text-muted" style="font-size: 13px;">Ngày khởi hành</label>
@@ -179,8 +178,8 @@
                                 <a href="{{ route('admin.booking.overview') }}" class="btn btn-secondary admin-reset-btn"><i class="fas fa-sync-alt mr-1"></i> Xóa lọc</a>
                             </div>
                         </div>
-                    </form>
-                </div>
+
+</x-admin.filters>
             </div>
 
             @include('admin.home._booking_list_table', ['listTitle' => 'Danh sách lịch đặt tour'])

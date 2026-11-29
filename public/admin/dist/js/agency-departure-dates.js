@@ -2,7 +2,7 @@
     function updateReturnDate(form) {
         const start = form.querySelector('[name="ts_start_date"]');
         const end = form.querySelector('[name="ts_end_date"]');
-        if (!start || !end) return;
+        if (!start || !end || start.readOnly || end.readOnly) return;
         if (!start.value) {
             end.value = '';
             return;

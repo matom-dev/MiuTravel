@@ -7,6 +7,14 @@ Route::pattern('id', '[0-9]+');
 Route::pattern('index', '[0-9]+');
 Route::pattern('status', '[0-9]+');
 
+Route::get('/kich-hoat-tai-khoan/{id}/{token}', [\App\Http\Controllers\Page\Auth\AccountActivationController::class, 'show'])
+    ->name('account.activate')->middleware('throttle:20,1');
+Route::post('/kich-hoat-tai-khoan/{id}/{token}', [\App\Http\Controllers\Page\Auth\AccountActivationController::class, 'activate'])
+    ->middleware('throttle:5,1');
+
+Route::post('/ngon-ngu', [\App\Http\Controllers\Page\LanguageController::class, 'update'])
+    ->name('page.language.update');
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -82,6 +90,8 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin'], function() {
         Route::group(['prefix' => 'user'], function(){
             Route::get('/','UserController@index')->name('user.index')->middleware('permission:full-quyen-quan-ly');
             Route::get('/customers','UserController@customers')->name('user.customer.index')->middleware('permission:full-quyen-quan-ly');
+            Route::get('/agencies','UserController@agencies')->name('user.agency.index')->middleware('permission:full-quyen-quan-ly');
+            Route::post('/{id}/invitation','UserController@resendInvitation')->name('user.invitation.resend')->middleware(['permission:full-quyen-quan-ly', 'throttle:3,1']);
             Route::get('/create','UserController@create')->name('user.create')->middleware('permission:full-quyen-quan-ly');
             Route::post('/create','UserController@store')->middleware('permission:full-quyen-quan-ly');
 
@@ -181,6 +191,7 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin'], function() {
             Route::get('/', 'BookTourController@index')->name('book.tour.index')->middleware('permission:xem-dat-tour|full-quyen-quan-ly');
             Route::get('/export/{format}', 'BookTourController@export')->name('book.tour.export')->middleware('permission:xuat-dat-tour|full-quyen-quan-ly');
             Route::get('/{id}/confirmation.pdf', 'BookTourController@downloadConfirmation')->name('book.tour.confirmation')->middleware('permission:xem-dat-tour|full-quyen-quan-ly');
+            Route::get('/{id}', 'BookTourController@show')->name('book.tour.show')->middleware('permission:xem-dat-tour|full-quyen-quan-ly');
             Route::patch('/operation/{id}', 'BookTourController@updateOperation')->name('book.tour.update.operation')->middleware('permission:cap-nhat-trang-thai-dat-tour|full-quyen-quan-ly');
             Route::patch('/update/{status}/{id}', 'BookTourController@updateStatus')->name('book.tour.update.status')->middleware('permission:cap-nhat-trang-thai-dat-tour|full-quyen-quan-ly');
             Route::delete('/delete/{id}', 'BookTourController@delete')->name('book.tour.delete')->middleware('permission:xoa-dat-tour|full-quyen-quan-ly');
@@ -213,6 +224,7 @@ Route::group(['namespace' => 'Page'], function() {
     Route::group(['middleware' =>['users']], function() {
         Route::get('thong-tin-tai-khoan.html', 'AccountController@infoAccount')->name('info.account');
         Route::get('danh-sach-tour.html', 'AccountController@myTour')->name('my.tour');
+        Route::get('danh-sach-tour/{id}.html', 'AccountController@myTourDetail')->name('my.tour.show');
         Route::get('danh-sach-tour/{id}/xac-nhan.pdf', 'AccountController@downloadBookingConfirmation')->name('my.tour.confirmation');
         Route::post('/update/info/account', 'AccountController@updateInfoAccount')->name('update.info.account');
         Route::get('thay-doi-mat-khau.html', 'AccountController@changePassword')->name('change.password');

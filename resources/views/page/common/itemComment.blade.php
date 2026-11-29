@@ -6,7 +6,7 @@
                 : asset('page/images/person_1.jpg');
             $userName  = (isset($comment) && !empty($comment->user->name))
                 ? $comment->user->name
-                : 'Ẩn danh';
+                : __('Ẩn danh');
             $initials  = mb_strtoupper(mb_substr($userName, 0, 1, 'UTF-8'), 'UTF-8');
             $rating = max(0, min(5, (int) ($comment->cm_rating ?: 0)));
         @endphp
@@ -17,7 +17,7 @@
             <div class="cmt-author-rating">
                 <span class="cmt-name">{{ $userName }}</span>
                 @if($rating > 0)
-                    <span class="cmt-stars" aria-label="{{ $rating }} sao">
+                    <span class="cmt-stars" aria-label="{{ __(':value1 sao', ['value1' => $rating]) }}">
                         @for($star = 1; $star <= 5; $star++)
                             <i class="fa {{ $star <= $rating ? 'fa-star' : 'fa-star-o' }}"></i>
                         @endfor
@@ -46,7 +46,7 @@
                             data-images='@json($commentImageUrls)'
                             data-index="{{ $imageIndex }}"
                             data-name="{{ $userName }}">
-                        <img src="{{ asset(pare_url_file($image)) }}" alt="Ảnh check-in của {{ $userName }}" loading="lazy">
+                        <img src="{{ asset(pare_url_file($image)) }}" alt="{{ __('Ảnh check-in của :value1', ['value1' => ($userName)]) }}" loading="lazy">
                     </button>
                 @endforeach
             </div>

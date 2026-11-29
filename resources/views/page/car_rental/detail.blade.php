@@ -1,5 +1,5 @@
 @extends('page.layouts.page')
-@section('title', $carRental->cr_name . ' | Thuê xe Miu Travel')
+@section('title', public_content($carRental->cr_name) . (' ' . __('| Thuê xe Miu Travel') . ''))
 @section('style')
 <style>
 .car-detail {
@@ -238,10 +238,10 @@
     <div class="container">
         <div class="car-detail-hero__inner">
             <p>
-                <span class="mr-2"><a href="{{ route('page.home') }}">Trang chủ <i class="fa fa-chevron-right"></i></a></span>
-                <span><a href="{{ route('car.rental') }}">Thuê xe <i class="fa fa-chevron-right"></i></a></span>
+                <span class="mr-2"><a href="{{ route('page.home') }}">{{ __('Trang chủ') }} <i class="fa fa-chevron-right"></i></a></span>
+                <span><a href="{{ route('car.rental') }}">{{ __('Thuê xe') }} <i class="fa fa-chevron-right"></i></a></span>
             </p>
-            <h1>{{ $carRental->cr_name }}</h1>
+            <h1>{{ public_content($carRental->cr_name) }}</h1>
         </div>
     </div>
 </section>
@@ -251,65 +251,65 @@
         <div class="car-detail-layout">
             <main class="car-panel">
                 <img src="{{ $mainImage }}"
-                     alt="{{ $carRental->cr_name }}"
+                     alt="{{ public_content($carRental->cr_name) }}"
                      class="car-main-img js-public-gallery"
                      data-public-images='@json($galleryImages)'
                      data-public-index="0"
-                     data-public-title="{{ $carRental->cr_name }}">
+                     data-public-title="{{ public_content($carRental->cr_name) }}">
                 @if(count($album))
                     <div class="car-album">
                         @foreach($album as $index => $image)
                             <img src="{{ asset(pare_url_file($image)) }}"
-                                 alt="{{ $carRental->cr_name }}"
+                                 alt="{{ public_content($carRental->cr_name) }}"
                                  class="js-public-gallery"
                                  data-public-images='@json($galleryImages)'
                                  data-public-index="{{ $index + 1 }}"
-                                 data-public-title="{{ $carRental->cr_name }}">
+                                 data-public-title="{{ public_content($carRental->cr_name) }}">
                         @endforeach
                     </div>
                 @endif
 
-                @if($carRental->cr_content || $carRental->cr_description)
-                    <h2 class="car-section-title">Thông tin dịch vụ</h2>
-                    <div class="car-content">{!! $carRental->cr_content ?: $carRental->cr_description !!}</div>
+                @if(public_content($carRental->cr_content) || public_content($carRental->cr_description))
+                    <h2 class="car-section-title">{{ __('Thông tin dịch vụ') }}</h2>
+                    <div class="car-content">{!! public_content($carRental->cr_content) ?: public_content($carRental->cr_description) !!}</div>
                 @endif
             </main>
 
             <aside>
                 <div class="car-side-card">
                     <div class="car-contact-box">
-                        <small>Liên hệ trực tiếp</small>
-                        <strong>Nhận báo giá từ đơn vị cho thuê</strong>
-                        <p>Đơn vị cung cấp sẽ xác nhận lịch xe, tuyến đường, tài xế và các chi phí liên quan.</p>
+                        <small>{{ __('Liên hệ trực tiếp') }}</small>
+                        <strong>{{ __('Nhận báo giá từ đơn vị cho thuê') }}</strong>
+                        <p>{{ __('Đơn vị cung cấp sẽ xác nhận lịch xe, tuyến đường, tài xế và các chi phí liên quan.') }}</p>
                     </div>
 
                     <div class="car-info-list">
-                        <div><i class="fa fa-car"></i><span>{{ $carRental->cr_vehicle_type ?: 'Xe du lịch' }}</span></div>
-                        <div><i class="fa fa-users"></i><span>{{ $carRental->cr_number_seats ? $carRental->cr_number_seats . ' chỗ' : 'Đang cập nhật số chỗ' }}</span></div>
-                        <div><i class="fa fa-cog"></i><span>{{ $carRental->cr_transmission ?: 'Đang cập nhật hộp số' }}</span></div>
-                        <div><i class="fa fa-tint"></i><span>{{ $carRental->cr_fuel ?: 'Đang cập nhật nhiên liệu' }}</span></div>
-                        <div><i class="fa fa-map-marker"></i><span>{{ optional($carRental->location)->l_name ?: 'Linh hoạt theo yêu cầu' }}</span></div>
-                        <div><i class="fa fa-location-arrow"></i><span>{{ $carRental->cr_address ?: 'Điểm nhận xe sẽ được tư vấn' }}</span></div>
+                        <div><i class="fa fa-car"></i><span>{{ __($carRental->vehicle_type_label) }}</span></div>
+                        <div><i class="fa fa-users"></i><span>{{ $carRental->cr_number_seats ? $carRental->cr_number_seats . (' ' . __('chỗ') . '') : __('Đang cập nhật số chỗ') }}</span></div>
+                        <div><i class="fa fa-cog"></i><span>{{ public_content($carRental->cr_transmission) ?: __('Đang cập nhật hộp số') }}</span></div>
+                        <div><i class="fa fa-tint"></i><span>{{ public_content($carRental->cr_fuel) ?: __('Đang cập nhật nhiên liệu') }}</span></div>
+                        <div><i class="fa fa-map-marker"></i><span>{{ optional($carRental->location)->l_name ?: __('Linh hoạt theo yêu cầu') }}</span></div>
+                        <div><i class="fa fa-location-arrow"></i><span>{{ public_content($carRental->cr_address) ?: __('Điểm nhận xe sẽ được tư vấn') }}</span></div>
                         @if($carRental->cr_phone)
                             <div><i class="fa fa-phone"></i><span>{{ $carRental->cr_phone }}</span></div>
                         @endif
                     </div>
 
                     @if($carRental->cr_phone && $carRental->phone_href)
-                        <a href="tel:{{ $carRental->phone_href }}" class="car-contact-btn"><i class="fa fa-phone mr-2"></i> Gọi trực tiếp đơn vị</a>
+                        <a href="tel:{{ $carRental->phone_href }}" class="car-contact-btn"><i class="fa fa-phone mr-2"></i> {{ __('Gọi trực tiếp đơn vị') }}</a>
                     @else
-                        <div class="car-contact-unavailable"><i class="fa fa-info-circle mr-1"></i> Số điện thoại đang được cập nhật</div>
+                        <div class="car-contact-unavailable"><i class="fa fa-info-circle mr-1"></i> {{ __('Số điện thoại đang được cập nhật') }}</div>
                     @endif
-                    <a href="{{ route('car.rental') }}" class="car-back-btn"><i class="fa fa-arrow-left mr-2"></i> Xem xe khác</a>
+                    <a href="{{ route('car.rental') }}" class="car-back-btn"><i class="fa fa-arrow-left mr-2"></i> {{ __('Xem xe khác') }}</a>
 
                     @if($relatedCars->count())
-                        <h3 class="car-section-title" style="font-size:1rem;margin-top:22px;">Dịch vụ khác</h3>
+                        <h3 class="car-section-title" style="font-size:1rem;margin-top:22px;">{{ __('Dịch vụ khác') }}</h3>
                         @foreach($relatedCars as $relatedCar)
                             <a href="{{ route('car.rental.detail', ['id' => $relatedCar->id, 'slug' => safeTitle($relatedCar->cr_name)]) }}" class="related-car">
-                                <img src="{{ $relatedCar->cr_image ? asset(pare_url_file($relatedCar->cr_image)) : asset('admin/dist/img/no-image.png') }}" alt="{{ $relatedCar->cr_name }}">
+                                <img src="{{ $relatedCar->cr_image ? asset(pare_url_file($relatedCar->cr_image)) : asset('admin/dist/img/no-image.png') }}" alt="{{ public_content($relatedCar->cr_name) }}">
                                 <div>
-                                    <strong>{{ the_excerpt($relatedCar->cr_name, 48) }}</strong>
-                                    <span>{{ $relatedCar->cr_number_seats ? $relatedCar->cr_number_seats . ' chỗ · ' : '' }}Liên hệ báo giá</span>
+                                    <strong>{{ the_excerpt(public_content($relatedCar->cr_name), 48) }}</strong>
+                                    <span>{{ __(':value1Liên hệ báo giá', ['value1' => ($relatedCar->cr_number_seats ? $relatedCar->cr_number_seats . (' ' . __('chỗ ·') . ' ') : '')]) }}</span>
                                 </div>
                             </a>
                         @endforeach

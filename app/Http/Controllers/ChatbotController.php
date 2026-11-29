@@ -2,221 +2,179 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Http;
 use App\Models\ChatMessage;
-use App\Models\Tour;
 use App\Models\Hotel;
-use App\Models\User;
+use App\Models\Tour;
+use App\Services\ChatbotResponsePresenter;
+use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use RuntimeException;
 use Throwable;
 
 class ChatbotController extends Controller
 {
-    //Get history (user or guest)
+    public function __construct(private ChatbotResponsePresenter $presenter) {}
+
     public function fetchMessages(Request $request)
     {
-        if (Auth::check()) {
-            $msgs = ChatMessage::where('user_id', Auth::id())->orderBy('created_at')->get();
+        $userId = Auth::id();
+        $token = $request->cookie('chat_token');
+        $messages = ChatMessage::query();
+        if ($userId) {
+            $messages->where('user_id', $userId);
+        } elseif ($token) {
+            $messages->whereNull('user_id')->where('guest_token', $token);
         } else {
-            $token = $request->cookie('chat_token');
-            $msgs = $token ? ChatMessage::where('guest_token', $token)->orderBy('created_at')->get() : collect();
+            return response()->json([]);
         }
-        return response()->json($msgs);
+
+        return response()->json($this->presenter->presentMany($messages->orderBy('created_at')->orderBy('id')->get()));
     }
 
     public function sendMessages(Request $request)
     {
-        $request->validate([
+        $data = $request->validate([
             'message' => 'required|string|max:2000',
+            'request_id' => 'nullable|uuid',
         ]);
-
         $userId = Auth::id();
+        $text = trim($data['message']);
+        $scope = $userId ? 'user:'.$userId : 'guest:'.$request->session()->getId();
+        $key = 'chat:request:'.hash('sha256', $scope.':'.($data['request_id'] ?? Str::uuid()));
+        $lock = Cache::lock($key.':lock', 90);
+        if (! $lock->get()) {
+            return response()->json(['message' => 'Miu đang xử lý tin nhắn này. Bạn thử lại sau giây lát nhé.', 'retryable' => true], 409);
+        }
 
-        // Handle guest token (cookie)
-        $guestToken = null;
-        if (!$userId) {
-            $guestToken = $request->cookie('chat_token');
-            if (!$guestToken) {
-                $guestToken = 'guest_' . Str::random(32);
-                cookie()->queue(cookie('chat_token', $guestToken, 60 * 24 * 180));
+        try {
+            $state = Cache::get($key);
+            if ($state && $state['text_hash'] !== hash('sha256', $text)) {
+                return response()->json(['message' => 'Nội dung tin nhắn đã thay đổi. Vui lòng gửi lại như một tin nhắn mới.'], 422);
             }
-        }
-
-        // 1) Save user message to DB
-        $userMsg = ChatMessage::create([
-            'user_id' => $userId,
-            'guest_token' => $userId ? null : $guestToken,
-            'sender' => 'user',
-            'message' => $request->message,
-        ]);
-
-        // 2) Extract keywords from user message
-        $userMessage = strtolower($request->message);
-        $keywords = $this->extractKeywords($userMessage);
-
-        // 3) Query DB dynamically with null handling
-        $tourQuery = Tour::query();
-        $hotelQuery = Hotel::query();
-
-        foreach ($keywords as $keyword) {
-            $tourQuery->orWhere('t_title', 'like', "%$keyword%")
-                      ->orWhere('t_description', 'like', "%$keyword%")
-                      ->orWhere('t_journeys', 'like', "%$keyword%")
-                      ->orWhere('t_starting_gate', 'like', "%$keyword%");
-            $hotelQuery->orWhere('h_name', 'like', "%$keyword%")
-                       ->orWhere('h_address', 'like', "%$keyword%")
-                       ->orWhere('h_description', 'like', "%$keyword%");
-        }
-
-        $tours = $tourQuery->latest()->limit(10)->get(['id', 't_title', 't_price_adults', 't_journeys', 't_starting_gate', 't_description']);
-        $hotels = $hotelQuery->latest()->limit(10)->get(['id', 'h_name', 'h_address', 'h_description']);
-
-        // Handle null in tours and hotels
-        $tourList = $tours->map(function ($tour) {
-            $title = $tour->t_title ?? 'Không có tên tour';
-            $price = $tour->t_price_adults !== null ? number_format($tour->t_price_adults) . 'đ' : 'Liên hệ để biết giá';
-            $journeys = $tour->t_journeys ?? 'Không có thông tin thời gian';
-            $starting_gate = $tour->t_starting_gate ?? 'Không xác định';
-            $description = $tour->t_description ?? 'Không có mô tả';
-            return "Tour {$title} (ID: {$tour->id}) - Giá: {$price} - Thời gian: {$journeys} - Khởi hành từ: {$starting_gate} - Mô tả: {$description}";
-        })->implode("\n");
-
-        $hotelList = $hotels->map(function ($hotel) {
-            $name = $hotel->h_name ?? 'Không có tên khách sạn';
-            $address = $hotel->h_address ?? 'Không có địa chỉ';
-            $description = $hotel->h_description ?? 'Không có mô tả';
-            return "Khách sạn {$name} (ID: {$hotel->id}) - Địa chỉ: {$address} - Mô tả: {$description}";
-        })->implode("\n");
-
-        // Fallback if no data
-        $tourList = $tourList ?: "Không tìm thấy tour phù hợp.";
-        $hotelList = $hotelList ?: "Không tìm thấy khách sạn phù hợp.";
-
-        // System prompt
-        $prompt = "Bạn là trợ lý tư vấn du lịch chuyên nghiệp. Nhiệm vụ của bạn là tư vấn về các tour du lịch và khách sạn sau:
-
-DANH SÁCH TOUR:
-$tourList
-
-DANH SÁCH KHÁCH SẠN:
-$hotelList
-
-Hướng dẫn trả lời:
-1. Trả lời ngắn gọn, chính xác, thân thiện bằng tiếng Việt.
-2. Chỉ sử dụng thông tin có trong danh sách tour và khách sạn.
-3. Nếu khách hỏi về giá tour, hãy nêu rõ giá tiền kèm thời gian của tour. Với khách sạn, hướng dẫn khách liên hệ trực tiếp để được xác nhận giá và tình trạng phòng.
-4. Nếu khách quan tâm tour cụ thể, hãy giới thiệu cả khách sạn phù hợp trong khu vực (dựa trên địa chỉ).
-5. Nếu khách muốn đặt tour, hướng dẫn truy cập website hoặc liên hệ (không xử lý đặt chỗ ở đây).
-6. Nếu không có thông tin để trả lời, hãy đề nghị khách liên hệ trực tiếp với công ty.
-7. Không được tự ý thêm thông tin không có trong danh sách.
-
-Hãy tư vấn theo yêu cầu của khách: {$request->message}";
-
-        // Get history (6 messages for context)
-        $history = ChatMessage::query()->where(function ($q) use ($userId, $guestToken) {
-            if ($userId) {
-                $q->where('user_id', $userId);
-            } else {
-                $q->where('guest_token', $guestToken);
+            $user = ! empty($state['user_id']) ? ChatMessage::find($state['user_id']) : null;
+            if (! $user) {
+                $guestToken = $userId ? null : ($request->cookie('chat_token') ?: 'guest_'.Str::random(32));
+                $user = ChatMessage::create([
+                    'user_id' => $userId, 'guest_token' => $guestToken,
+                    'sender' => 'user', 'message' => $text,
+                ]);
+                $state = ['text_hash' => hash('sha256', $text), 'user_id' => $user->id, 'bot_id' => null];
+                Cache::put($key, $state, now()->addHours(6));
             }
-        })
-        ->latest()
-        ->limit(6)
-        ->orderBy('created_at', 'asc')
-        ->get();
+            if ($user->guest_token) {
+                cookie()->queue(cookie('chat_token', $user->guest_token, 60 * 24 * 180));
+            }
+            if (! empty($state['bot_id']) && ($bot = ChatMessage::find($state['bot_id']))) {
+                return $this->reply($user, $bot);
+            }
 
-        // Convert history to Gemini format
-        $content = [];
-        foreach ($history as $msg) {
-            $content[] = [
-                "role" => $msg->sender === 'user' ? "user" : "model",
-                "parts" => [["text" => $msg->message]]
-            ];
-        }
-
-        // Append user message
-        $content[] = [
-            "role" => "user",
-            "parts" => [["text" => $request->message]]
-        ];
-
-        // Call AI (Gemini)
-        $aiReplyText = "Xin lỗi, hiện tại AI chưa được cấu hình hoặc có lỗi kết nối.";
-
-        if (env('GEMINI_API_KEY')) {
-
+            [$tours, $hotels] = $this->findSuggestions($text);
             try {
-                $apiKey = env('GEMINI_API_KEY');
-                $url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='.$apiKey;
+                $reply = $this->generateReply($text, $user, $tours, $hotels);
+            } catch (Throwable $exception) {
+                Log::warning('Chatbot reply unavailable', ['exception_type' => $exception::class]);
 
-                $contentsWithSystemInstruction = [
-                    [
-                        "role" => "model",
-                        "parts" => [["text" => $prompt]]
-                    ]
-                ];
-
-                $finalContents = array_merge($contentsWithSystemInstruction, $content);
-
-                $payload = [
-                    "contents" => $content,
-                    "systemInstruction" => [
-                        "role" => "system",
-                        "parts" => [["text" => $prompt]]
-                    ]
-                ];
-
-
-                // Log payload for debugging
-                \Log::info('Gemini API Payload', ['payload' => $payload]);
-
-                // Call API
-                $response = Http::withHeaders([
-                    'Content-Type' => 'application/json',
-                ])->post($url, $payload);
-
-                if ($response->successful()) {
-                    $data = $response->json();
-                    $aiReplyText = $data['candidates'][0]['content']['parts'][0]['text'] ?? "Xin lỗi, AI đã trả về phản hồi không hợp lệ.";
-                    \Log::info('Gemini API Response', ['response' => $data]);
-                } else {
-                    $aiReplyText = "Xin lỗi, hiện tại AI không thể xử lý. (HTTP Status: " . $response->status() . ")";
-                    \Log::error('AI API error (HTTP Failed)', [
-                        'status' => $response->status(),
-                        'response_body' => $response->json() ?? $response->body()
-                    ]);
-                }
-
-            } catch (Throwable $e) {
-                \Log::error('AI call exception: ' . $e->getMessage(), ['trace' => $e->getTraceAsString()]);
-                $aiReplyText = "Xin lỗi, đã xảy ra lỗi hệ thống khi gọi AI.";
+                return response()->json([
+                    'message' => 'Miu chưa kết nối được để trả lời. Bạn bấm Thử lại nhé.', 'retryable' => true,
+                ], 503);
             }
+
+            $reply = $this->presenter->retainKnownReferences($reply, $tours, $hotels);
+            $bot = ChatMessage::create([
+                'user_id' => $user->user_id, 'guest_token' => $user->guest_token,
+                'sender' => 'bot', 'message' => $reply,
+            ]);
+            $state['bot_id'] = $bot->id;
+            Cache::put($key, $state, now()->addHours(6));
+
+            return $this->reply($user, $bot);
+        } finally {
+            $lock->release();
         }
-
-        // Save bot reply
-        $botMsg = ChatMessage::create([
-            'user_id' => $userId,
-            'guest_token' => $userId ? null : $guestToken,
-            'sender' => 'bot',
-            'message' => $aiReplyText,
-        ]);
-
-        // Return messages
-        return response()->json([
-            'user' => $userMsg,
-            'bot' => $botMsg,
-        ]);
     }
 
-    private function extractKeywords($message)
+    private function reply(ChatMessage $user, ChatMessage $bot)
     {
-        $stopWords = ['tôi', 'muốn', 'là', 'có', 'về', 'cho', 'với', 'từ', 'đến'];
-        $words = preg_split('/\s+/', $message);
-        $keywords = array_filter($words, function ($word) use ($stopWords) {
-            return strlen($word) > 2 && !in_array($word, $stopWords);
-        });
-        return array_unique($keywords);
+        [$userData, $botData] = $this->presenter->presentMany(collect([$user, $bot]));
+
+        return response()->json(['user' => $userData, 'bot' => $botData]);
+    }
+
+    private function findSuggestions(string $text): array
+    {
+        $keywords = $this->extractKeywords($text);
+        $tours = Tour::visibleToCustomers();
+        $hotels = Hotel::where('h_status', Hotel::STATUS_VISIBLE);
+        foreach ([[$tours, ['t_title', 't_description', 't_journeys', 't_starting_gate']], [$hotels, ['h_name', 'h_address', 'h_description']]] as [$query, $columns]) {
+            if (! $keywords) {
+                continue;
+            }
+            $query->where(function ($query) use ($keywords, $columns) {
+                foreach ($keywords as $keyword) {
+                    $pattern = '%'.strtr($keyword, ['!' => '!!', '%' => '!%', '_' => '!_']).'%';
+                    foreach ($columns as $column) {
+                        $query->orWhereRaw("{$column} LIKE ? ESCAPE '!'", [$pattern]);
+                    }
+                }
+            });
+        }
+
+        return [$tours->latest()->limit(10)->get(), $hotels->latest()->limit(10)->get()];
+    }
+
+    private function generateReply(string $text, ChatMessage $user, Collection $tours, Collection $hotels): string
+    {
+        if (! env('GEMINI_API_KEY')) {
+            $items = $tours->take(2)->map(fn ($tour) => '- **'.$tour->t_title.'** [[tour:'.$tour->id.']]')
+                ->concat($hotels->take(2)->map(fn ($hotel) => '- **'.$hotel->h_name.'** [[hotel:'.$hotel->id.']]'));
+
+            return $items->isNotEmpty()
+                ? "Miu chưa thể viết lời tư vấn chi tiết lúc này. Bạn có thể tham khảo các gợi ý phù hợp bên dưới:\n\n".$items->implode("\n")."\n\nBạn xem chi tiết để kiểm tra lịch khởi hành hoặc thông tin liên hệ nhé."
+                : 'Miu chưa thể trả lời lúc này. Bạn vui lòng thử lại sau hoặc liên hệ Miu Travel để được tư vấn nhé.';
+        }
+
+        $tourList = $tours->map(fn ($tour) => '[[tour:'.$tour->id.']] '.$tour->t_title.' — '.$tour->duration_text.' — '.Str::limit(strip_tags($tour->t_description ?? ''), 250))->implode("\n");
+        $hotelList = $hotels->map(fn ($hotel) => '[[hotel:'.$hotel->id.']] '.$hotel->h_name.' — '.$hotel->h_address.' — '.Str::limit(strip_tags($hotel->h_description ?? ''), 250))->implode("\n");
+        $replyLanguage = ['vi' => 'Vietnamese', 'en' => 'English', 'ko' => 'Korean', 'ja' => 'Japanese'][app()->getLocale()] ?? 'Vietnamese';
+        $prompt = "Bạn là trợ lý tư vấn của Miu Travel. Reply in {$replyLanguage}, briefly and warmly, using paragraphs and Markdown for emphasis and lists.\n"
+            ."Chỉ sử dụng dữ liệu bên dưới. Đề xuất tối đa 3 lựa chọn phù hợp; không bịa tour, khách sạn, giá, ngày đi hoặc tình trạng phòng.\n"
+            ."Khi nhắc một lựa chọn, ghi đúng tên và mã tham chiếu tương ứng [[tour:ID]] hoặc [[hotel:ID]] ngay sau tên. Mã này dùng để hiển thị thẻ, không viết thêm ID ở dạng khác. Không tự tạo đường dẫn hay ảnh.\n"
+            ."Giá và lịch tour cập nhật được hiển thị trong thẻ bên dưới, hãy hướng dẫn khách xem thẻ hoặc trang chi tiết. Giá và phòng khách sạn cần liên hệ xác nhận. Không nhận đặt chỗ trực tiếp trong chat.\n"
+            ."Nếu không có lựa chọn phù hợp, nói rõ và đề nghị liên hệ công ty. Nếu khách hỏi cách đặt tour, hướng dẫn mở chi tiết, chọn đợt khởi hành còn chỗ, đăng nhập và điền thông tin đặt.\n\n"
+            ."TOUR:\n".($tourList ?: 'Không có tour phù hợp.')."\n\nKHÁCH SẠN:\n".($hotelList ?: 'Không có khách sạn phù hợp.');
+
+        $history = ChatMessage::where('id', '<', $user->id)->where(function ($query) use ($user) {
+            $user->user_id ? $query->where('user_id', $user->user_id)
+                : $query->whereNull('user_id')->where('guest_token', $user->guest_token);
+        })->orderByDesc('id')->limit(6)->get()->reverse();
+        $contents = $history->map(fn ($message) => [
+            'role' => $message->sender === 'user' ? 'user' : 'model', 'parts' => [['text' => $message->message]],
+        ])->values()->all();
+        $contents[] = ['role' => 'user', 'parts' => [['text' => $text]]];
+        $response = Http::connectTimeout(8)->timeout(35)->post(
+            'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='.env('GEMINI_API_KEY'),
+            ['contents' => $contents, 'systemInstruction' => ['parts' => [['text' => $prompt]]]]
+        );
+        $reply = $response->json('candidates.0.content.parts.0.text');
+        if (! $response->successful() || ! is_string($reply) || trim($reply) === '') {
+            throw new RuntimeException('Chat provider did not return a reply.');
+        }
+
+        return $reply;
+    }
+
+    private function extractKeywords(string $message): array
+    {
+        $stopWords = ['tôi', 'muốn', 'là', 'có', 'về', 'cho', 'với', 'từ', 'đến', 'tư', 'vấn', 'giúp', 'mình', 'bạn', 'xin', 'chào',
+            'gợi', 'ý', 'tìm', 'các', 'những', 'và', 'một', 'số', 'tour', 'du', 'lịch', 'khách', 'sạn', 'giá', 'bao', 'nhiêu',
+            'đặt', 'phòng', 'hướng', 'dẫn', 'cách', 'được', 'không', 'nhé', 'nào', 'hãy', 'ngày', 'đêm', 'người', 'đi', 'ở'];
+        $words = preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower($message));
+
+        return array_slice(array_values(array_unique(array_filter($words, fn ($word) => mb_strlen($word) >= 2 && ! in_array($word, $stopWords, true)))), 0, 12);
     }
 }

@@ -27,11 +27,11 @@
     $(function () {
         toastr.options.closeButton = true;
         @if(session('success'))
-        var message = "{{ session('success') }}";
+        var message = {{ \Illuminate\Support\Js::from(__(session('success'))) }};
         toastr.success(message, {timeOut: 3000});
         @endif
         @if(session('error'))
-        var message = "{{ session('error') }}";
+        var message = {{ \Illuminate\Support\Js::from(__(session('error'))) }};
         toastr.error(message, {timeOut: 3000});
         @endif
         setTimeout(function(){ toastr.clear() }, 3000);

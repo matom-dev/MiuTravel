@@ -32,8 +32,7 @@
                 <div class="card-header border-0 bg-white pb-0">
                     <h3 class="card-title font-weight-bold text-muted"><i class="fas fa-search mr-1"></i> Tìm kiếm</h3>
                 </div>
-                <div class="card-body">
-                    <form action="" method="GET" class="admin-search-form">
+                <x-admin.filters>
                         <div class="row align-items-end">
                             <div class="col-sm-12 col-md-3 mb-3 mb-md-0">
                                 <label class="text-muted" style="font-size: 13px;">Tiêu đề bài viết</label>
@@ -83,8 +82,8 @@
                                 <a href="{{ route('article.index') }}" class="btn btn-secondary admin-reset-btn"><i class="fas fa-sync-alt mr-1"></i> Làm mới</a>
                             </div>
                         </div>
-                    </form>
-                </div>
+
+</x-admin.filters>
             </div>
 
             <!-- Bảng danh sách -->
@@ -93,14 +92,14 @@
                     <h3 class="card-title font-weight-bold">Danh sách Bài viết</h3>
                     <div class="card-tools ml-auto">
                         @if($canCreateArticle)
-                        <a href="{{ route('article.create') }}" class="btn btn-primary btn-sm">
+                        <a data-admin-drawer data-drawer-title="Thêm bài viết" href="{{ route('article.create') }}" class="btn btn-primary btn-sm">
                             <i class="fas fa-plus-circle mr-1"></i> Thêm Mới
                         </a>
                         @endif
                     </div>
                 </div>
                 <div class="card-body p-0 table-responsive">
-                    <table class="table table-hover table-striped m-0">
+                    <table class="table table-hover table-striped m-0 admin-record-table">
                         <thead>
                             <tr>
                                 <th width="5%" class="text-center">STT</th>
@@ -119,7 +118,7 @@
                                     <tr>
                                         <td class="text-center text-muted">{{ $i }}</td>
                                         <td>
-                                            <div class="p-1 border rounded bg-light d-flex align-items-center justify-content-center" style="width: 130px; height: 90px; overflow: hidden;">
+                                            <div class="admin-list-image p-1 border rounded bg-light d-flex align-items-center justify-content-center" style="width: 130px; height: 90px; overflow: hidden;">
                                                 @if(isset($article) && !empty($article->a_avatar))
                                                     <img src="{{ asset(pare_url_file($article->a_avatar)) }}" alt="{{ $article->a_title }}" class="img-fluid rounded" style="max-width: 100%; max-height: 100%; object-fit: cover; width: 100%; height: 100%;">
                                                 @else
@@ -149,7 +148,7 @@
                                                 </a>
                                                 @endif
                                                 @if($canEditArticle)
-                                                <a href="{{ route('article.update', $article->id) }}" class="btn btn-info btn-sm" title="Chỉnh sửa">
+                                                <a data-admin-drawer data-drawer-title="Chỉnh sửa thông tin" href="{{ route('article.update', $article->id) }}" class="btn btn-info btn-sm" title="Chỉnh sửa">
                                                     <i class="fas fa-edit"></i>
                                                 </a>
                                                 @endif

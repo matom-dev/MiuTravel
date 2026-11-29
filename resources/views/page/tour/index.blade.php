@@ -1,5 +1,5 @@
 @extends('page.layouts.page')
-@section('title', 'Danh sách Tours | Miu Travel')
+@section('title', __('Danh sách Tours | Miu Travel'))
 @section('style')
 <style>
     .search-wrap-modern {
@@ -499,11 +499,11 @@
 <section class="tour-list-banner miu-page-banner">
     <div class="container">
         <p class="breadcrumbs">
-            <span class="mr-2"><a href="{{ route('page.home') }}">Trang chủ <i
+            <span class="mr-2"><a href="{{ route('page.home') }}">{{ __('Trang chủ') }} <i
                         class="fa fa-chevron-right"></i></a></span>
-            <span>Tour</span>
+            <span>{{ __('Tour') }}</span>
         </p>
-        <h1 class="miu-page-banner-title">Tour khởi hành cố định, số chỗ giới hạn</h1>
+        <h1 class="miu-page-banner-title">{{ __('Tour khởi hành cố định, số chỗ giới hạn') }}</h1>
     </div>
 </section>
 
@@ -515,24 +515,24 @@
                     <div class="home-search-pill__field">
                         <label class="home-search-pill__label" for="tour-page-key">
                             <i class="fa fa-search"></i>
-                            Chuyến du lịch
+                            {{ __('Chuyến du lịch') }}
                         </label>
                         <div class="home-search-pill__control">
                             <input type="text" id="tour-page-key" name="key_tour" value="{{ request('key_tour') }}"
-                                placeholder="Tìm kiếm tour bạn muốn đi" autocomplete="off">
+                                placeholder="{{ __('Tìm kiếm tour bạn muốn đi') }}" autocomplete="off">
                         </div>
                     </div>
                     <div class="home-search-pill__field">
                         <label class="home-search-pill__label" for="tour-page-location">
                             <i class="fa fa-map-marker"></i>
-                            Địa điểm
+                            {{ __('Địa điểm') }}
                         </label>
                         <div class="home-search-pill__control">
                             <select id="tour-page-location" name="location_id">
-                                <option value="">Tất cả địa điểm</option>
+                                <option value="">{{ __('Tất cả địa điểm') }}</option>
                                 @foreach($locations as $location)
                                     <option value="{{ $location->id }}" {{ request('location_id') == $location->id ? 'selected' : '' }}>
-                                        {{ $location->l_name }}
+                                        {{ public_content($location->l_name) }}
                                     </option>
                                 @endforeach
                             </select>
@@ -541,47 +541,46 @@
                     <div class="home-search-pill__field">
                         <label class="home-search-pill__label" for="tour-page-price">
                             <i class="fa fa-tag"></i>
-                            Khoảng giá
+                            {{ __('Khoảng giá') }}
                         </label>
                         <div class="home-search-pill__control">
                             <select id="tour-page-price" name="price">
-                                <option value="">Chọn khoảng giá</option>
-                                <option value="0-1000000" {{ request('price') == '0-1000000' ? 'selected' : '' }}>0 -
-                                    1.000.000đ</option>
-                                <option value="1000000-2000000" {{ request('price') == '1000000-2000000' ? 'selected' : '' }}>1.000.000 - 2.000.000đ</option>
-                                <option value="2000000-3000000" {{ request('price') == '2000000-3000000' ? 'selected' : '' }}>2.000.000 - 3.000.000đ</option>
-                                <option value="3000000-4000000" {{ request('price') == '3000000-4000000' ? 'selected' : '' }}>3.000.000 - 4.000.000đ</option>
-                                <option value="4000000-5000000" {{ request('price') == '4000000-5000000' ? 'selected' : '' }}>4.000.000 - 5.000.000đ</option>
-                                <option value="5000000-6000000" {{ request('price') == '5000000-6000000' ? 'selected' : '' }}>5.000.000 - 6.000.000đ</option>
-                                <option value="6000000-7000000" {{ request('price') == '6000000-7000000' ? 'selected' : '' }}>6.000.000 - 7.000.000đ</option>
-                                <option value="7000000-8000000" {{ request('price') == '7000000-8000000' ? 'selected' : '' }}>7.000.000 - 8.000.000đ</option>
-                                <option value="8000000-9000000" {{ request('price') == '8000000-9000000' ? 'selected' : '' }}>8.000.000 - 9.000.000đ</option>
-                                <option value="9000000-10000000" {{ request('price') == '9000000-10000000' ? 'selected' : '' }}>9.000.000 - 10.000.000đ</option>
-                                <option value="10000000-11000000" {{ request('price') == '10000000-11000000' ? 'selected' : '' }}>10.000.000 - 11.000.000đ</option>
-                                <option value="11000000-12000000" {{ request('price') == '11000000-12000000' ? 'selected' : '' }}>11.000.000 - 12.000.000đ</option>
-                                <option value="12000000-13000000" {{ request('price') == '12000000-13000000' ? 'selected' : '' }}>12.000.000 - 13.000.000đ</option>
-                                <option value="13000000-14000000" {{ request('price') == '13000000-14000000' ? 'selected' : '' }}>13.000.000 - 14.000.000đ</option>
-                                <option value="14000000-15000000" {{ request('price') == '14000000-15000000' ? 'selected' : '' }}>14.000.000 - 15.000.000đ</option>
-                                <option value="15000000-100000000" {{ request('price') == '15000000-100000000' ? 'selected' : '' }}>Trên 15.000.000đ</option>
+                                <option value="">{{ __('Chọn khoảng giá') }}</option>
+                                <option value="0-1000000" {{ request('price') == '0-1000000' ? 'selected' : '' }}>{{ __('0 - 1.000.000đ') }}</option>
+                                <option value="1000000-2000000" {{ request('price') == '1000000-2000000' ? 'selected' : '' }}>{{ __('1.000.000 - 2.000.000đ') }}</option>
+                                <option value="2000000-3000000" {{ request('price') == '2000000-3000000' ? 'selected' : '' }}>{{ __('2.000.000 - 3.000.000đ') }}</option>
+                                <option value="3000000-4000000" {{ request('price') == '3000000-4000000' ? 'selected' : '' }}>{{ __('3.000.000 - 4.000.000đ') }}</option>
+                                <option value="4000000-5000000" {{ request('price') == '4000000-5000000' ? 'selected' : '' }}>{{ __('4.000.000 - 5.000.000đ') }}</option>
+                                <option value="5000000-6000000" {{ request('price') == '5000000-6000000' ? 'selected' : '' }}>{{ __('5.000.000 - 6.000.000đ') }}</option>
+                                <option value="6000000-7000000" {{ request('price') == '6000000-7000000' ? 'selected' : '' }}>{{ __('6.000.000 - 7.000.000đ') }}</option>
+                                <option value="7000000-8000000" {{ request('price') == '7000000-8000000' ? 'selected' : '' }}>{{ __('7.000.000 - 8.000.000đ') }}</option>
+                                <option value="8000000-9000000" {{ request('price') == '8000000-9000000' ? 'selected' : '' }}>{{ __('8.000.000 - 9.000.000đ') }}</option>
+                                <option value="9000000-10000000" {{ request('price') == '9000000-10000000' ? 'selected' : '' }}>{{ __('9.000.000 - 10.000.000đ') }}</option>
+                                <option value="10000000-11000000" {{ request('price') == '10000000-11000000' ? 'selected' : '' }}>{{ __('10.000.000 - 11.000.000đ') }}</option>
+                                <option value="11000000-12000000" {{ request('price') == '11000000-12000000' ? 'selected' : '' }}>{{ __('11.000.000 - 12.000.000đ') }}</option>
+                                <option value="12000000-13000000" {{ request('price') == '12000000-13000000' ? 'selected' : '' }}>{{ __('12.000.000 - 13.000.000đ') }}</option>
+                                <option value="13000000-14000000" {{ request('price') == '13000000-14000000' ? 'selected' : '' }}>{{ __('13.000.000 - 14.000.000đ') }}</option>
+                                <option value="14000000-15000000" {{ request('price') == '14000000-15000000' ? 'selected' : '' }}>{{ __('14.000.000 - 15.000.000đ') }}</option>
+                                <option value="15000000-100000000" {{ request('price') == '15000000-100000000' ? 'selected' : '' }}>{{ __('Trên 15.000.000đ') }}</option>
                             </select>
                         </div>
                     </div>
                     <div class="home-search-pill__field">
                         <label class="home-search-pill__label" for="tour-page-duration">
                             <i class="fa fa-clock-o"></i>
-                            Thời gian
+                            {{ __('Thời gian') }}
                         </label>
                         <div class="home-search-pill__control">
                             <select id="tour-page-duration" name="duration">
-                                <option value="">Tất cả thời gian</option>
-                                <option value="1" {{ request('duration') == '1' ? 'selected' : '' }}>Tour 1 ngày</option>
-                                <option value="2-3" {{ request('duration') == '2-3' ? 'selected' : '' }}>2 - 3 ngày</option>
-                                <option value="4-5" {{ request('duration') == '4-5' ? 'selected' : '' }}>4 - 5 ngày</option>
-                                <option value="6+" {{ request('duration') == '6+' ? 'selected' : '' }}>Từ 6 ngày</option>
+                                <option value="">{{ __('Tất cả thời gian') }}</option>
+                                <option value="1" {{ request('duration') == '1' ? 'selected' : '' }}>{{ __('Tour 1 ngày') }}</option>
+                                <option value="2-3" {{ request('duration') == '2-3' ? 'selected' : '' }}>{{ __('2 - 3 ngày') }}</option>
+                                <option value="4-5" {{ request('duration') == '4-5' ? 'selected' : '' }}>{{ __('4 - 5 ngày') }}</option>
+                                <option value="6+" {{ request('duration') == '6+' ? 'selected' : '' }}>{{ __('Từ 6 ngày') }}</option>
                             </select>
                         </div>
                     </div>
-                    <button type="submit" class="home-search-pill__btn" aria-label="Tìm kiếm tour">
+                    <button type="submit" class="home-search-pill__btn" aria-label="{{ __('Tìm kiếm tour') }}">
                         <i class="fa fa-search"></i>
                     </button>
                 </form>
@@ -596,11 +595,11 @@
 
         <div class="tours-count-bar">
             <div class="count-text">
-                Tìm thấy <strong>{{ $tours->total() }}</strong> tour phù hợp
+                {{ __('Tìm thấy') }} <strong>{{ $tours->total() }}</strong> {{ __('tour phù hợp') }}
             </div>
             <div style="font-size:13px;color:var(--text-muted);">
                 <i class="fa fa-compass" style="color:var(--primary);"></i>
-                Sắp xếp theo: Mới nhất
+                {{ __('Sắp xếp theo: Mới nhất') }}
             </div>
         </div>
 
@@ -613,8 +612,8 @@
                 <div class="col-12">
                     <div class="empty-state">
                         <i class="fa fa-search"></i>
-                        <h4>Không tìm thấy tour nào</h4>
-                        <p>Thử thay đổi điều kiện tìm kiếm để xem thêm kết quả.</p>
+                        <h4>{{ __('Không tìm thấy tour nào') }}</h4>
+                        <p>{{ __('Thử thay đổi điều kiện tìm kiếm để xem thêm kết quả.') }}</p>
                     </div>
                 </div>
             @endif

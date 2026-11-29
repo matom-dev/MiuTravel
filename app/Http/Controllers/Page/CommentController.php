@@ -24,12 +24,12 @@ class CommentController extends Controller
 
         // Kiểm tra đăng nhập
         if (!Auth::guard('users')->check()) {
-            return response(['code' => 401, 'message' => 'Vui lòng đăng nhập để bình luận'], 401);
+            return response(['code' => 401, 'message' => __('Vui lòng đăng nhập để bình luận')], 401);
         }
 
         // Validate nội dung
         if (empty(trim($request->message ?? ''))) {
-            return response(['code' => 422, 'message' => 'Nội dung không được để trống'], 422);
+            return response(['code' => 422, 'message' => __('Nội dung không được để trống')], 422);
         }
 
         $validator = Validator::make($request->all(), [
@@ -41,17 +41,17 @@ class CommentController extends Controller
             'checkin_images' => 'nullable|array|max:5',
             'checkin_images.*' => 'image|mimes:jpg,jpeg,png,webp|mimetypes:image/jpeg,image/png,image/webp|max:5120|dimensions:min_width=1,min_height=1,max_width=8000,max_height=8000',
         ], [
-            'rating.between' => 'Vui lòng chọn số sao từ 1 đến 5',
-            'checkin_images.max' => 'Chỉ được tải tối đa 5 ảnh check-in',
-            'checkin_images.*.image' => 'Tệp tải lên phải là hình ảnh',
-            'checkin_images.*.mimes' => 'Ảnh check-in chỉ hỗ trợ JPG, PNG hoặc WEBP',
-            'checkin_images.*.max' => 'Mỗi ảnh check-in không được vượt quá 5MB',
+            'rating.between' => __('Vui lòng chọn số sao từ 1 đến 5'),
+            'checkin_images.max' => __('Chỉ được tải tối đa 5 ảnh check-in'),
+            'checkin_images.*.image' => __('Tệp tải lên phải là hình ảnh'),
+            'checkin_images.*.mimes' => __('Ảnh check-in chỉ hỗ trợ JPG, PNG hoặc WEBP'),
+            'checkin_images.*.max' => __('Mỗi ảnh check-in không được vượt quá 5MB'),
         ]);
 
         $validator->after(function ($validator) use ($request) {
             $targets = collect(['tour_id', 'article_id', 'hotel_id'])->filter(fn ($key) => $request->filled($key));
             if ($targets->count() !== 1) {
-                $validator->errors()->add('target', 'Bình luận phải thuộc đúng một tour, bài viết hoặc khách sạn.');
+                $validator->errors()->add('target', __('Bình luận phải thuộc đúng một tour, bài viết hoặc khách sạn.'));
             }
         });
 
@@ -66,14 +66,14 @@ class CommentController extends Controller
         if ($isTourReview && !$this->userHasEligibleTourBooking((int) $request->tour_id)) {
             return response([
                 'code' => 403,
-                'message' => 'Chỉ khách đã có booking tour được xác nhận mới được gửi đánh giá.',
+                'message' => __('Chỉ khách đã có booking tour được xác nhận mới được gửi đánh giá.'),
             ], 403);
         }
 
         if ($isTourReview && !$request->filled('rating')) {
             return response([
                 'code' => 422,
-                'message' => 'Vui lòng chọn số sao đánh giá tour.',
+                'message' => __('Vui lòng chọn số sao đánh giá tour.'),
             ], 422);
         }
 
@@ -96,10 +96,10 @@ class CommentController extends Controller
             return response([
                 'code' => 200,
                 'html' => '',
-                'message' => 'Cảm ơn bạn. Nội dung đã được gửi và đang chờ duyệt.',
+                'message' => __('Cảm ơn bạn. Nội dung đã được gửi và đang chờ duyệt.'),
             ]);
         } catch (\Exception $exception) {
-            return response(['code' => 500, 'message' => 'Đã xảy ra lỗi, vui lòng thử lại'], 500);
+            return response(['code' => 500, 'message' => __('Đã xảy ra lỗi, vui lòng thử lại')], 500);
         }
     }
 
@@ -114,17 +114,17 @@ class CommentController extends Controller
 
         // Kiểm tra đăng nhập
         if (!Auth::guard('users')->check()) {
-            return response(['code' => 401, 'message' => 'Vui lòng đăng nhập để trả lời'], 401);
+            return response(['code' => 401, 'message' => __('Vui lòng đăng nhập để trả lời')], 401);
         }
 
         if (empty(trim($request->message ?? '')) || empty($request->reply_id)) {
-            return response(['code' => 422, 'message' => 'Dữ liệu không hợp lệ'], 422);
+            return response(['code' => 422, 'message' => __('Dữ liệu không hợp lệ')], 422);
         }
 
         // Kiểm tra bình luận cha tồn tại
         $parentComment = Comment::find($request->reply_id);
         if (!$parentComment) {
-            return response(['code' => 404, 'message' => 'Bình luận không tồn tại'], 404);
+            return response(['code' => 404, 'message' => __('Bình luận không tồn tại')], 404);
         }
 
         try {
@@ -144,10 +144,10 @@ class CommentController extends Controller
             return response([
                 'code' => 200,
                 'html' => '',
-                'message' => 'Phản hồi đã được gửi và đang chờ duyệt.',
+                'message' => __('Phản hồi đã được gửi và đang chờ duyệt.'),
             ]);
         } catch (\Exception $exception) {
-            return response(['code' => 500, 'message' => 'Đã xảy ra lỗi, vui lòng thử lại'], 500);
+            return response(['code' => 500, 'message' => __('Đã xảy ra lỗi, vui lòng thử lại')], 500);
         }
     }
 

@@ -104,9 +104,9 @@ class HomeController extends Controller
             'email'   => 'nullable|email|max:100',
             'message' => 'required|string|max:2000',
         ], [
-            'name.required'    => 'Vui lòng nhập họ và tên.',
-            'phone.required'   => 'Vui lòng nhập số điện thoại.',
-            'message.required' => 'Vui lòng nhập nội dung tin nhắn.',
+            'name.required'    => __('Vui lòng nhập họ và tên.'),
+            'phone.required'   => __('Vui lòng nhập số điện thoại.'),
+            'message.required' => __('Vui lòng nhập nội dung tin nhắn.'),
         ]);
 
         if ($validator->fails()) {
@@ -119,7 +119,7 @@ class HomeController extends Controller
         // Mail::to('letoantrung73@gmail.com')->send(new \App\Mail\ContactMail($request->all()));
 
         return redirect()->to(route('about.us') . '#lien-he')
-            ->with('success', 'Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi trong vòng 24 giờ.');
+            ->with('success', __('Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi trong vòng 24 giờ.'));
     }
 
     public function about()

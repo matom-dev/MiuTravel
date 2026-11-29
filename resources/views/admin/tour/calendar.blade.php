@@ -21,8 +21,7 @@
 <section class="content">
     <div class="container-fluid">
         <div class="card shadow-sm mb-4">
-            <div class="card-body">
-                <form method="GET" class="admin-search-form">
+            <x-admin.filters>
                     <div class="row align-items-end">
                         <div class="col-md-4 mb-3 mb-md-0">
                             <label class="text-muted" style="font-size:13px;">Tour</label>
@@ -48,8 +47,8 @@
                             <a href="{{ route('tour.calendar') }}" class="btn btn-secondary admin-reset-btn"><i class="fas fa-sync-alt mr-1"></i> Xóa</a>
                         </div>
                     </div>
-                </form>
-            </div>
+
+</x-admin.filters>
         </div>
 
         <div class="row">
@@ -81,7 +80,7 @@
                                             @endforeach
                                         </td>
                                         <td class="text-center">
-                                            <span class="badge badge-light border">Lịch tham khảo</span>
+                                            <span class="badge badge-light border">Khởi hành cố định</span>
                                         </td>
                                         <td class="text-center">
                                             <span class="badge {{ (int) $schedule->ts_status === 1 ? 'badge-success' : 'badge-secondary' }}">

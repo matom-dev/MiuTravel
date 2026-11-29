@@ -188,7 +188,7 @@ class HotelDirectoryTest extends TestCase
             ->assertSee('Tiện nghi phổ biến')
             ->assertSee('Tiện nghi phòng')
             ->assertSee('Chính sách lưu trú')
-            ->assertSee('Bữa ăn & dịch vụ', false)
+            ->assertSee('Bữa ăn & dịch vụ')
             ->assertSee('Phù hợp với')
             ->assertSee('Phòng tắm riêng')
             ->assertSee('Lễ tân 24 giờ')

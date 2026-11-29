@@ -32,8 +32,7 @@
                         <div class="card-header border-0 bg-white pb-0">
                             <h3 class="card-title font-weight-bold text-muted"><i class="fas fa-search mr-1"></i> Tìm kiếm khách sạn</h3>
                         </div>
-                        <div class="card-body">
-                            <form action="" method="GET" class="admin-search-form">
+                        <x-admin.filters>
                                 <div class="row align-items-end">
                                     <div class="col-sm-12 col-md-4 mb-3 mb-md-0">
                                         <label class="text-muted" style="font-size: 13px;">Tên hoặc địa chỉ</label>
@@ -62,8 +61,8 @@
                                         <a href="{{ route('hotel.index') }}" class="btn btn-secondary admin-reset-btn"><i class="fas fa-sync-alt mr-1"></i> Xóa lọc</a>
                                     </div>
                                 </div>
-                            </form>
-                        </div>
+
+</x-admin.filters>
                     </div>
 
                     <div class="card shadow-sm border-0 mb-4">
@@ -71,7 +70,7 @@
                             <h5 class="card-title font-weight-bold text-muted mb-0"><i class="fas fa-bed mr-1"></i> Quản lý thông tin kết nối khách sạn</h5>
                             <div class="card-tools ml-auto">
                                 @if($canCreateHotel)
-                                <a href="{{ route('hotel.create') }}" class="btn btn-primary font-weight-bold shadow-sm">
+                                <a data-admin-drawer data-drawer-title="Thêm khách sạn" href="{{ route('hotel.create') }}" class="btn btn-primary font-weight-bold shadow-sm">
                                     <i class="fas fa-plus-circle mr-1"></i> Thêm mới
                                 </a>
                                 @endif
@@ -80,7 +79,7 @@
                         <!-- /.card-header -->
                         <div class="card-body p-0">
                             <div class="table-responsive">
-                                <table class="table table-hover align-middle mb-0">
+                                <table class="table table-hover align-middle mb-0 admin-record-table">
                                     <thead>
                                         <tr>
                                             <th width="5%" class="text-center">STT</th>
@@ -108,7 +107,7 @@
                                                         </div>
                                                     </td>
                                                     <td>
-                                                        <div class="p-1 border rounded bg-light d-flex align-items-center justify-content-center" style="width: 170px; height: 120px; overflow: hidden;">
+                                                        <div class="admin-list-image p-1 border rounded bg-light d-flex align-items-center justify-content-center" style="width: 170px; height: 120px; overflow: hidden;">
                                                             @if(isset($hotel) && !empty($hotel->h_image))
                                                                 <img src="{{ asset(pare_url_file($hotel->h_image)) }}" alt="{{ $hotel->h_name }}" class="img-fluid rounded" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                                                             @else
@@ -134,7 +133,7 @@
                                                             </button>
                                                             <div class="dropdown-menu dropdown-menu-right">
                                                                 @if($canEditHotel)
-                                                                <a class="dropdown-item text-primary" href="{{ route('hotel.update', $hotel->id) }}">
+                                                                <a data-admin-drawer data-drawer-title="Chỉnh sửa thông tin" class="dropdown-item text-primary" href="{{ route('hotel.update', $hotel->id) }}">
                                                                     <i class="fas fa-edit mr-1"></i> Chỉnh sửa
                                                                 </a>
                                                                 @endif

@@ -188,26 +188,19 @@ var init_function = {
 
 $(function () {
     init_function.init();
-    $('.btn-confirm-delete').confirm({
-        title: 'Xóa dữ liệu',
-        content: "Bạn có chăc chắn muốn xóa dữ liệu ?",
-        icon: 'fa fa-warning',
-        type: 'red',
-        buttons: {
-            confirm: {
-                text: 'Xác nhận',
-                btnClass: 'btn-blue',
-                action: function () {
-                    submitProtectedAction(this.$target.attr('href'), 'DELETE');
-                }
-            },
-            cancel: {
-                text: 'Hủy',
-                btnClass: 'btn-danger',
-                action: function () {
-                }
+    $(document).on('click', '.btn-confirm-delete', function (event) {
+        event.preventDefault();
+        var url = $(this).attr('href');
+        $.confirm({
+            title: 'Xóa dữ liệu',
+            content: 'Bạn có chắc chắn muốn xóa dữ liệu này?',
+            icon: 'fa fa-warning',
+            type: 'red',
+            buttons: {
+                confirm: { text: 'Xác nhận', btnClass: 'btn-danger', action: function () { submitProtectedAction(url, 'DELETE'); } },
+                cancel: { text: 'Hủy', btnClass: 'btn-default' }
             }
-        }
+        });
     });
     $('.select-user').change(function () {
         var user_id = $(this).val();
@@ -289,9 +282,11 @@ $(function () {
         });
     })
 
-    $('.update_book_tour').click(function () {
+    $(document).on('click', '.update_book_tour', function (event) {
+        event.preventDefault();
         var url = $(this).attr('url');
         var extraData = {};
+        if ($(this).data('return-to-detail')) extraData.return_to_detail = 1;
 
         if ($(this).data('requires-reason')) {
             var reason = window.prompt('Nhập lý do hủy booking:');

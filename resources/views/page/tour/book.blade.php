@@ -1,5 +1,5 @@
 @extends('page.layouts.page')
-@section('title', 'Đặt tour')
+@section('title', __('Đặt tour'))
 @section('style')
 <style>
 /* ── BOOK PAGE ───────────────────────────── */
@@ -100,31 +100,6 @@
 .price-table tbody td:last-child { font-weight: 700; color: var(--primary); }
 .price-table tbody tr:hover td { background: #fafbfc; }
 
-.booking-confirm-modal { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; padding: 24px; }
-.booking-confirm-modal.is-open { display: flex; }
-.booking-confirm-backdrop { position: absolute; inset: 0; background: rgba(15,23,42,.58); }
-.booking-confirm-card { position: relative; z-index: 1; width: min(100%, 760px); max-height: calc(100vh - 48px); overflow: auto; background: #fff; border-radius: 8px; box-shadow: 0 22px 70px rgba(15,23,42,.28); }
-.booking-confirm-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-bottom: 1px solid var(--border); }
-.booking-confirm-head h3 { margin: 0; color: var(--text-dark); font-size: 1.25rem; font-weight: 800; }
-.booking-confirm-close { width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text-muted); display: flex; align-items: center; justify-content: center; cursor: pointer; }
-.booking-confirm-body { padding: 20px 22px 22px; }
-.confirm-tour-title { margin: 0 0 14px; color: var(--primary); font-size: 1rem; font-weight: 800; }
-.confirm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; margin-bottom: 18px; }
-.confirm-item { border-bottom: 1px solid #eef1f5; padding-bottom: 8px; }
-.confirm-item small { display: block; color: var(--text-muted); font-size: 12px; font-weight: 700; margin-bottom: 3px; }
-.confirm-item strong { color: var(--text-dark); font-size: 14.5px; font-weight: 700; overflow-wrap: anywhere; }
-.confirm-note { grid-column: 1 / -1; }
-.confirm-price-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
-.confirm-price-table th { background: #f4f6fa; color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0; padding: 10px; text-align: left; }
-.confirm-price-table td { padding: 10px; border-top: 1px solid var(--border); color: var(--text-dark); }
-.confirm-price-table td:last-child, .confirm-price-table th:last-child { text-align: right; }
-.confirm-total { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 14px 16px; background: var(--primary-light); border-radius: 8px; color: var(--text-dark); font-weight: 800; }
-.confirm-total strong { color: var(--primary); font-size: 1.25rem; }
-.confirm-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
-.confirm-btn { min-height: 44px; border-radius: 8px; border: none; padding: 11px 16px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-.confirm-btn-secondary { background: #eef1f5; color: var(--text-dark); }
-.confirm-btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: #fff; }
-
 @media (max-width: 991px) {
     .book-section { padding: 38px 0 58px; }
     .book-section .container { width: min(100% - 24px, 1320px); }
@@ -141,10 +116,6 @@
     .guests-grid { grid-template-columns: 1fr; }
     .date-business-note { grid-template-columns: 1fr; }
     .field-span-2 { grid-column: auto; }
-    .booking-confirm-modal { padding: 14px; }
-    .confirm-grid { grid-template-columns: 1fr; }
-    .confirm-actions { flex-direction: column-reverse; }
-    .confirm-btn { width: 100%; }
 }
 </style>
 @stop
@@ -155,13 +126,13 @@
     <div class="overlay"></div>
     <div class="hero-inner">
         <div class="breadcrumbs">
-            <a href="{{ route('page.home') }}">Trang chủ</a>
+            <a href="{{ route('page.home') }}">{{ __('Trang chủ') }}</a>
             <i class="fa fa-chevron-right" style="font-size:10px;margin:0 6px;"></i>
             <a href="{{ route('tour') }}">Tours</a>
             <i class="fa fa-chevron-right" style="font-size:10px;margin:0 6px;"></i>
-            Đặt Tour
+            {{ __('Đặt Tour') }}
         </div>
-        <h1>Đặt Tour</h1>
+        <h1>{{ __('Đặt Tour') }}</h1>
     </div>
 </section>
 
@@ -171,7 +142,7 @@
     $child6Price = $childPrice * 50 / 100;
     $child2Price = $childPrice * 25 / 100;
     $durationDays = $tour->effective_duration_days;
-    $durationText = $tour->duration_text;
+    $durationText = localized_duration($tour);
 @endphp
 
 <section class="book-section">
@@ -181,63 +152,62 @@
             <div class="form-card">
                 <div class="form-card__header">
                     <i class="fa fa-edit hdr-icon"></i>
-                    <h3>Thông tin đặt tour</h3>
+                    <h3>{{ __('Thông tin đặt tour') }}</h3>
                 </div>
                 <div class="form-card__body">
-                    @if($tour->agency_id)<div class="date-confirm-note"><strong>Chính sách hủy / hoàn:</strong> {{ $tour->cancellation_policy }}</div>@endif
+                    @if($tour->agency_id)<div class="date-confirm-note"><strong>{{ __('Chính sách hủy / hoàn:') }}</strong> {{ $tour->cancellation_policy }}</div>@endif
                     <form id="bookTourForm" action="{{ route('post.book.tour', $tour->id) }}" method="POST">
                         @csrf
 
-                        <div class="book-section-label"><i class="fa fa-user"></i> Thông tin cá nhân</div>
+                        <div class="book-section-label"><i class="fa fa-user"></i> {{ __('Thông tin cá nhân') }}</div>
 
                         <div class="booking-field-grid">
                             <div class="field-group">
-                                <label>Họ và tên <sup>*</sup></label>
+                                <label for="b_name">{{ __('Họ và tên') }} <sup>*</sup></label>
                                 <div class="field-wrap">
                                     <i class="fa fa-user field-icon"></i>
-                                    <input type="text" name="b_name" value="{{ old('b_name', isset($user) ? $user->name : '') }}" placeholder="Nguyễn Văn A" required>
+                                    <input type="text" id="b_name" name="b_name" value="{{ old('b_name', isset($user) ? $user->name : '') }}" placeholder="{{ __('Nguyễn Văn A') }}" required>
                                 </div>
-                                @if ($errors->first('b_name'))<div class="field-error"><i class="fa fa-exclamation-circle"></i> {{ $errors->first('b_name') }}</div>@endif
+                                @if ($errors->first('b_name'))<div class="field-error"><i class="fa fa-exclamation-circle"></i> {{ __($errors->first('b_name')) }}</div>@endif
                             </div>
 
                             <div class="field-group">
-                                <label>Email <sup>*</sup></label>
+                                <label for="b_email">Email <sup>*</sup></label>
                                 <div class="field-wrap">
                                     <i class="fa fa-envelope field-icon"></i>
-                                    <input type="email" name="b_email" value="{{ old('b_email', isset($user) ? $user->email : '') }}" placeholder="email@example.com" required>
+                                    <input type="email" id="b_email" name="b_email" value="{{ old('b_email', isset($user) ? $user->email : '') }}" placeholder="email@example.com" required>
                                 </div>
-                                @if ($errors->first('b_email'))<div class="field-error"><i class="fa fa-exclamation-circle"></i> {{ $errors->first('b_email') }}</div>@endif
+                                @if ($errors->first('b_email'))<div class="field-error"><i class="fa fa-exclamation-circle"></i> {{ __($errors->first('b_email')) }}</div>@endif
                             </div>
 
                             <div class="field-group">
-                                <label>Số điện thoại <sup>*</sup></label>
+                                <label for="b_phone">{{ __('Số điện thoại') }} <sup>*</sup></label>
                                 <div class="field-wrap">
                                     <i class="fa fa-phone field-icon"></i>
-                                    <input type="tel" name="b_phone" value="{{ old('b_phone', isset($user) ? $user->phone : '') }}" placeholder="0xxx xxx xxx" required>
+                                    <input type="tel" id="b_phone" name="b_phone" value="{{ old('b_phone', isset($user) ? $user->phone : '') }}" placeholder="0xxx xxx xxx" required>
                                 </div>
-                                @if ($errors->first('b_phone'))<div class="field-error"><i class="fa fa-exclamation-circle"></i> {{ $errors->first('b_phone') }}</div>@endif
+                                @if ($errors->first('b_phone'))<div class="field-error"><i class="fa fa-exclamation-circle"></i> {{ __($errors->first('b_phone')) }}</div>@endif
                             </div>
 
                             <div class="field-group">
-                                <label>Địa chỉ <sup>*</sup></label>
+                                <label for="b_address">{{ __('Địa chỉ') }} <sup>*</sup></label>
                                 <div class="field-wrap">
                                     <i class="fa fa-map-marker field-icon"></i>
-                                    <input type="text" name="b_address" value="{{ old('b_address', isset($user) ? $user->address : '') }}" placeholder="Số nhà, đường, phường, thành phố" required>
+                                    <input type="text" id="b_address" name="b_address" value="{{ old('b_address', isset($user) ? $user->address : '') }}" placeholder="{{ __('Số nhà, đường, phường, thành phố') }}" required>
                                 </div>
-                                @if ($errors->first('b_address'))<div class="field-error"><i class="fa fa-exclamation-circle"></i> {{ $errors->first('b_address') }}</div>@endif
+                                @if ($errors->first('b_address'))<div class="field-error"><i class="fa fa-exclamation-circle"></i> {{ __($errors->first('b_address')) }}</div>@endif
                             </div>
 
                             <div class="field-group field-span-2">
-                                <label>Đợt khởi hành <sup>*</sup></label>
+                                <label for="b_start_date">{{ __('Đợt khởi hành') }} <sup>*</sup></label>
                                 <div class="field-wrap">
                                     <i class="fa fa-calendar field-icon"></i>
                                     @php
-                                        $oldStartDate = old('b_start_date');
-                                        $startDateValue = $oldStartDate ? date('Y-m-d', strtotime($oldStartDate)) : '';
+                                        $startDateValue = old('b_start_date', $selectedStartDate);
                                     @endphp
-                                    <select name="b_start_date" required><option value="">Chọn đợt khởi hành</option>
-                                    @foreach($tour->activeSchedules()->availableForBooking()->get() as $departure)
-                                    <option @disabled($departure->remaining_seats < 1) value="{{ substr($departure->ts_start_date,0,10) }}" data-adult="{{ $departure->adult_price ?? $adultPrice }}" data-child="{{ $departure->child_price ?? $childPrice }}" data-end="{{ substr($departure->ts_end_date,0,10) }}" @selected($startDateValue===substr($departure->ts_start_date,0,10))>{{ substr($departure->ts_start_date,0,10) }} — Còn {{ $departure->remaining_seats }}/{{ $departure->ts_number_guests }} chỗ — Người lớn {{ number_format($departure->adult_price ?? $adultPrice) }} đ / Trẻ em {{ number_format($departure->child_price ?? $childPrice) }} đ</option>
+                                    <select id="b_start_date" name="b_start_date" required><option value="">{{ __('Chọn đợt khởi hành') }}</option>
+                                    @foreach($departures as $departure)
+                                    <option @disabled($departure->remaining_seats < 1) value="{{ substr($departure->ts_start_date,0,10) }}" data-seats="{{ $departure->remaining_seats }}" data-adult="{{ $departure->adult_price ?? $adultPrice }}" data-child="{{ $departure->child_price ?? $childPrice }}" data-end="{{ substr($departure->ts_end_date,0,10) }}" @selected($startDateValue===substr($departure->ts_start_date,0,10))>{{ __(':value1 — Còn :value2/:value3 chỗ — Người lớn :value4 đ / Trẻ em :value5 đ', ['value1' => (substr($departure->ts_start_date,0,10)), 'value2' => ($departure->remaining_seats), 'value3' => ($departure->ts_number_guests), 'value4' => (number_format($departure->adult_price ?? $adultPrice)), 'value5' => (number_format($departure->child_price ?? $childPrice))]) }}</option>
                                     @endforeach</select>
 
                                 </div>
@@ -245,131 +215,119 @@
                                     <div class="date-business-item">
                                         <i class="fa fa-clock-o"></i>
                                         <div>
-                                            <small>Thời gian tour</small>
+                                            <small>{{ __('Thời gian tour') }}</small>
                                             <strong>{{ $durationText }}</strong>
                                         </div>
                                     </div>
                                     <div class="date-business-item">
                                         <i class="fa fa-flag-checkered"></i>
                                         <div>
-                                            <small>Ngày về</small>
-                                            <strong id="expectedEndHint">Theo đợt khởi hành đã chọn</strong>
+                                            <small>{{ __('Ngày về') }}</small>
+                                            <strong id="expectedEndHint">{{ __('Theo đợt khởi hành đã chọn') }}</strong>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="date-confirm-note">
                                     <i class="fa fa-info-circle"></i>
-                                    <span>Mỗi hành khách chiếm một chỗ. Đơn chờ xác nhận được giữ chỗ; đơn hủy sẽ trả chỗ.</span>
+                                    <span>{{ __('Mỗi hành khách chiếm một chỗ. Đơn chờ xác nhận được giữ chỗ; đơn hủy sẽ trả chỗ.') }}</span>
                                 </div>
-                                @if ($errors->first('b_start_date'))<div class="field-error"><i class="fa fa-exclamation-circle"></i> {{ $errors->first('b_start_date') }}</div>@endif
+                                @if ($errors->first('b_start_date'))<div class="field-error"><i class="fa fa-exclamation-circle"></i> {{ __($errors->first('b_start_date')) }}</div>@endif
                             </div>
                         </div>
 
-                        <div class="book-section-label" style="margin-top:18px;"><i class="fa fa-users"></i> Số lượng khách</div>
+                        <div class="book-section-label" style="margin-top:18px;"><i class="fa fa-users"></i> {{ __('Số lượng khách') }}</div>
 
                         <div class="guests-grid">
                             <div class="field-group">
-                                <label>Người lớn <sup>*</sup></label>
+                                <label for="b_number_adults">{{ __('Người lớn') }} <sup>*</sup></label>
                                 <div class="counter-wrap">
                                     <button type="button" class="counter-btn" onclick="changeCount('b_number_adults',-1)">−</button>
                                     <input type="number" name="b_number_adults" id="b_number_adults" class="counter-input" value="{{ old('b_number_adults', 1) }}" min="1" required>
                                     <button type="button" class="counter-btn" onclick="changeCount('b_number_adults',1)">+</button>
                                 </div>
-                                <div class="guest-note">Trên 12 tuổi</div>
+                                <div class="guest-note">{{ __('Trên 12 tuổi') }}</div>
                             </div>
                             <div class="field-group">
-                                <label>Trẻ em <sup>*</sup></label>
+                                <label for="b_number_children">{{ __('Trẻ em') }} <sup>*</sup></label>
                                 <div class="counter-wrap">
                                     <button type="button" class="counter-btn" onclick="changeCount('b_number_children',-1)">−</button>
                                     <input type="number" name="b_number_children" id="b_number_children" class="counter-input" value="{{ old('b_number_children', 0) }}" min="0" required>
                                     <button type="button" class="counter-btn" onclick="changeCount('b_number_children',1)">+</button>
                                 </div>
-                                <div class="guest-note">6 – 12 tuổi</div>
+                                <div class="guest-note">{{ __('6 – 12 tuổi') }}</div>
                             </div>
                             <div class="field-group">
-                                <label>Trẻ nhỏ <sup>*</sup></label>
+                                <label for="b_number_child6">{{ __('Trẻ nhỏ') }} <sup>*</sup></label>
                                 <div class="counter-wrap">
                                     <button type="button" class="counter-btn" onclick="changeCount('b_number_child6',-1)">−</button>
                                     <input type="number" name="b_number_child6" id="b_number_child6" class="counter-input" value="{{ old('b_number_child6', 0) }}" min="0" required>
                                     <button type="button" class="counter-btn" onclick="changeCount('b_number_child6',1)">+</button>
                                 </div>
-                                <div class="guest-note">2 – 6 tuổi</div>
+                                <div class="guest-note">{{ __('2 – 6 tuổi') }}</div>
                             </div>
                             <div class="field-group">
-                                <label>Sơ sinh <sup>*</sup></label>
+                                <label for="b_number_child2">{{ __('Sơ sinh') }} <sup>*</sup></label>
                                 <div class="counter-wrap">
                                     <button type="button" class="counter-btn" onclick="changeCount('b_number_child2',-1)">−</button>
                                     <input type="number" name="b_number_child2" id="b_number_child2" class="counter-input" value="{{ old('b_number_child2', 0) }}" min="0" required>
                                     <button type="button" class="counter-btn" onclick="changeCount('b_number_child2',1)">+</button>
                                 </div>
-                                <div class="guest-note">Dưới 2 tuổi</div>
+                                <div class="guest-note">{{ __('Dưới 2 tuổi') }}</div>
                             </div>
                         </div>
 
-                        <div class="book-section-label" style="margin-top:4px;"><i class="fa fa-comment"></i> Ghi chú</div>
+                        <div class="book-section-label" style="margin-top:4px;"><i class="fa fa-comment"></i> {{ __('Ghi chú') }}</div>
                         <div class="field-group">
                             <div class="field-wrap">
                                 <i class="fa fa-comment field-icon" style="top:18px;transform:none;"></i>
-                                <textarea name="b_note" placeholder="Yêu cầu đặc biệt, dị ứng thực phẩm, cần hỗ trợ... Chúng tôi sẽ cố gắng đáp ứng!">{{ old('b_note') }}</textarea>
+                                <textarea name="b_note" placeholder="{{ __('Yêu cầu đặc biệt, dị ứng thực phẩm, cần hỗ trợ... Chúng tôi sẽ cố gắng đáp ứng!') }}">{{ old('b_note') }}</textarea>
                             </div>
                         </div>
 
+                        <div class="booking-action-summary" aria-live="polite" aria-atomic="true"><div><small>{{ __('Tổng tiền') }}</small><strong id="booking-action-total">—</strong></div><span id="booking-action-guests"></span></div>
+                        <p id="booking-capacity-error" class="field-error" role="alert" hidden></p>
                         <input type="hidden" name="payment_method" id="bookingPaymentMethod" value="later">
-                        <button type="submit" class="btn-book" data-payment="later">
-                            <i class="fa fa-check-square-o"></i> Kiểm tra thông tin đặt tour
+                        <button type="submit" class="btn-book" name="payment_method" value="later" data-payment="later">
+                            <i class="fa fa-check-square-o"></i> {{ __('Đặt tour · Thanh toán sau') }}
                         </button>
-                        <button type="submit" class="btn-book" data-payment="vnpay" style="margin-top:12px;background:#005baa;">
-                            <i class="fa fa-credit-card"></i> Thanh toán online
+                        <button type="submit" class="btn-book" name="payment_method" value="vnpay" data-payment="vnpay" style="margin-top:12px;background:#005baa;">
+                            <i class="fa fa-credit-card"></i> {{ __('Thanh toán online') }}
                         </button>
-                        <p style="margin-top:12px;">Thanh toán qua VNPay. Miu Travel sẽ liên hệ xác nhận lịch trình của bạn.</p>
+                        <p style="margin-top:12px;">{{ __('Thanh toán qua VNPay. Miu Travel sẽ liên hệ xác nhận lịch trình của bạn.') }}</p>
                     </form>
                 </div>
             </div>
 
             <div class="tour-info-card">
-                <img src="{{ $tour->t_image ? asset(pare_url_file($tour->t_image)) : asset('admin/dist/img/no-image.png') }}" alt="{{ $tour->t_title }}" class="tour-thumb">
+                <img src="{{ $tour->t_image ? asset(pare_url_file($tour->t_image)) : asset('admin/dist/img/no-image.png') }}" alt="{{ public_content($tour->t_title) }}" class="tour-thumb">
                 <div class="tour-info-card__body">
-                    <span class="tour-badge">{{ isset($tour->location) ? $tour->location->l_name : 'Việt Nam' }}</span>
-                    <h2>{{ $tour->t_title }}</h2>
+                    <span class="tour-badge">{{ isset($tour->location) ? public_content($tour->location->l_name) : __('Việt Nam') }}</span>
+                    <h2>{{ public_content($tour->t_title) }}</h2>
                     <div class="tour-meta">
                         <div class="tour-meta-row">
                             <i class="fa fa-road meta-icon"></i>
-                            <div><strong>Hành trình:</strong> {{ $tour->t_journeys }}</div>
+                            <div><strong>{{ __('Hành trình:') }}</strong> {{ public_content($tour->t_journeys) }}</div>
                         </div>
                         <div class="tour-meta-row">
                             <i class="fa fa-calendar meta-icon"></i>
-                            <div><strong>Thời gian:</strong> {{ $durationText }}</div>
+                            <div><strong>{{ __('Thời gian:') }}</strong> {{ $durationText }}</div>
                         </div>
                         <div class="tour-meta-row">
                             <i class="fa fa-bus meta-icon"></i>
-                            <div><strong>Vận chuyển:</strong> {{ $tour->t_move_method }}</div>
+                            <div><strong>{{ __('Vận chuyển:') }}</strong> {{ public_content($tour->t_move_method) }}</div>
                         </div>
                     </div>
 
-                    <div class="price-section-label"><i class="fa fa-tag"></i> Bảng giá{{ " tham khảo; giá đợt đã chọn hiển thị khi xác nhận" }}</div>
-                    <table class="price-table">
-                        <thead>
-                            <tr><th>Độ tuổi</th><th>Giá / người</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>👤 Người lớn (trên 12)</td>
-                                <td>{{ number_format($adultPrice,0,',','.') }} ₫</td>
-                            </tr>
-                            <tr>
-                                <td>🧒 Trẻ em (6–12)</td>
-                                <td>{{ number_format($childPrice,0,',','.') }} ₫</td>
-                            </tr>
-                            <tr>
-                                <td>👶 Trẻ nhỏ (2–6)</td>
-                                <td>{{ number_format($child6Price,0,',','.') }} ₫</td>
-                            </tr>
-                            <tr>
-                                <td>🍼 Sơ sinh (&lt;2)</td>
-                                <td>{{ number_format($child2Price,0,',','.') }} ₫</td>
-                            </tr>
-                        </tbody>
+                    <div class="price-section-label"><i class="fa fa-calculator" aria-hidden="true"></i> {{ __('Chi phí chuyến đi') }}</div>
+                    <p class="booking-summary-date" id="booking-summary-date">{{ __('Chọn đợt khởi hành để xem giá áp dụng.') }}</p>
+                    <table class="price-table" id="booking-price-table" hidden>
+                        <thead><tr><th>{{ __('Loại khách') }}</th><th>{{ __('Thành tiền') }}</th></tr></thead>
+                        <tbody id="booking-price-rows"></tbody>
                     </table>
+                    <p class="booking-summary-note">{{ __('Tổng số khách') }}: <strong id="booking-guest-total">1</strong></p>
+                    <div class="booking-live-total" aria-live="polite" aria-atomic="true"><span>{{ __('Tổng tiền') }}</span><strong id="booking-grand-total">—</strong></div>
+                    <p class="booking-summary-note">{{ __('Giá áp dụng theo đợt khởi hành đã chọn và số lượng hành khách.') }}</p>
+
 
                 </div>
             </div>
@@ -378,251 +336,7 @@
     </div>
 </section>
 
-<div class="booking-confirm-modal" id="bookingConfirmModal" aria-hidden="true">
-    <div class="booking-confirm-backdrop" data-confirm-close></div>
-    <div class="booking-confirm-card" role="dialog" aria-modal="true" aria-labelledby="bookingConfirmTitle">
-        <div class="booking-confirm-head">
-            <h3 id="bookingConfirmTitle">Kiểm tra thông tin đặt tour</h3>
-            <button type="button" class="booking-confirm-close" data-confirm-close aria-label="Đóng">
-                <i class="fa fa-times"></i>
-            </button>
-        </div>
-        <div class="booking-confirm-body">
-            <p class="confirm-tour-title">{{ $tour->t_title }}</p>
-
-            <div class="confirm-grid">
-                <div class="confirm-item"><small>Họ và tên</small><strong id="confirmName"></strong></div>
-                <div class="confirm-item"><small>Email</small><strong id="confirmEmail"></strong></div>
-                <div class="confirm-item"><small>Số điện thoại</small><strong id="confirmPhone"></strong></div>
-                <div class="confirm-item"><small>Địa chỉ</small><strong id="confirmAddress"></strong></div>
-                <div class="confirm-item"><small>Đợt khởi hành</small><strong id="confirmStartDate"></strong></div>
-                <div class="confirm-item"><small>Ngày về</small><strong id="confirmEndDate"></strong></div>
-                <div class="confirm-item"><small>Tổng số khách</small><strong id="confirmGuestTotal"></strong></div>
-                <div class="confirm-item confirm-note"><small>Ghi chú</small><strong id="confirmNote"></strong></div>
-            </div>
-
-            <div class="price-section-label"><i class="fa fa-calculator"></i> Tạm tính chi phí</div>
-            <table class="confirm-price-table">
-                <thead>
-                    <tr>
-                        <th>Loại khách</th>
-                        <th>Số lượng</th>
-                        <th>Đơn giá</th>
-                        <th>Thành tiền</th>
-                    </tr>
-                </thead>
-                <tbody id="confirmPriceRows"></tbody>
-            </table>
-            <div class="confirm-total">
-                <span>Tổng tiền</span>
-                <strong id="confirmGrandTotal"></strong>
-            </div>
-
-            <div class="confirm-actions">
-                <button type="button" class="confirm-btn confirm-btn-secondary" data-confirm-close>
-                    <i class="fa fa-pencil"></i> Sửa lại
-                </button>
-                <button type="button" class="confirm-btn confirm-btn-primary" id="confirmSubmitBooking">
-                    <i class="fa fa-check"></i> Xác nhận đặt
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
 @stop
 @section('script')
-<script>
-function changeCount(fieldId, delta) {
-    var input = document.getElementById(fieldId);
-    var min = parseInt(input.min) || 0;
-    var val = parseInt(input.value) || 0;
-    input.value = Math.max(min, val + delta);
-}
-
-(function () {
-    var form = document.getElementById('bookTourForm');
-    var modal = document.getElementById('bookingConfirmModal');
-    var confirmButton = document.getElementById('confirmSubmitBooking');
-    var priceRows = document.getElementById('confirmPriceRows');
-    var isConfirmed = false;
-
-    if (!form || !modal || !confirmButton || !priceRows) {
-        return;
-    }
-
-    var prices = {
-        adults: Number(@json($adultPrice)),
-        children: Number(@json($childPrice)),
-        child6: Number(@json($child6Price)),
-        child2: Number(@json($child2Price))
-    };
-    var durationDays = Math.max(1, Number(@json($durationDays)) || 1);
-    var expectedEndHint = document.getElementById('expectedEndHint');
-
-    function field(name) {
-        return form.elements[name];
-    }
-
-    function textValue(name) {
-        return field(name) ? String(field(name).value || '').trim() : '';
-    }
-
-    function numberValue(name) {
-        var input = field(name);
-        var min = input ? parseInt(input.min, 10) || 0 : 0;
-        var value = input ? parseInt(input.value, 10) : 0;
-        return Number.isFinite(value) ? Math.max(min, value) : min;
-    }
-
-    function setText(id, value) {
-        var node = document.getElementById(id);
-        if (node) {
-            node.textContent = value || '---';
-        }
-    }
-
-    function money(value) {
-        return new Intl.NumberFormat('vi-VN').format(Math.round(value || 0)) + ' ₫';
-    }
-
-    function dateText(value) {
-        if (!value) {
-            return '---';
-        }
-
-        var parts = value.split('-');
-        return parts.length === 3 ? parts[2] + '/' + parts[1] + '/' + parts[0] : value;
-    }
-
-    function expectedEndDate(value) {
-        if (!value) {
-            return '';
-        }
-
-        var selected = field('b_start_date').selectedOptions;
-        if (selected && selected[0] && selected[0].dataset.end) return selected[0].dataset.end;
-        var date = new Date(value + 'T00:00:00');
-        if (Number.isNaN(date.getTime())) {
-            return '';
-        }
-
-        date.setDate(date.getDate() + durationDays - 1);
-        var year = date.getFullYear();
-        var month = String(date.getMonth() + 1).padStart(2, '0');
-        var day = String(date.getDate()).padStart(2, '0');
-
-        return year + '-' + month + '-' + day;
-    }
-
-    function refreshExpectedEndHint() {
-        if (!expectedEndHint) {
-            return;
-        }
-
-        var endDate = expectedEndDate(textValue('b_start_date'));
-        expectedEndHint.textContent = endDate
-            ? dateText(endDate)
-            : 'Theo đợt khởi hành đã chọn';
-    }
-
-    function openModal() {
-        modal.classList.add('is-open');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal() {
-        modal.classList.remove('is-open');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-    }
-
-    function buildConfirmCard() {
-        var selected = field('b_start_date').selectedOptions;
-        if (selected && selected[0] && selected[0].dataset.adult) {
-            prices.adults = Number(selected[0].dataset.adult);
-            prices.children = Number(selected[0].dataset.child);
-            prices.child6 = prices.children * 0.5;
-            prices.child2 = prices.children * 0.25;
-        }
-        var guests = {
-            adults: numberValue('b_number_adults'),
-            children: numberValue('b_number_children'),
-            child6: numberValue('b_number_child6'),
-            child2: numberValue('b_number_child2')
-        };
-        var totalGuests = guests.adults + guests.children + guests.child6 + guests.child2;
-        var lines = [
-            { label: 'Người lớn (trên 12)', quantity: guests.adults, price: prices.adults },
-            { label: 'Trẻ em (6-12)', quantity: guests.children, price: prices.children },
-            { label: 'Trẻ nhỏ (2-6)', quantity: guests.child6, price: prices.child6 },
-            { label: 'Sơ sinh (dưới 2)', quantity: guests.child2, price: prices.child2 }
-        ];
-        var total = 0;
-
-        setText('confirmName', textValue('b_name'));
-        setText('confirmEmail', textValue('b_email'));
-        setText('confirmPhone', textValue('b_phone'));
-        setText('confirmAddress', textValue('b_address'));
-        setText('confirmStartDate', dateText(textValue('b_start_date')));
-        setText('confirmEndDate', dateText(expectedEndDate(textValue('b_start_date'))));
-        setText('confirmGuestTotal', totalGuests + ' khách');
-        setText('confirmNote', textValue('b_note') || 'Không có');
-
-        priceRows.innerHTML = lines.map(function (line) {
-            var amount = line.quantity * line.price;
-            total += amount;
-
-            return '<tr>' +
-                '<td>' + line.label + '</td>' +
-                '<td>' + line.quantity + '</td>' +
-                '<td>' + money(line.price) + '</td>' +
-                '<td>' + money(amount) + '</td>' +
-            '</tr>';
-        }).join('');
-
-        setText('confirmGrandTotal', money(total));
-    }
-
-    form.addEventListener('submit', function (event) {
-        if (isConfirmed) {
-            return;
-        }
-
-        event.preventDefault();
-
-        if (typeof form.reportValidity === 'function' && !form.reportValidity()) {
-            return;
-        }
-
-        var online = event.submitter && event.submitter.dataset.payment === 'vnpay';
-        field('payment_method').value = online ? 'vnpay' : 'later';
-        confirmButton.textContent = online ? 'Xác nhận và thanh toán online' : 'Xác nhận đặt';
-        buildConfirmCard();
-        openModal();
-    });
-
-    confirmButton.addEventListener('click', function () {
-        isConfirmed = true;
-        closeModal();
-        form.submit();
-    });
-
-    modal.querySelectorAll('[data-confirm-close]').forEach(function (button) {
-        button.addEventListener('click', closeModal);
-    });
-
-    if (field('b_start_date')) {
-        field('b_start_date').addEventListener('change', refreshExpectedEndHint);
-        refreshExpectedEndHint();
-    }
-
-    document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && modal.classList.contains('is-open')) {
-            closeModal();
-        }
-    });
-})();
-</script>
+<script src="{{ asset('page/js/booking-summary.js') }}?v={{ filemtime(public_path('page/js/booking-summary.js')) }}" defer></script>
 @stop

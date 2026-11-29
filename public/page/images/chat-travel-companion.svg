@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="280" viewBox="0 0 300 280" fill="none">
+  <style>
+    .miu-body { animation: miu-walk-bob 1.4s ease-in-out infinite; }
+    .miu-leg { transform-box: view-box; animation: miu-step 1.4s ease-in-out infinite; }
+    .miu-leg-left { transform-origin: 112px 205px; }
+    .miu-leg-right { transform-origin: 150px 205px; animation-delay: -.7s; }
+    .miu-knee { transform-box: view-box; animation: miu-knee-bend 1.4s ease-in-out infinite; }
+    .miu-knee-left { transform-origin: 112px 220px; }
+    .miu-knee-right { transform-origin: 150px 220px; animation-delay: -.7s; }
+    .miu-foot { transform-box: view-box; animation: miu-forward-foot 1.4s ease-in-out infinite; }
+    .miu-foot-left { transform-origin: 112px 233px; }
+    .miu-foot-right { transform-origin: 150px 233px; animation-delay: -.7s; }
+    .miu-map-arm { transform-box: view-box; transform-origin: 96px 164px; animation: miu-map-swing 1.4s ease-in-out infinite; }
+    .miu-pulling-arm { transform-box: view-box; transform-origin: 159px 163px; animation: miu-luggage-roll 1.4s ease-in-out infinite; }
+    .miu-wheel { transform-box: view-box; transform-origin: 0 0; animation: miu-wheel-turn .7s linear infinite; }
+    .miu-eyes { transform-box: view-box; transform-origin: 128px 110px; animation: miu-blink 5.6s linear infinite; }
+    .miu-shadow { transform-box: view-box; transform-origin: 151px 242px; animation: miu-shadow-step 1.4s ease-in-out infinite; }
+    @keyframes miu-walk-bob {
+      0%, 50%, 100% { transform: translateY(0); }
+      25%, 75% { transform: translateY(-2px); }
+    }
+    @keyframes miu-step {
+      0%, 100% { transform: scaleY(1.08); }
+      25% { transform: scaleY(1); }
+      50% { transform: scaleY(.88); }
+      70% { transform: scaleY(.7); }
+      85% { transform: scaleY(.86); }
+    }
+    @keyframes miu-knee-bend {
+      0%, 25%, 50%, 100% { transform: scaleY(1); }
+      70% { transform: translateY(-2px) scaleY(.84); }
+      85% { transform: translateY(-1px) scaleY(.95); }
+    }
+    @keyframes miu-forward-foot {
+      0%, 100% { transform: scale(1.08, 1); }
+      25% { transform: scale(1, .88); }
+      50% { transform: scale(.94, .72); }
+      70% { transform: scale(1.12, .85); }
+      85% { transform: scale(1.15, 1.08); }
+    }
+    @keyframes miu-map-swing {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+    @keyframes miu-luggage-roll {
+      0%, 50%, 100% { transform: rotate(-1deg); }
+      25%, 75% { transform: translateY(-.5px) rotate(1deg); }
+    }
+    @keyframes miu-wheel-turn { to { transform: rotate(-360deg); } }
+    @keyframes miu-blink {
+      0%, 42%, 46%, 100% { transform: scaleY(1); }
+      44% { transform: scaleY(.12); }
+    }
+    @keyframes miu-shadow-step {
+      0%, 50%, 100% { transform: scaleX(1); }
+      25%, 75% { transform: scaleX(.94); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="land" x1="62" y1="39" x2="236" y2="237" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e0eddc"/><stop offset="1" stop-color="#f7ebd6"/>
+    </linearGradient>
+    <linearGradient id="shell" x1="97" y1="77" x2="164" y2="205" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fffef7"/><stop offset="1" stop-color="#dce9de"/>
+    </linearGradient>
+    <linearGradient id="luggage" x1="175" y1="149" x2="231" y2="228" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ee9561"/><stop offset="1" stop-color="#d15a32"/>
+    </linearGradient>
+  </defs>
+  <circle cx="150" cy="137" r="111" fill="url(#land)"/>
+  <circle cx="150" cy="137" r="123" stroke="#adc6ae" stroke-opacity=".45" stroke-dasharray="3 8"/>
+  <path d="m41 178 44-59 43 59Z" fill="#c6d9c1"/>
+  <path d="m194 185 34-48 35 48Z" fill="#c1d6bc"/>
+  <path d="m216 153 12-16 12 16-8-3-4 4-4-4Z" fill="#f8fbef"/>
+  <path d="M36 117c-8-37 23-69 66-51m100 44c50-7 49-48 22-57" stroke="#c47c50" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 7"/>
+  <path d="M44 77h8m-4-4v8M236 119h8m-4-4v8" stroke="#8bab83" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="72" cy="42" r="4" fill="#dbb975"/>
+  <circle cx="259" cy="161" r="3" fill="#dba67a"/>
+  <ellipse class="miu-shadow" cx="151" cy="242" rx="99" ry="11" fill="#2f6351" fill-opacity=".1"/>
+  <path d="m211 47 39-15-15 38-8-16-16-7Z" fill="#edbc59"/>
+  <path d="m227 54 23-22-15 38-8-16Z" fill="#dc9a35"/>
+  <path d="m227 54-1 11 7-7" fill="#f7d88f"/>
+  <!-- The pulling hand and suitcase share a rig so the grip stays connected. -->
+  <g class="miu-pulling-arm" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M159 163c14 2 19-12 29-22" stroke="#356959" stroke-width="12"/>
+    <g transform="rotate(-10 210 236)" stroke="#a95132" stroke-width="2.5">
+      <path d="M196 160v-18a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v18" stroke="#8b684c"/>
+      <path d="M200 138h12" stroke="#356959" stroke-width="5"/>
+      <rect x="184" y="158" width="62" height="74" rx="12" fill="url(#luggage)"/>
+      <path d="M196 173v43m38-43v43" stroke="#fbc69c" stroke-width="3"/>
+      <rect x="207" y="183" width="18" height="13" rx="3" fill="#fff2d4" stroke="none"/>
+      <path d="M212 187h8m-6 4h4" stroke="#ce8550" stroke-width="1.5"/>
+      <g transform="translate(196 236)"><g class="miu-wheel">
+        <circle r="5" fill="#356959" stroke="none"/>
+        <path d="M-3 0h6M0-3v6" stroke="#c9ddbd" stroke-width="1.5"/>
+      </g></g>
+      <g transform="translate(234 236)"><g class="miu-wheel">
+        <circle r="5" fill="#356959" stroke="none"/>
+        <path d="M-3 0h6M0-3v6" stroke="#c9ddbd" stroke-width="1.5"/>
+      </g></g>
+    </g>
+    <circle cx="188" cy="141" r="6" fill="#63937c" stroke="#356959" stroke-width="2"/>
+    <path d="m185 139 3 4" stroke="#c7ddbd" stroke-width="2"/>
+  </g>
+  <g class="miu-body" stroke="#356959" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Frontal stride: foreshorten at the hip, lift the knee, then extend the toe toward the viewer. -->
+    <g class="miu-leg miu-leg-left">
+      <rect x="104" y="201" width="16" height="22" rx="8" fill="#9bbba0"/>
+      <g class="miu-knee miu-knee-left">
+        <rect x="105" y="218" width="15" height="15" rx="6" fill="url(#shell)"/>
+        <g class="miu-foot miu-foot-left">
+          <path d="M101 226q11-7 22 0l2 7q0 6-13 6t-13-6l2-7Z" fill="#457c67"/>
+          <path d="M100 233q12 5 24 0v2q-12 6-24 0v-2Z" fill="#9dbb94" stroke="none"/>
+          <path d="M106 227q6-3 12 0" stroke="#7ba58a" stroke-width="1.5"/>
+        </g>
+      </g>
+    </g>
+    <g class="miu-leg miu-leg-right">
+      <rect x="142" y="201" width="16" height="22" rx="8" fill="#9bbba0"/>
+      <g class="miu-knee miu-knee-right">
+        <rect x="143" y="218" width="15" height="15" rx="6" fill="url(#shell)"/>
+        <g class="miu-foot miu-foot-right">
+          <path d="M139 226q11-7 22 0l2 7q0 6-13 6t-13-6l2-7Z" fill="#457c67"/>
+          <path d="M138 233q12 5 24 0v2q-12 6-24 0v-2Z" fill="#9dbb94" stroke="none"/>
+          <path d="M144 227q6-3 12 0" stroke="#7ba58a" stroke-width="1.5"/>
+        </g>
+      </g>
+    </g>
+    <g class="miu-map-arm">
+      <path d="M97 164c-12-6-5 12-7 23" stroke-width="12"/>
+      <g transform="rotate(-10 62 194)" stroke="#548271" stroke-width="2">
+        <path d="m38 167 18 5 18-5 18 5v49l-18-5-18 5-18-5v-49Z" fill="#fff8df"/>
+        <path d="M56 172v49m18-54v49" stroke="#b4c5a2"/>
+        <path d="m46 200 11-12 16 9 12-14" stroke="#d38a52" stroke-dasharray="3 4"/>
+        <circle cx="82" cy="182" r="4" fill="#e29a60" stroke="none"/>
+      </g>
+      <circle cx="90" cy="187" r="6" fill="#63937c" stroke-width="2"/>
+      <path d="M88 184v5" stroke="#c7ddbd" stroke-width="2"/>
+    </g>
+    <rect x="91" y="147" width="76" height="64" rx="23" fill="url(#shell)"/>
+    <circle cx="129" cy="181" r="16" fill="#f5d6ad" stroke="#ce8d54" stroke-width="2"/>
+    <path d="m136 174-4 11-10 3 4-10 10-4Z" fill="#c65a33" stroke="#c65a33" stroke-width="1.5"/>
+    <path d="M128 71V57"/>
+    <circle cx="128" cy="49" r="7" fill="#eab65d" stroke="#b7793d"/>
+    <rect x="72" y="72" width="111" height="82" rx="28" fill="url(#shell)"/>
+    <rect x="83" y="86" width="89" height="50" rx="19" fill="#285c50" stroke="none"/>
+    <g class="miu-eyes"><path d="M106 107v5m43-5v5" stroke="#fff5d8" stroke-width="6"/></g>
+    <path d="M119 120c5 4 12 4 17 0" stroke="#f9cf87"/>
+    <path d="M65 101v20m125-20v20" stroke="#63937c" stroke-width="6"/>
+  </g>
+  <path d="M209 94c0 9-11 17-11 17s-11-8-11-17a11 11 0 1 1 22 0Z" fill="#edccb2" stroke="#c56c46" stroke-width="2"/>
+  <circle cx="198" cy="94" r="3.5" fill="#c56c46"/>
+  <path d="M53 236c-1-14-13-17-18-16 0 10 7 17 18 16Zm1-1c-1-15 7-22 13-23 3 13-2 20-13 23Z" fill="#81a88a"/>
+</svg>

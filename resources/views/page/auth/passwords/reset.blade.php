@@ -1,5 +1,5 @@
 @extends('page.layouts.page')
-@section('title', 'Đặt lại mật khẩu | Miu Travel')
+@section('title', __('Đặt lại mật khẩu | Miu Travel'))
 @section('style')
 <style>
 .pw-wrap {
@@ -113,10 +113,10 @@
         <div class="row no-gutters slider-text align-items-end justify-content-start" style="min-height:200px;padding-bottom:30px;">
             <div class="col-md-9 ftco-animate pb-5 text-left">
                 <p class="breadcrumbs">
-                    <span class="mr-2"><a href="{{ route('page.home') }}">Trang chủ <i class="fa fa-chevron-right"></i></a></span>
-                    <span>Đặt lại mật khẩu <i class="fa fa-chevron-right"></i></span>
+                    <span class="mr-2"><a href="{{ route('page.home') }}">{{ __('Trang chủ') }} <i class="fa fa-chevron-right"></i></a></span>
+                    <span>{{ __('Đặt lại mật khẩu') }} <i class="fa fa-chevron-right"></i></span>
                 </p>
-                <h1 class="mb-0 bread">Đặt lại mật khẩu</h1>
+                <h1 class="mb-0 bread">{{ __('Đặt lại mật khẩu') }}</h1>
             </div>
         </div>
     </div>
@@ -126,8 +126,8 @@
     <div class="container">
         <div class="pw-card">
             <div class="pw-head">
-                <h2>Tạo mật khẩu mới</h2>
-                <p>Vui lòng nhập email và mật khẩu mới để tiếp tục sử dụng tài khoản.</p>
+                <h2>{{ __('Tạo mật khẩu mới') }}</h2>
+                <p>{{ __('Vui lòng nhập email và mật khẩu mới để tiếp tục sử dụng tài khoản.') }}</p>
             </div>
             <div class="pw-body">
                 <form method="POST" action="{{ route('page.user.password.update') }}">
@@ -135,7 +135,7 @@
                     <input type="hidden" name="token" value="{{ $token }}">
 
                     <div class="pw-field">
-                        <label for="reset-email">Địa chỉ Email <sup>*</sup></label>
+                        <label for="reset-email">{{ __('Địa chỉ Email') }} <sup>*</sup></label>
                         <div class="pw-input">
                             <i class="fa fa-envelope"></i>
                             <input
@@ -151,38 +151,38 @@
                             >
                         </div>
                         @error('email')
-                            <div class="pw-err"><i class="fa fa-times-circle"></i> {{ $message }}</div>
+                            <div class="pw-err"><i class="fa fa-times-circle"></i> {{ __($message) }}</div>
                         @enderror
                     </div>
 
                     <div class="pw-field">
-                        <label for="reset-password">Mật khẩu mới <sup>*</sup></label>
+                        <label for="reset-password">{{ __('Mật khẩu mới') }} <sup>*</sup></label>
                         <div class="pw-input">
                             <i class="fa fa-lock"></i>
                             <input
                                 id="reset-password"
                                 type="password"
                                 name="password"
-                                placeholder="Nhập mật khẩu mới"
+                                placeholder="{{ __('Nhập mật khẩu mới') }}"
                                 autocomplete="new-password"
                                 class="{{ $errors->has('password') ? 'err' : '' }}"
                                 required
                             >
                         </div>
                         @error('password')
-                            <div class="pw-err"><i class="fa fa-times-circle"></i> {{ $message }}</div>
+                            <div class="pw-err"><i class="fa fa-times-circle"></i> {{ __($message) }}</div>
                         @enderror
                     </div>
 
                     <div class="pw-field">
-                        <label for="reset-password-confirm">Xác nhận mật khẩu <sup>*</sup></label>
+                        <label for="reset-password-confirm">{{ __('Xác nhận mật khẩu') }} <sup>*</sup></label>
                         <div class="pw-input">
                             <i class="fa fa-check-circle"></i>
                             <input
                                 id="reset-password-confirm"
                                 type="password"
                                 name="password_confirmation"
-                                placeholder="Nhập lại mật khẩu mới"
+                                placeholder="{{ __('Nhập lại mật khẩu mới') }}"
                                 autocomplete="new-password"
                                 required
                             >
@@ -190,12 +190,12 @@
                     </div>
 
                     <button type="submit" class="pw-submit">
-                        <i class="fa fa-refresh"></i> Đặt lại mật khẩu
+                        <i class="fa fa-refresh"></i> {{ __('Đặt lại mật khẩu') }}
                     </button>
                 </form>
 
                 <div class="pw-back">
-                    <a href="{{ route('page.user.account') }}"><i class="fa fa-arrow-left"></i> Quay lại đăng nhập</a>
+                    <a href="{{ route('page.user.account') }}"><i class="fa fa-arrow-left"></i> {{ __('Quay lại đăng nhập') }}</a>
                 </div>
             </div>
         </div>

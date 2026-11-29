@@ -7,8 +7,7 @@
                         <img src="{{ asset('page/images/logo.png') }}" alt="MIU Travel">
                     </div>
                     <p style="color:#667085;font-size:17px;line-height:1.75;margin-bottom:24px;">
-                        Website Miu Travel cho phép đặt các tour du lịch trong và ngoài nước. Hành trình đáng nhớ bắt
-                        đầu từ đây.
+                        {{ __('Website Miu Travel cho phép đặt các tour du lịch trong và ngoài nước. Hành trình đáng nhớ bắt đầu từ đây.') }}
                     </p>
                     <ul class="ftco-footer-social list-unstyled" style="display:flex;gap:8px;">
                         <li><a href="https://www.facebook.com/toantrung.tomle" target="_blank" title="Facebook"><span
@@ -22,40 +21,38 @@
             </div>
             <div class="col-12 col-sm-6 col-md pt-5">
                 <div class="ftco-footer-widget pt-md-5 mb-4 ml-md-4">
-                    <h2 class="ftco-heading-2" style="color:#111827;font-weight:700;">Chính sách</h2>
+                    <h2 class="ftco-heading-2" style="color:#111827;font-weight:700;">{{ __('Chính sách') }}</h2>
                     <ul class="list-unstyled">
-                        <li><a href="#" style="color:#667085;font-size:17px;">Yêu cầu trực tuyến</a></li>
-                        <li><a href="#" style="color:#667085;font-size:17px;">Thắc mắc chung</a></li>
-                        <li><a href="#" style="color:#667085;font-size:17px;">Thông tin kết nối lưu trú</a></li>
-                        <li><a href="#" style="color:#667085;font-size:17px;">Quyền riêng tư & Chính sách</a></li>
-                        <li><a href="#" style="color:#667085;font-size:17px;">Chính sách hoàn tiền</a></li>
-                        <li><a href="#" style="color:#667085;font-size:17px;">Gọi cho chúng tôi</a></li>
+                        <li><a href="#" style="color:#667085;font-size:17px;">{{ __('Yêu cầu trực tuyến') }}</a></li>
+                        <li><a href="#" style="color:#667085;font-size:17px;">{{ __('Thắc mắc chung') }}</a></li>
+                        <li><a href="#" style="color:#667085;font-size:17px;">{{ __('Thông tin kết nối lưu trú') }}</a></li>
+                        <li><a href="#" style="color:#667085;font-size:17px;">{{ __('Quyền riêng tư & Chính sách') }}</a></li>
+                        <li><a href="#" style="color:#667085;font-size:17px;">{{ __('Chính sách hoàn tiền') }}</a></li>
+                        <li><a href="#" style="color:#667085;font-size:17px;">{{ __('Gọi cho chúng tôi') }}</a></li>
                     </ul>
                 </div>
             </div>
             <div class="col-12 col-sm-6 col-md pt-5">
                 <div class="ftco-footer-widget pt-md-5 mb-4">
-                    <h2 class="ftco-heading-2" style="color:#111827;font-weight:700;">Lĩnh vực</h2>
+                    <h2 class="ftco-heading-2" style="color:#111827;font-weight:700;">{{ __('Lĩnh vực') }}</h2>
                     <ul class="list-unstyled">
-                        <li><a href="{{ route('tour') }}" style="color:#667085;font-size:17px;">Thám hiểm</a></li>
-                        <li><a href="{{ route('hotel') }}" style="color:#667085;font-size:17px;">Khách sạn & Nhà
-                                hàng</a></li>
-                        <li><a href="{{ route('tour') }}" style="color:#667085;font-size:17px;">Bãi Biển</a></li>
-                        <li><a href="{{ route('tour') }}" style="color:#667085;font-size:17px;">Thiên nhiên</a></li>
-                        <li><a href="{{ route('tour') }}" style="color:#667085;font-size:17px;">Cắm trại</a></li>
-                        <li><a href="{{ route('tour') }}" style="color:#667085;font-size:17px;">Sự kiện</a></li>
+                        <li><a href="{{ route('tour') }}" style="color:#667085;font-size:17px;">{{ __('Thám hiểm') }}</a></li>
+                        <li><a href="{{ route('hotel') }}" style="color:#667085;font-size:17px;">{{ __('Khách sạn & Nhà hàng') }}</a></li>
+                        <li><a href="{{ route('tour') }}" style="color:#667085;font-size:17px;">{{ __('Bãi Biển') }}</a></li>
+                        <li><a href="{{ route('tour') }}" style="color:#667085;font-size:17px;">{{ __('Thiên nhiên') }}</a></li>
+                        <li><a href="{{ route('tour') }}" style="color:#667085;font-size:17px;">{{ __('Cắm trại') }}</a></li>
+                        <li><a href="{{ route('tour') }}" style="color:#667085;font-size:17px;">{{ __('Sự kiện') }}</a></li>
                     </ul>
                 </div>
             </div>
             <div class="col-12 col-sm-6 col-md pt-5">
                 <div class="ftco-footer-widget pt-md-5 mb-4">
-                    <h2 class="ftco-heading-2" style="color:#111827;font-weight:700;">Thông tin liên hệ</h2>
+                    <h2 class="ftco-heading-2" style="color:#111827;font-weight:700;">{{ __('Thông tin liên hệ') }}</h2>
                     <div class="block-23 mb-3">
                         <ul>
                             <li>
                                 <span class="icon fa fa-map-marker" style="color:var(--primary);"></span>
-                                <span class="text" style="color:#667085;font-size:17px;">Lô 41 Khu H2, Lý Thánh Tông, An
-                                    Hải, TP.Đà Nẵng</span>
+                                <span class="text" style="color:#667085;font-size:17px;">{{ __('Lô 41 Khu H2, Lý Thánh Tông, An Hải, TP.Đà Nẵng') }}</span>
                             </li>
                             <li>
                                 <a href="tel:0886733538" style="color:#667085;font-size:17px;">
@@ -78,8 +75,8 @@
             <div class="col-md-12 text-center">
                 <p style="color:#667085;font-size:15px;margin:0;">
                     Copyright &copy;
-                    <script>document.write(new Date().getFullYear());</script> Miu Travel &mdash; Thiết kế với <i
-                        class="fa fa-heart" style="color:var(--primary);" aria-hidden="true"></i> tại Việt Nam
+                    <script>document.write(new Date().getFullYear());</script> Miu Travel &mdash; {{ __('Thiết kế với') }} <i
+                        class="fa fa-heart" style="color:var(--primary);" aria-hidden="true"></i> {{ __('tại Việt Nam') }}
                 </p>
             </div>
         </div>

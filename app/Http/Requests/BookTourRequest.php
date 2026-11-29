@@ -47,7 +47,7 @@ class BookTourRequest extends FormRequest
                 + (int) $this->input('b_number_child2');
 
             if ($totalGuests < 1) {
-                $validator->errors()->add('b_number_adults', 'Vui lòng chọn ít nhất một khách');
+                $validator->errors()->add('b_number_adults', __('Vui lòng chọn ít nhất một khách'));
             }
         });
     }
@@ -55,17 +55,17 @@ class BookTourRequest extends FormRequest
     public function messages()
     {
         return [
-            'b_name.required' => 'Vui lòng nhập vào họ tên',
-            'b_email.required' => 'Vui lòng nhập vào email đăng nhập',
-            'b_email.unique' => 'Email đăng nhập không thể trùng lặp',
-            'b_email.max' => 'Email vượt quá số ký tự cho phép',
-            'b_phone.required' => 'Vui lòng nhập số điện thoại liên hệ',
-            'b_address.required' => 'Vui lòng nhập địa chỉ',
-            'b_start_date.required' => 'Vui lòng chọn đợt khởi hành',
-            'b_start_date.date' => 'Ngày khởi hành không hợp lệ',
-            'b_start_date.after' => 'Ngày khởi hành phải lớn hơn ngày hiện tại',
-            'b_number_adults.required' => 'Vui lòng nhập số người lớn',
-            'b_number_children.required' => 'Vui lòng nhập số trẻ em',
+            'b_name.required' => __('Vui lòng nhập vào họ tên'),
+            'b_email.required' => __('Vui lòng nhập vào email đăng nhập'),
+            'b_email.unique' => __('Email đăng nhập không thể trùng lặp'),
+            'b_email.max' => __('Email vượt quá số ký tự cho phép'),
+            'b_phone.required' => __('Vui lòng nhập số điện thoại liên hệ'),
+            'b_address.required' => __('Vui lòng nhập địa chỉ'),
+            'b_start_date.required' => __('Vui lòng chọn đợt khởi hành'),
+            'b_start_date.date' => __('Ngày khởi hành không hợp lệ'),
+            'b_start_date.after' => __('Ngày khởi hành phải lớn hơn ngày hiện tại'),
+            'b_number_adults.required' => __('Vui lòng nhập số người lớn'),
+            'b_number_children.required' => __('Vui lòng nhập số trẻ em'),
 
         ];
     }

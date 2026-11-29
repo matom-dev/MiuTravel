@@ -1,0 +1,6 @@
+@extends('errors.customer')
+@section('code', '419')
+@section('title', __('Phiên làm việc đã hết hạn'))
+@section('message', __('Trang đã mở quá lâu nên phiên làm việc không còn hiệu lực. Vui lòng đăng nhập lại rồi kiểm tra thông tin đặt tour trước khi tiếp tục.'))
+@section('primary-url', route('page.user.account'))
+@section('primary-label', __('Đăng nhập lại'))

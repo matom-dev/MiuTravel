@@ -62,14 +62,14 @@ $(function () {
                     $fileInput.val('');
                     $fileInput.closest('.comment-checkin-box').find('.comment-image-preview').empty();
                 }
-                toastr.success(result.message || 'Gửi bình luận thành công', {timeOut: 3000});
+                toastr.success(result.message || window.miuT('Gửi bình luận thành công'), {timeOut: 3000});
             } else {
-                toastr.error('Đã xảy ra lỗi không thể bình luận', {timeOut: 3000});
+                toastr.error(window.miuT('Đã xảy ra lỗi không thể bình luận'), {timeOut: 3000});
             }
         }).fail(function (XMLHttpRequest, textStatus, thrownError) {
             var message = XMLHttpRequest.responseJSON && XMLHttpRequest.responseJSON.message
                 ? XMLHttpRequest.responseJSON.message
-                : 'Đã xảy ra lỗi không thể bình luận';
+                : window.miuT('Đã xảy ra lỗi không thể bình luận');
             toastr.error(message, {timeOut: 3000});
         });
     });
@@ -102,13 +102,13 @@ $(function () {
         });
 
         if (files.length > 5) {
-            toastr.warning('Bạn chỉ nên chọn tối đa 5 ảnh check-in', {timeOut: 3000});
+            toastr.warning(window.miuT('Bạn chỉ nên chọn tối đa 5 ảnh check-in'), {timeOut: 3000});
         }
     });
 
     var commentGalleryImages = [];
     var commentGalleryIndex = 0;
-    var commentGalleryName = 'du khách';
+    var commentGalleryName = window.miuT('du khách');
 
     function ensureCommentGalleryModal() {
         if ($('#cmt-gallery-modal').length) {
@@ -154,8 +154,8 @@ $(function () {
         $('#cmt-gallery-current-link').attr('href', currentSrc);
         $('#cmt-gallery-current-image')
             .attr('src', currentSrc)
-            .attr('alt', 'Ảnh check-in của ' + commentGalleryName);
-        $('#cmt-gallery-title').text('Khoảnh khắc của ' + commentGalleryName);
+            .attr('alt', window.miuT('Ảnh check-in của ') + commentGalleryName);
+        $('#cmt-gallery-title').text(window.miuT('Khoảnh khắc của ') + commentGalleryName);
         $('#cmt-gallery-count').text((commentGalleryIndex + 1) + ' / ' + commentGalleryImages.length);
         $('#cmt-gallery-prev, #cmt-gallery-next').prop('disabled', commentGalleryImages.length <= 1);
 
@@ -164,7 +164,7 @@ $(function () {
         commentGalleryImages.forEach(function (src, index) {
             $('<button type="button" class="cmt-gallery-thumb"></button>')
                 .toggleClass('is-active', index === commentGalleryIndex)
-                .append($('<img>').attr('src', src).attr('alt', 'Ảnh ' + (index + 1)))
+                .append($('<img>').attr('src', src).attr('alt', window.miuT('Ảnh ') + (index + 1)))
                 .on('click', function (event) {
                     event.preventDefault();
                     commentGalleryIndex = index;
@@ -195,7 +195,7 @@ $(function () {
         ensureCommentGalleryModal();
         commentGalleryImages = normalizeCommentGalleryImages($(this).data('images'));
         commentGalleryIndex = parseInt($(this).data('index'), 10) || 0;
-        commentGalleryName = $(this).data('name') || 'du khách';
+        commentGalleryName = $(this).data('name') || window.miuT('du khách');
 
         if (!commentGalleryImages.length) {
             return;

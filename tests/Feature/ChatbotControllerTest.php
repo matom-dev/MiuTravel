@@ -5,10 +5,13 @@ namespace Tests\Feature;
 use App\Models\ChatMessage;
 use App\Models\Hotel;
 use App\Models\Tour;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ChatbotControllerTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_guest_can_send_message_without_legacy_hotel_price_column(): void
     {
         putenv('GEMINI_API_KEY=');

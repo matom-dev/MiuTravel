@@ -7,7 +7,7 @@
 
 <button type="button" class="hotel-filter-toggle" id="hotel-filter-toggle" aria-expanded="false"
     aria-controls="hotel-filter-panel">
-    <span><i class="fa fa-sliders"></i> Bộ lọc</span>
+    <span><i class="fa fa-sliders"></i> {{ __('Bộ lọc') }}</span>
     @if($activeFilterCount)
         <strong>{{ $activeFilterCount }}</strong>
     @endif
@@ -24,15 +24,16 @@
 
         <div class="hotel-filter-panel__header">
             <div>
-                <h2>Bộ lọc khách sạn</h2>
+                <h2>{{ __('Bộ lọc khách sạn') }}</h2>
             </div>
             @if($activeFilterCount)
-                <a href="{{ route('hotel', $resetParameters) }}">Xóa lọc</a>
+                <a href="{{ route('hotel', $resetParameters) }}">{{ __('Xóa lọc') }}</a>
             @endif
         </div>
 
+        <div class="hotel-filter-scroll" tabindex="0" role="region" aria-label="{{ __('Tùy chọn bộ lọc khách sạn') }}">
         <div class="hotel-filter-group">
-            <h3>Loại chỗ ở</h3>
+            <h3>{{ __('Loại chỗ ở') }}</h3>
             @foreach(\App\Models\Hotel::ACCOMMODATION_TYPES as $key => $label)
                 @php
                     $checked = in_array($key, $selectedFilters['types'], true);
@@ -41,7 +42,7 @@
                 <label class="hotel-filter-option {{ !$count && !$checked ? 'is-disabled' : '' }}">
                     <span>
                         <input type="checkbox" name="types[]" value="{{ $key }}" {{ $checked ? 'checked' : '' }} {{ !$count && !$checked ? 'disabled' : '' }}>
-                        {{ $label }}
+                        {{ __($label) }}
                     </span>
                     <small>{{ $count }}</small>
                 </label>
@@ -49,7 +50,7 @@
         </div>
 
         <div class="hotel-filter-group">
-            <h3>Hạng khách sạn</h3>
+            <h3>{{ __('Hạng khách sạn') }}</h3>
             @foreach(range(5, 1) as $star)
                 @php
                     $checked = in_array($star, $selectedFilters['stars'], true);
@@ -58,7 +59,7 @@
                 <label class="hotel-filter-option {{ !$count && !$checked ? 'is-disabled' : '' }}">
                     <span>
                         <input type="checkbox" name="stars[]" value="{{ $star }}" {{ $checked ? 'checked' : '' }} {{ !$count && !$checked ? 'disabled' : '' }}>
-                        <span class="hotel-filter-stars" aria-label="{{ $star }} sao">{{ str_repeat('★', $star) }}</span>
+                        <span class="hotel-filter-stars" aria-label="{{ __(':value1 sao', ['value1' => $star]) }}">{{ str_repeat('★', $star) }}</span>
                     </span>
                     <small>{{ $count }}</small>
                 </label>
@@ -66,7 +67,7 @@
         </div>
 
         <div class="hotel-filter-group">
-            <h3>Tiện nghi phổ biến</h3>
+            <h3>{{ __('Tiện nghi phổ biến') }}</h3>
             @foreach(\App\Models\Hotel::AMENITIES as $key => $label)
                 @php
                     $checked = in_array($key, $selectedFilters['amenities'], true);
@@ -75,7 +76,7 @@
                 <label class="hotel-filter-option {{ !$count && !$checked ? 'is-disabled' : '' }}">
                     <span>
                         <input type="checkbox" name="amenities[]" value="{{ $key }}" {{ $checked ? 'checked' : '' }} {{ !$count && !$checked ? 'disabled' : '' }}>
-                        {{ $label }}
+                        {{ __($label) }}
                     </span>
                     <small>{{ $count }}</small>
                 </label>
@@ -83,7 +84,7 @@
         </div>
 
         <div class="hotel-filter-group">
-            <h3>Tiện nghi phòng</h3>
+            <h3>{{ __('Tiện nghi phòng') }}</h3>
             @foreach(\App\Models\Hotel::ROOM_FACILITIES as $key => $label)
                 @php
                     $checked = in_array($key, $selectedFilters['room_facilities'], true);
@@ -93,7 +94,7 @@
                     <span>
                         <input type="checkbox" name="room_facilities[]" value="{{ $key }}" {{ $checked ? 'checked' : '' }}
                             {{ !$count && !$checked ? 'disabled' : '' }}>
-                        {{ $label }}
+                        {{ __($label) }}
                     </span>
                     <small>{{ $count }}</small>
                 </label>
@@ -101,7 +102,7 @@
         </div>
 
         <div class="hotel-filter-group">
-            <h3>Chính sách lưu trú</h3>
+            <h3>{{ __('Chính sách lưu trú') }}</h3>
             @foreach(\App\Models\Hotel::PROPERTY_POLICIES as $key => $label)
                 @php
                     $checked = in_array($key, $selectedFilters['property_policies'], true);
@@ -111,7 +112,7 @@
                     <span>
                         <input type="checkbox" name="property_policies[]" value="{{ $key }}" {{ $checked ? 'checked' : '' }}
                             {{ !$count && !$checked ? 'disabled' : '' }}>
-                        {{ $label }}
+                        {{ __($label) }}
                     </span>
                     <small>{{ $count }}</small>
                 </label>
@@ -119,7 +120,7 @@
         </div>
 
         <div class="hotel-filter-group">
-            <h3>Bữa ăn & dịch vụ</h3>
+            <h3>{{ __('Bữa ăn & dịch vụ') }}</h3>
             @foreach(\App\Models\Hotel::MEAL_PLANS as $key => $label)
                 @php
                     $checked = in_array($key, $selectedFilters['meal_plans'], true);
@@ -128,7 +129,7 @@
                 <label class="hotel-filter-option {{ !$count && !$checked ? 'is-disabled' : '' }}">
                     <span>
                         <input type="checkbox" name="meal_plans[]" value="{{ $key }}" {{ $checked ? 'checked' : '' }} {{ !$count && !$checked ? 'disabled' : '' }}>
-                        {{ $label }}
+                        {{ __($label) }}
                     </span>
                     <small>{{ $count }}</small>
                 </label>
@@ -136,7 +137,7 @@
         </div>
 
         <div class="hotel-filter-group">
-            <h3>Phù hợp với</h3>
+            <h3>{{ __('Phù hợp với') }}</h3>
             @foreach(\App\Models\Hotel::SUITABLE_FOR as $key => $label)
                 @php
                     $checked = in_array($key, $selectedFilters['suitable_for'], true);
@@ -145,12 +146,13 @@
                 <label class="hotel-filter-option {{ !$count && !$checked ? 'is-disabled' : '' }}">
                     <span>
                         <input type="checkbox" name="suitable_for[]" value="{{ $key }}" {{ $checked ? 'checked' : '' }} {{ !$count && !$checked ? 'disabled' : '' }}>
-                        {{ $label }}
+                        {{ __($label) }}
                     </span>
                     <small>{{ $count }}</small>
                 </label>
             @endforeach
         </div>
 
+        </div>
     </form>
 </aside>

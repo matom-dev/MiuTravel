@@ -39,21 +39,24 @@ class HotelController extends Controller
             'suitable_for' => 'nullable|array',
             'suitable_for.*' => ['string', Rule::in(array_keys(Hotel::SUITABLE_FOR))],
         ], [
-            'check_in.required_with' => 'Vui lòng chọn ngày nhận phòng.',
-            'check_in.after_or_equal' => 'Ngày nhận phòng không được ở trong quá khứ.',
-            'check_out.required_with' => 'Vui lòng chọn ngày trả phòng.',
-            'check_out.after' => 'Ngày trả phòng phải sau ngày nhận phòng.',
-            'adults.min' => 'Cần có ít nhất 1 người lớn.',
-            'rooms.min' => 'Cần chọn ít nhất 1 phòng.',
+            'check_in.required_with' => __('Vui lòng chọn ngày nhận phòng.'),
+            'check_in.after_or_equal' => __('Ngày nhận phòng không được ở trong quá khứ.'),
+            'check_out.required_with' => __('Vui lòng chọn ngày trả phòng.'),
+            'check_out.after' => __('Ngày trả phòng phải sau ngày nhận phòng.'),
+            'adults.min' => __('Cần có ít nhất 1 người lớn.'),
+            'rooms.min' => __('Cần chọn ít nhất 1 phòng.'),
         ]);
 
         $hotels = Hotel::with('user');
         $destination = trim((string) ($validated['destination'] ?? $validated['key_hotel'] ?? ''));
 
         if ($destination !== '') {
-            $hotels->where(function ($query) use ($destination) {
+            $translatedIds = app()->getLocale() === 'vi' ? [] : app(\App\Services\PublicContentTranslator::class)->matchingIds(
+                Hotel::active()->get(['id', 'h_name']), 'h_name', $destination
+            );
+            $hotels->where(function ($query) use ($destination, $translatedIds) {
                 $query->where('h_name', 'like', '%'.$destination.'%')
-                    ->orWhere('h_address', 'like', '%'.$destination.'%');
+                    ->orWhere('h_address', 'like', '%'.$destination.'%')->orWhereIn('id', $translatedIds);
             });
         }
 
@@ -132,7 +135,7 @@ class HotelController extends Controller
               ->limit(20)->orderByDesc('id');
         }])->find($id);
         if (!$hotel) {
-            return redirect()->back()->with('error', 'Dữ liệu không tồn tại');
+            return redirect()->back()->with('error', __('Dữ liệu không tồn tại'));
         }
 
         $hotels = Hotel::with('user')->where('id', '<>', $id)->active()->orderByDesc('id')->limit(NUMBER_PAGINATION_PAGE)->get();

@@ -1,0 +1,77 @@
+.hotel-filter-panel { top: 112px; }
+.hotel-filter-panel #hotel-filter-form { display: flex; flex-direction: column; max-height: calc(100dvh - 130px); }
+.hotel-filter-panel__header { flex-shrink: 0; border-bottom: 1px solid #edf0f5; }
+.hotel-filter-scroll { overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; scrollbar-color: #b6c2d2 #f4f6fa; min-height: 0; }
+.hotel-filter-scroll:focus-visible { outline-offset: -4px; }
+.hotel-filter-scroll::-webkit-scrollbar { width: 7px; }
+.hotel-filter-scroll::-webkit-scrollbar-thumb { background: #b6c2d2; border: 2px solid #f4f6fa; border-radius: 8px; }
+.hotel-filter-scroll::-webkit-scrollbar-track { background: #f4f6fa; }
+.departure-heading { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+.departure-heading h3 { margin: 7px 0 0; font-size: 23px; }
+.departure-eyebrow { color: #e05c35; font-size: 11px; text-transform: uppercase; font-weight: 700; letter-spacing: .7px; }
+.departure-heading__icon { display: grid; place-items: center; background: #fff2eb; color: #e05c35; width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0; }
+.departure-description { color: #778394; margin: 14px 0 24px; font-size: 13px; }
+.departure-list { display: grid; gap: 14px; }
+.departure-card { display: grid; grid-template-columns: 72px minmax(0,1fr) auto; gap: 18px; padding: 20px; border: 1px solid #e1e8ee; border-radius: 14px; background: #fff; align-items: center; transition: border-color .2s, box-shadow .2s; }
+.departure-card:hover { border-color: #f2b69d; box-shadow: 0 8px 24px #273b5010; }
+.departure-card__date { display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 12px; background: #f3f6f9; min-height: 82px; color: #173e51; }
+.departure-card__date strong { font-size: 30px; line-height: 1.25; }
+.departure-card__date span { font-size: 11px; color: #6b7e8c; margin-top: 4px; }
+.departure-card__range { display: flex; align-items: center; gap: 10px; font-size: 13px; flex-wrap: wrap; color: #253c4c; }
+.departure-card__range i { color: #9aa9b2; }
+.departure-card__details p { font-size: 11px; color: #758694; margin: 8px 0; }
+.departure-status { display: inline-flex; gap: 6px; align-items: center; background: #ebf8f2; color: #197a59; border-radius: 6px; padding: 4px 8px; font-size: 10px; font-weight: 600; }
+.departure-status--limited { background: #fff4dc; color: #996219; }
+.departure-card--closed .departure-status { color: #7b8592; background: #f0f2f5; }
+.departure-card__action { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.departure-card__action>small { color: #7c8896; font-size: 10px; }
+.departure-card__action>strong { color: #df552d; font-size: 20px; white-space: nowrap; }
+.departure-card__action a { background: #173e51; color: white; border-radius: 8px; padding: 9px 13px; display: inline-flex; gap: 10px; align-items: center; font-size: 11px; text-decoration: none; margin-top: 8px; transition: background .2s; }
+.departure-card__action a:hover { background: #e05c35; }
+.departure-card__unavailable { color: #8995a1; background: #f4f6f9; padding: 8px 11px; border-radius: 8px; font-size: 10px; margin-top: 8px; }
+.departure-empty { text-align: center; border: 1px dashed #cdd9e2; padding: 35px 20px; border-radius: 12px; background: #f8fafc; }
+.departure-empty>i { display: block; font-size: 30px; color: #9aaeba; margin-bottom: 15px; }
+.departure-empty strong { display: block; font-size: 15px; }
+.departure-empty p { font-size: 12px; color: #778394; margin: 9px 0 15px; }
+.departure-empty a { color: #d6522d; font-size: 13px; font-weight: 600; }
+.booking-summary-date { font-size: 12px; color: #6a7d8a; }
+.booking-unit-price { display: block; font-size: 10px; color: #87929f; margin-top: 4px; }
+.booking-live-total { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 14px; margin-top: 18px; background: #fff2eb; border-radius: 10px; font-size: 13px; font-weight: 600; }
+.booking-live-total strong { color: #d9502a; font-size: 23px; }
+.booking-summary-note { font-size: 11px; color: #7a8896; margin-top: 12px; }
+#booking-capacity-error[hidden], #booking-price-table[hidden] { display: none !important; }
+.activation-page { background: #f3f6fa; padding: 64px 20px; }
+.activation-card { max-width: 490px; padding: 38px; margin: auto; background: #fff; border: 1px solid #e3e9f0; border-radius: 20px; box-shadow: 0 15px 50px #173e5109; }
+.activation-icon { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px; background: #fff1e9; color: #e36639; font-size: 25px; margin-bottom: 22px; }
+.activation-eyebrow { color: #d45f38; font-size: 11px; letter-spacing: 2px; font-weight: 700; }
+.activation-card h1 { font-size: 27px; font-weight: 700; color: #163c50; }
+.activation-card>p { font-size: 13px; color: #7a8994; }
+.activation-identity { border-radius: 10px; padding: 14px; background: #f6f8fb; margin: 22px 0; overflow-wrap: anywhere; }
+.activation-identity strong, .activation-identity span { display: block; font-size: 13px; }
+.activation-identity span { color: #7a8994; margin-top: 4px; }
+.activation-card label { display: block; font-size: 13px; font-weight: 600; margin: 18px 0 8px; }
+.activation-card input { border: 1px solid #d8e1e9; border-radius: 9px; padding: 11px 13px; width: 100%; }
+.activation-card small { display: block; margin-top: 8px; color: #7a8994; font-size: 11px; }
+.activation-card button { width: 100%; padding: 13px; border: 0; background: #173e51; color: #fff; border-radius: 10px; margin-top: 25px; font-size: 13px; font-weight: 600; cursor: pointer; }
+@media(max-width:991px) { .hotel-filter-panel { top:auto; } .hotel-filter-panel #hotel-filter-form { max-height: min(70dvh,650px); } }
+@media(max-width:640px) {
+    .departure-card { grid-template-columns: 58px minmax(0,1fr); gap: 13px; padding: 15px; }
+    .departure-card__date { min-height: 74px; }
+    .departure-card__action { grid-column: 1/-1; display: grid; grid-template-columns: 1fr auto; align-items: center; border-top: 1px solid #edf1f4; padding-top: 12px; }
+    .departure-card__action>small { grid-column: 1; }
+    .departure-card__action>strong { grid-column: 1; }
+    .departure-card__action>a, .departure-card__unavailable { grid-column: 2; grid-row: 1/3; margin: 0; }
+    .departure-heading h3 { font-size: 19px; }
+    .activation-page { padding: 30px 14px; }
+    .activation-card { padding: 26px 22px; }
+}
+
+#departures.content-card { padding: 26px; scroll-margin-top: 115px; }
+.booking-action-summary { display:flex; justify-content:space-between; align-items:center; gap:14px; background:#f5f8fb; border:1px solid #e3e9ef; border-radius:10px; padding:16px 18px; margin:20px 0 16px; }
+.booking-action-summary small { display:block; color:#738393; font-size:12px; margin-bottom:4px; }
+.booking-action-summary strong { color:#d9502b; font-size:23px; }
+.booking-action-summary>span { font-size:12px; color:#6d7e8e; }
+@media(max-width:640px) {
+    #departures.content-card { padding:20px 16px; }
+    body:has(.departure-list) .floating-contact, body:has(#bookTourForm) .floating-contact { display:none; }
+}

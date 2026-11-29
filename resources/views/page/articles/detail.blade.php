@@ -1,5 +1,5 @@
 @extends('page.layouts.page')
-@section('title', $article->a_title . ' | Miu Travel')
+@section('title', public_content($article->a_title) . ' | Miu Travel')
 @section('style')
 <style>
 .article-detail-hero {
@@ -309,13 +309,13 @@
 @stop
 @section('seo')
 @php
-    $articleSeoDescription = the_excerpt(strip_tags($article->a_description ?: $article->a_content ?: $article->a_title), 155);
+    $articleSeoDescription = the_excerpt(strip_tags(public_content($article->a_description) ?: public_content($article->a_content) ?: public_content($article->a_title)), 155);
     $articleSeoImage = $article->a_avatar ? asset(pare_url_file($article->a_avatar)) : asset('admin/dist/img/no-image.png');
     $articleSeoUrl = route('articles.detail', ['id' => $article->id, 'slug' => safeTitle($article->a_title)]);
     $articleSchema = [
         '@context' => 'https://schema.org',
         '@type' => 'Article',
-        'headline' => $article->a_title,
+        'headline' => public_content($article->a_title),
         'description' => $articleSeoDescription,
         'image' => [$articleSeoImage],
         'datePublished' => optional($article->created_at)->toAtomString(),
@@ -337,7 +337,7 @@
 <meta name="description" content="{{ $articleSeoDescription }}">
 <link rel="canonical" href="{{ $articleSeoUrl }}">
 <meta property="og:type" content="article">
-<meta property="og:title" content="{{ $article->a_title }} | Miu Travel">
+<meta property="og:title" content="{{ public_content($article->a_title) }} | Miu Travel">
 <meta property="og:description" content="{{ $articleSeoDescription }}">
 <meta property="og:image" content="{{ $articleSeoImage }}">
 <meta property="og:url" content="{{ $articleSeoUrl }}">
@@ -349,23 +349,23 @@
     @php
         $articleCategory = $articleCategory ?? $article->category;
         $articleCategoryLabel = $articleCategory
-            ? ($articleCategory->c_slug === 'dac-san' ? 'Đặc sản địa phương' : $articleCategory->c_name)
-            : 'Tin tức';
+            ? ($articleCategory->c_slug === 'dac-san' ? __('Đặc sản địa phương') : public_content($articleCategory->c_name))
+            : __('Tin tức');
         $articleCategoryUrl = ($articleCategory && $articleCategory->c_slug !== 'tin-tuc')
             ? route('articles.category', $articleCategory->c_slug)
             : route('articles.index');
     @endphp
     <div class="container">
         <div class="article-detail-breadcrumb">
-            <a href="{{ route('page.home') }}">Trang chủ</a>
+            <a href="{{ route('page.home') }}">{{ __('Trang chủ') }}</a>
             <i class="fa fa-chevron-right mx-2"></i>
-            <a href="{{ $articleCategoryUrl }}">{{ $articleCategoryLabel }}</a>
+            <a href="{{ $articleCategoryUrl }}">{{ __($articleCategoryLabel) }}</a>
         </div>
-        <h1 class="article-detail-title">{{ $article->a_title }}</h1>
+        <h1 class="article-detail-title">{{ public_content($article->a_title) }}</h1>
         <div class="article-detail-meta">
             <span><i class="fa fa-user-o"></i>{{ optional($article->user)->name ?? 'Miu Travel' }}</span>
             <span><i class="fa fa-clock-o"></i>{{ optional($article->created_at)->format('H:i - d.m.Y') }}</span>
-            <span><i class="fa fa-eye"></i>{{ number_format($article->a_view ?? 0) }} lượt xem</span>
+            <span><i class="fa fa-eye"></i>{{ __(':value1 lượt xem', ['value1' => (number_format($article->a_view ?? 0))]) }}</span>
         </div>
     </div>
 </section>
@@ -375,7 +375,7 @@
         <div class="article-detail-layout">
             <article class="article-detail-main">
                 <div class="article-rich-content" id="article-content">
-                    {!! $article->a_content ?: $article->a_description !!}
+                    {!! public_content($article->a_content) ?: public_content($article->a_description) !!}
                 </div>
 
             </article>
@@ -384,12 +384,12 @@
                 <div class="article-sidebar-box">
                     <form action="{{ $articleCategoryUrl }}" class="article-sidebar-search">
                         <i class="fa fa-search"></i>
-                        <input type="text" name="key_search" placeholder="Tìm kiếm...">
+                        <input type="text" name="key_search" placeholder="{{ __('Tìm kiếm...') }}">
                     </form>
                 </div>
 
                 <div class="article-sidebar-box">
-                    <h3>Danh mục</h3>
+                    <h3>{{ __('Danh mục') }}</h3>
                     <ul class="article-category-list">
                         @foreach($categories as $categoryItem)
                             @php
@@ -399,7 +399,7 @@
                             @endphp
                             <li>
                                 <a href="{{ $categoryUrl }}">
-                                    <span>{{ $categoryItem->c_slug === 'dac-san' ? 'Đặc sản địa phương' : $categoryItem->c_name }}</span>
+                                    <span>{{ $categoryItem->c_slug === 'dac-san' ? __('Đặc sản địa phương') : public_content($categoryItem->c_name) }}</span>
                                     <span>{{ isset($categoryItem->news) ? $categoryItem->news->count() : 0 }}</span>
                                 </a>
                             </li>
@@ -408,7 +408,7 @@
                 </div>
 
                 <div class="article-sidebar-box">
-                    <h3>Bài viết cùng danh mục</h3>
+                    <h3>{{ __('Bài viết cùng danh mục') }}</h3>
                     @if ($articles->count() > 0)
                         @foreach($articles as $recentArticle)
                             @php
@@ -418,7 +418,7 @@
                             <div class="article-recent-item">
                                 <a href="{{ $recentUrl }}" class="article-recent-img" style="background-image:url({{ $recentImage }});"></a>
                                 <div>
-                                    <a href="{{ $recentUrl }}" class="article-recent-title">{{ the_excerpt($recentArticle->a_title, 75) }}</a>
+                                    <a href="{{ $recentUrl }}" class="article-recent-title">{{ the_excerpt(public_content($recentArticle->a_title), 75) }}</a>
                                     <span class="article-recent-date">{{ optional($recentArticle->created_at)->format('H:i - d.m.Y') }}</span>
                                 </div>
                             </div>
@@ -449,7 +449,7 @@
             $image
                 .addClass('js-public-gallery')
                 .attr('data-public-index', index)
-                .attr('data-public-title', '{{ e($article->a_title) }}')
+                .attr('data-public-title', '{{ e(public_content($article->a_title)) }}')
                 .data('public-images', imageUrls);
         });
     });

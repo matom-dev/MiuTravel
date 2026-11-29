@@ -11,15 +11,15 @@
             {{-- Tiêu đề --}}
             <div class="rv-header">
                 <div class="rv-heading-copy">
-                    <h2 class="rv-title">Đánh giá của du khách</h2>
-                    <p class="rv-desc">Những trải nghiệm đáng nhớ được khách hàng gửi lại sau chuyến đi.</p>
+                    <h2 class="rv-title">{{ __('Đánh giá của du khách') }}</h2>
+                    <p class="rv-desc">{{ __('Những trải nghiệm đáng nhớ được khách hàng gửi lại sau chuyến đi.') }}</p>
                 </div>
 
                 {{-- Thống kê nhanh --}}
                 <div class="rv-stats">
                     <div class="rv-stat">
                         <span class="rv-stat__number">{{ $comments->count() }}+</span>
-                        <span class="rv-stat__label">Đánh giá</span>
+                        <span class="rv-stat__label">{{ __('Đánh giá') }}</span>
                     </div>
                     <div class="rv-stat-divider"></div>
                     <div class="rv-stat">
@@ -32,7 +32,7 @@
                     <div class="rv-stat-divider"></div>
                     <div class="rv-stat">
                         <span class="rv-stat__number">98%</span>
-                        <span class="rv-stat__label">Hài lòng</span>
+                        <span class="rv-stat__label">{{ __('Hài lòng') }}</span>
                     </div>
                 </div>
             </div>
@@ -45,7 +45,7 @@
                             $avatar = (!empty($comment->user->avatar))
                                 ? asset(pare_url_file($comment->user->avatar))
                                 : asset('page/images/person_1.jpg');
-                            $name = $comment->user->name ?? 'Ẩn danh';
+                            $name = $comment->user->name ?? __('Ẩn danh');
                             $initial = mb_strtoupper(mb_substr($name, 0, 1, 'UTF-8'), 'UTF-8');
                             $checkinImages = is_array($comment->cm_images) ? $comment->cm_images : [];
                             $visibleCheckins = array_slice($checkinImages, 0, 3);
@@ -56,13 +56,13 @@
                             $sourceLabel = null;
                             if ($comment->cm_article_id && $comment->article) {
                                 $sourceUrl = article_url($comment->article) . '#comments';
-                                $sourceLabel = $comment->article->a_title;
+                                $sourceLabel = public_content($comment->article->a_title);
                             } elseif ($comment->cm_tour_id && $comment->tour) {
                                 $sourceUrl = route('tour.detail', ['id' => $comment->tour->id, 'slug' => safeTitle($comment->tour->t_title)]) . '#comments';
-                                $sourceLabel = $comment->tour->t_title;
+                                $sourceLabel = public_content($comment->tour->t_title);
                             } elseif ($comment->cm_hotel_id && $comment->hotel) {
                                 $sourceUrl = route('hotel.detail', ['id' => $comment->hotel->id, 'slug' => safeTitle($comment->hotel->h_name)]) . '#comments';
-                                $sourceLabel = $comment->hotel->h_name;
+                                $sourceLabel = public_content($comment->hotel->h_name);
                             }
                         @endphp
                         @php
@@ -89,7 +89,7 @@
                                     </div>
                                 </div>
 
-                                <div class="rv-stars" aria-label="5 sao">
+                                <div class="rv-stars" aria-label="{{ __(':value1 sao', ['value1' => 5]) }}">
                                     <i class="fa fa-star"></i>
                                     <i class="fa fa-star"></i>
                                     <i class="fa fa-star"></i>
@@ -108,7 +108,7 @@
                                     @foreach($visibleCheckins as $imageIndex => $image)
                                         <button type="button" class="rv-checkin-photo js-rv-gallery" data-images='@json($checkinUrls)'
                                             data-index="{{ $imageIndex }}" data-name="{{ $name }}">
-                                            <img src="{{ asset(pare_url_file($image)) }}" alt="Ảnh check-in của {{ $name }}"
+                                            <img src="{{ asset(pare_url_file($image)) }}" alt="{{ __('Ảnh check-in của :value1', ['value1' => ($name)]) }}"
                                                 loading="lazy">
                                             @if($hiddenCheckins > 0 && $imageIndex === count($visibleCheckins) - 1)
                                                 <span class="rv-checkin-more">+{{ $hiddenCheckins }}</span>
@@ -118,7 +118,7 @@
                                 @else
                                     <div class="rv-checkin-empty">
                                         <i class="fa fa-camera"></i>
-                                        <span>Chưa có ảnh check-in</span>
+                                        <span>{{ __('Chưa có ảnh check-in') }}</span>
                                     </div>
                                 @endif
                             </div>
@@ -132,7 +132,7 @@
                             @else
                                 <div class="rv-source rv-source--empty" aria-hidden="true">
                                     <i class="fa fa-link"></i>
-                                    <span>Nguồn bình luận</span>
+                                    <span>{{ __('Nguồn bình luận') }}</span>
                                 </div>
                             @endif
 
@@ -141,10 +141,10 @@
                 </div>
 
                 {{-- Nút điều hướng tùy chỉnh --}}
-                <button class="rv-nav rv-nav--prev" id="rv-prev" aria-label="Trước">
+                <button class="rv-nav rv-nav--prev" id="rv-prev" aria-label="{{ __('Trước') }}">
                     <i class="fa fa-chevron-left"></i>
                 </button>
-                <button class="rv-nav rv-nav--next" id="rv-next" aria-label="Tiếp theo">
+                <button class="rv-nav rv-nav--next" id="rv-next" aria-label="{{ __('Tiếp theo') }}">
                     <i class="fa fa-chevron-right"></i>
                 </button>
             </div>
@@ -156,24 +156,24 @@
 
         <div class="rv-gallery-modal" id="rv-gallery-modal" aria-hidden="true">
             <div class="rv-gallery-backdrop" data-rv-gallery-close></div>
-            <div class="rv-gallery-dialog" role="dialog" aria-modal="true" aria-label="Ảnh check-in">
-                <button type="button" class="rv-gallery-close" data-rv-gallery-close aria-label="Đóng">
+            <div class="rv-gallery-dialog" role="dialog" aria-modal="true" aria-label="{{ __('Ảnh check-in') }}">
+                <button type="button" class="rv-gallery-close" data-rv-gallery-close aria-label="{{ __('Đóng') }}">
                     <i class="fa fa-times"></i>
                 </button>
                 <div class="rv-gallery-head">
-                    <span class="rv-gallery-eyebrow">Ảnh check-in</span>
-                    <strong id="rv-gallery-title">Khoảnh khắc của du khách</strong>
+                    <span class="rv-gallery-eyebrow">{{ __('Ảnh check-in') }}</span>
+                    <strong id="rv-gallery-title">{{ __('Khoảnh khắc của du khách') }}</strong>
                 </div>
                 <div class="rv-gallery-stage">
                     <button type="button" class="rv-gallery-arrow rv-gallery-arrow--prev" id="rv-gallery-prev"
-                        aria-label="Ảnh trước">
+                        aria-label="{{ __('Ảnh trước') }}">
                         <i class="fa fa-chevron-left"></i>
                     </button>
                     <a href="#" target="_blank" class="rv-gallery-main" id="rv-gallery-current-link">
-                        <img src="" alt="Ảnh check-in" id="rv-gallery-current-image">
+                        <img src="" alt="{{ __('Ảnh check-in') }}" id="rv-gallery-current-image">
                     </a>
                     <button type="button" class="rv-gallery-arrow rv-gallery-arrow--next" id="rv-gallery-next"
-                        aria-label="Ảnh tiếp theo">
+                        aria-label="{{ __('Ảnh tiếp theo') }}">
                         <i class="fa fa-chevron-right"></i>
                     </button>
                 </div>
@@ -1095,7 +1095,7 @@
 
             var galleryImages = [];
             var galleryIndex = 0;
-            var galleryName = 'du khách';
+            var galleryName = window.miuT('du khách');
 
             function closeReviewGallery() {
                 $('#rv-gallery-modal').removeClass('is-open').attr('aria-hidden', 'true');
@@ -1123,7 +1123,7 @@
                 $('#rv-gallery-current-link').attr('href', currentSrc);
                 $('#rv-gallery-current-image')
                     .attr('src', currentSrc)
-                    .attr('alt', 'Ảnh check-in của ' + galleryName);
+                    .attr('alt', window.miuT('Ảnh check-in của ') + galleryName);
                 $('#rv-gallery-count').text((galleryIndex + 1) + ' / ' + galleryImages.length);
                 $('#rv-gallery-prev, #rv-gallery-next').prop('disabled', galleryImages.length <= 1);
 
@@ -1132,7 +1132,7 @@
                 galleryImages.forEach(function (src, index) {
                     $('<button type="button" class="rv-gallery-thumb"></button>')
                         .toggleClass('is-active', index === galleryIndex)
-                        .append($('<img>').attr('src', src).attr('alt', 'Ảnh ' + (index + 1)))
+                        .append($('<img>').attr('src', src).attr('alt', window.miuT('Ảnh ') + (index + 1)))
                         .on('click', function (event) {
                             event.preventDefault();
                             galleryIndex = index;
@@ -1157,14 +1157,14 @@
 
                 galleryImages = normalizeGalleryImages($(this).data('images'));
                 galleryIndex = parseInt($(this).data('index'), 10) || 0;
-                galleryName = $(this).data('name') || 'du khách';
+                galleryName = $(this).data('name') || window.miuT('du khách');
 
                 if (!galleryImages.length) {
                     return;
                 }
 
                 galleryIndex = Math.min(Math.max(galleryIndex, 0), galleryImages.length - 1);
-                $('#rv-gallery-title').text('Khoảnh khắc của ' + galleryName);
+                $('#rv-gallery-title').text(window.miuT('Khoảnh khắc của ') + galleryName);
                 renderReviewGallery();
                 $('#rv-gallery-modal').addClass('is-open').attr('aria-hidden', 'false');
                 $('body').css('overflow', 'hidden');

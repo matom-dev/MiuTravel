@@ -174,7 +174,7 @@ class AdminPhaseFiveTest extends TestCase
             ]))
             ->assertOk()
             ->assertSee('Tour calendar Phong Nha')
-            ->assertSee('Lịch tham khảo')
+            ->assertSee('Khởi hành cố định')
             ->assertDontSee('14 còn lại')
             ->assertSee('MT-2026-000777')
             ->assertSee('Đơn theo ngày khởi hành');
@@ -220,7 +220,7 @@ class AdminPhaseFiveTest extends TestCase
         $this->actingAs($admin, 'admins')
             ->get(route('tour.preview', $tour->id))
             ->assertOk()
-            ->assertSee('Preview tour')
+            ->assertSee('Chi tiết tour')
             ->assertSee('Tour preview Phong Nha')
             ->assertDontSee('SEO score');
 

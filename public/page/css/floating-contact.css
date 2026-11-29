@@ -23,6 +23,28 @@
     text-decoration: none;
     box-shadow: 0 10px 24px rgba(15, 23, 42, .18);
     transition: transform .2s ease, box-shadow .2s ease;
+    animation: floating-contact-shake 4s ease-in-out var(--floating-contact-delay, 0s) infinite;
+}
+
+/* Each button occupies one quarter of the cycle, with no gap between turns. */
+.floating-contact__btn:nth-child(2) { --floating-contact-delay: 1s; }
+.floating-contact__btn:nth-child(3) { --floating-contact-delay: 2s; }
+.floating-contact__btn:nth-child(4) { --floating-contact-delay: 3s; }
+
+@keyframes floating-contact-shake {
+    0%, 25%, 100% { transform: translateX(0) rotate(0); }
+    3.125% { transform: translateX(-5px) rotate(-18deg); }
+    6.25% { transform: translateX(5px) rotate(18deg); }
+    9.375% { transform: translateX(-5px) rotate(-18deg); }
+    12.5% { transform: translateX(5px) rotate(18deg); }
+    15.625% { transform: translateX(-4px) rotate(-15deg); }
+    18.75% { transform: translateX(3px) rotate(12deg); }
+    21.875% { transform: translateX(-2px) rotate(-8deg); }
+}
+
+@keyframes floating-contact-glow {
+    0%, 25%, 100% { transform: scale(1); opacity: 1; }
+    12.5% { transform: scale(1.16); opacity: .55; }
 }
 
 .floating-contact__btn::before {
@@ -32,13 +54,20 @@
     border-radius: inherit;
     background: var(--floating-contact-ring);
     z-index: -1;
+    pointer-events: none;
+    animation: floating-contact-glow 4s ease-in-out var(--floating-contact-delay, 0s) infinite;
 }
 
-.floating-contact__btn:hover {
+.floating-contact__btn:hover,
+.floating-contact__btn:focus-visible {
     color: #ffffff;
     text-decoration: none;
-    transform: translateY(-2px);
     box-shadow: 0 14px 30px rgba(15, 23, 42, .24);
+}
+
+.floating-contact__btn:focus-visible {
+    outline: 3px solid #163f55 !important;
+    outline-offset: 4px;
 }
 
 .floating-contact__btn i {
@@ -114,5 +143,18 @@
         width: 28px;
         height: 28px;
         font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floating-contact__btn,
+    .floating-contact__btn::before {
+        animation: none;
+        transition: none;
+    }
+
+    .floating-contact__btn:hover,
+    .floating-contact__btn:focus-visible {
+        transform: none;
     }
 }

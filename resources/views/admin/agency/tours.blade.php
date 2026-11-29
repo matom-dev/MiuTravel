@@ -1,7 +1,7 @@
 @extends('admin.agency.layout')
 @section('agency-heading', 'Tour & khởi hành')
 @section('agency-description', 'Tạo, chỉnh sửa tour và quản lý các đợt khởi hành của đại lý.')
-@section('agency-action')<a class="btn btn-light font-weight-bold" href="{{ route('agency.tour.form.create') }}"><i class="fas fa-plus mr-1"></i> Tạo tour mới</a>@endsection
+@section('agency-action')<a data-admin-drawer data-drawer-title="Thêm mới" class="btn btn-light font-weight-bold" href="{{ route('agency.tour.form.create') }}"><i class="fas fa-plus mr-1"></i> Tạo tour mới</a>@endsection
 @section('style-css')
 @parent
 <style>
@@ -25,7 +25,7 @@
         <div class="agency-tour-grid">
         @forelse($tours as $tour)
             <article class="agency-tour-card" aria-labelledby="agency-tour-title-{{ $tour->id }}">
-                <a class="agency-tour-card__link" href="{{ route('agency.tour.form.edit', $tour->id) }}">
+                <a data-admin-drawer data-drawer-title="Chỉnh sửa thông tin" class="agency-tour-card__link" href="{{ route('agency.tour.form.edit', $tour->id) }}">
                     <img class="agency-tour-card__image" src="{{ $tour->t_image ? asset(pare_url_file($tour->t_image)) : asset('admin/dist/img/no-image.png') }}" alt="{{ $tour->t_title }}" loading="lazy">
                     <div class="agency-tour-card__body">
                         <h3 id="agency-tour-title-{{ $tour->id }}" class="agency-tour-card__title">{{ $tour->t_title }}</h3>
@@ -34,7 +34,7 @@
                 </a>
             </article>
         @empty
-            <div><p class="text-muted">Đại lý chưa có tour nào.</p><a class="btn btn-primary" href="{{ route('agency.tour.form.create') }}">Tạo tour đầu tiên</a></div>
+            <div><p class="text-muted">Đại lý chưa có tour nào.</p><a data-admin-drawer data-drawer-title="Thêm mới" class="btn btn-primary" href="{{ route('agency.tour.form.create') }}">Tạo tour đầu tiên</a></div>
         @endforelse
         </div>
     </div>

@@ -6,7 +6,6 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Tour;
 use App\Models\Location;
-use App\Models\User;
 use App\Models\BookTour;
 use App\Models\Comment;
 use App\Http\Requests\BookTourRequest;
@@ -40,7 +39,12 @@ class TourController extends Controller
         $tours = Tour::with(['user', 'location', 'agency']);
 
         if (!empty($validated['key_tour'])) {
-            $tours->where('t_title', 'like', '%' . $validated['key_tour'] . '%');
+            $translatedIds = app()->getLocale() === 'vi' ? [] : app(\App\Services\PublicContentTranslator::class)->matchingIds(
+                Tour::visibleToCustomers()->get(['id', 't_title']), 't_title', $validated['key_tour']
+            );
+            $tours->where(function ($query) use ($validated, $translatedIds) {
+                $query->where('t_title', 'like', '%' . $validated['key_tour'] . '%')->orWhereIn('id', $translatedIds);
+            });
         }
 
         if (!empty($validated['location_id'])) {
@@ -110,9 +114,7 @@ class TourController extends Controller
                 ->orderByDesc('id');
         }])->visibleToCustomers()->find($id);
 
-        if (!$tour) {
-            return redirect()->back()->with('error', 'Dữ liệu không tồn tại');
-        }
+        abort_unless($tour, 404);
 
         $tours = Tour::where('id', '<>', $id)
             ->visibleToCustomers();
@@ -153,9 +155,7 @@ class TourController extends Controller
     {
         $tour = Tour::with('location')->visibleToCustomers()->find($id);
 
-        if (!$tour) {
-            return redirect()->back()->with('error', 'Dữ liệu không tồn tại');
-        }
+        abort_unless($tour, 404);
 
         $relatedTours = Tour::where('t_location_id', $tour->t_location_id)
             ->where('id', '<>', $id)
@@ -169,26 +169,41 @@ class TourController extends Controller
 
     public function bookTour(Request $request, $id, $slug)
     {
+        $tour = Tour::visibleToCustomers()->findOrFail($id);
+
+        if (!$tour->is_bookable) {
+            return redirect()->route('tour.detail', ['id' => $tour->id, 'slug' => safeTitle($tour->t_title)])
+                ->with('error', __('Tour hiện không còn nhận đặt chỗ'));
+        }
+
         if (!Auth::guard('users')->check()) {
-            return redirect()->back()->with('error', 'Vui lòng đăng nhập để đặt tour');
+            return redirect()->guest(route('page.user.account'))
+                ->with('info', __('Vui lòng đăng nhập để tiếp tục đặt tour. Bạn sẽ được quay lại tour và đợt khởi hành đã chọn.'));
         }
-        $tour = Tour::find($id);
 
-        if (!$tour) {
-            return redirect()->back()->with('error', 'Dữ liệu không tồn tại');
-        }
-        if ((int) $tour->t_status !== 1) {
-            return redirect()->back()->with('error', 'Tour hiện không còn nhận đặt chỗ');
-        }
-        $user =  User::find(Auth::guard('users')->user()->id);
+        $user = Auth::guard('users')->user();
+        $departures = $tour->activeSchedules()->availableForBooking()->orderBy('ts_start_date')->get();
+        $requestedDate = $request->query('b_start_date');
+        $selectedDeparture = $departures->first(fn ($departure) =>
+            substr($departure->ts_start_date, 0, 10) === $requestedDate && $departure->remaining_seats > 0
+        );
+        $selectedStartDate = $selectedDeparture ? substr($selectedDeparture->ts_start_date, 0, 10) : '';
 
-        return view('page.tour.book', compact('tour', 'user'));
+        return view('page.tour.book', compact('tour', 'user', 'departures', 'selectedStartDate'));
     }
 
     public function postBookTour(BookTourRequest $request, $id)
     {
         if (!Auth::guard('users')->check()) {
-            return redirect()->route('page.user.account')->with('error', 'Vui lòng đăng nhập để đặt tour');
+            $tour = Tour::visibleToCustomers()->findOrFail($id);
+            $request->session()->put('url.intended', route('book.tour', [
+                'id' => $tour->id,
+                'slug' => safeTitle($tour->t_title),
+                'b_start_date' => $request->input('b_start_date'),
+            ]));
+
+            return redirect()->route('page.user.account')
+                ->with('info', __('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại để kiểm tra và tiếp tục đặt tour.'));
         }
 
         try {
@@ -202,7 +217,7 @@ class TourController extends Controller
                 $tour = $bookingData['tour'];
                 $mail = $bookingData['user']->email;
                 Mail::send('emailtn', compact('book', 'tour', 'user'), function ($email) use ($mail) {
-                    $email->subject('Miu Travel đã tiếp nhận yêu cầu đặt tour của quý khách');
+                    $email->subject(__('Miu Travel đã tiếp nhận yêu cầu đặt tour của quý khách'));
                     $email->to($mail);
                 });
             } catch (\Exception $mailException) {
@@ -213,11 +228,11 @@ class TourController extends Controller
                 return redirect()->route('vnpay.checkout', $bookingData['book']->id);
             }
 
-            return redirect()->route('page.home')->with('success', 'Cám ơn bạn đã đặt tour chúng tôi sẽ liên hệ sớm để xác nhận.');
+            return redirect()->route('page.home')->with('success', __('Cám ơn bạn đã đặt tour chúng tôi sẽ liên hệ sớm để xác nhận.'));
         } catch (\DomainException $exception) {
-            return redirect()->back()->with('error', $exception->getMessage());
+            return redirect()->back()->with('error', __($exception->getMessage()));
         } catch (\Exception $exception) {
-            return redirect()->back()->with('error', 'Đã xảy ra lỗi khi lưu dữ liệu');
+            return redirect()->back()->with('error', __('Đã xảy ra lỗi khi lưu dữ liệu'));
         }
     }
 

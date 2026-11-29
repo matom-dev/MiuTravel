@@ -34,14 +34,14 @@
              style="background-image: url({{ $hotel->h_image ? asset(pare_url_file($hotel->h_image)) : asset('admin/dist/img/no-image.png') }});">
         </div>
         <div class="related-hotel-item__info">
-            <h5 class="related-hotel-item__name">{{ the_excerpt($hotel->h_name, 45) }}</h5>
-            @if($hotel->h_address)
+            <h5 class="related-hotel-item__name">{{ the_excerpt(public_content($hotel->h_name), 45) }}</h5>
+            @if(public_content($hotel->h_address))
                 <p class="related-hotel-item__location">
-                    <i class="fa fa-map-marker"></i> {{ the_excerpt($hotel->h_address, 55) }}
+                    <i class="fa fa-map-marker"></i> {{ the_excerpt(public_content($hotel->h_address), 55) }}
                 </p>
             @endif
             <span class="related-hotel-item__contact">
-                <i class="fa fa-phone"></i> Liên hệ trực tiếp
+                <i class="fa fa-phone"></i> {{ __('Liên hệ trực tiếp') }}
             </span>
         </div>
     </a>
@@ -62,32 +62,32 @@
             <div class="hotel-card__body">
                 <h3 class="hotel-card__title">
                     <a href="{{ $hotelDetailUrl }}"
-                       title="{{ $hotel->h_name }}">
-                        {{ the_excerpt($hotel->h_name, 70) }}
+                       title="{{ public_content($hotel->h_name) }}">
+                        {{ the_excerpt(public_content($hotel->h_name), 70) }}
                     </a>
                 </h3>
 
                 @if($hotel->h_star_rating)
-                    <div class="hotel-card__rating" aria-label="{{ $hotel->h_star_rating }} sao">
+                    <div class="hotel-card__rating" aria-label="{{ __(':value1 sao', ['value1' => $hotel->h_star_rating]) }}">
                         {{ str_repeat('★', $hotel->h_star_rating) }}
                     </div>
                 @endif
 
-                @if($hotel->h_address)
+                @if(public_content($hotel->h_address))
                     <div class="hotel-card__location">
                         <i class="fa fa-map-marker"></i>
-                        <span>{{ the_excerpt($hotel->h_address, 65) }}</span>
+                        <span>{{ the_excerpt(public_content($hotel->h_address), 65) }}</span>
                     </div>
                 @endif
 
-                @if($hotel->h_description)
-                    <p class="hotel-card__desc">{!! the_excerpt(strip_tags($hotel->h_description), 90) !!}</p>
+                @if(public_content($hotel->h_description))
+                    <p class="hotel-card__desc">{!! the_excerpt(strip_tags(public_content($hotel->h_description)), 90) !!}</p>
                 @endif
 
                 @if($visibleHotelTags)
                     <div class="hotel-card__verified-amenities">
                         @foreach($visibleHotelTags as $tagLabel)
-                            <span><i class="fa fa-check-circle"></i>{{ $tagLabel }}</span>
+                            <span><i class="fa fa-check-circle"></i>{{ __($tagLabel) }}</span>
                         @endforeach
                     </div>
                 @endif
@@ -97,7 +97,7 @@
                 <div class="hotel-card__footer">
                     <a href="{{ $hotelDetailUrl }}"
                        class="hotel-card__btn">
-                        Xem chi tiết <i class="fa fa-arrow-right"></i>
+                        {{ __('Xem chi tiết') }} <i class="fa fa-arrow-right"></i>
                     </a>
                 </div>
             </div>

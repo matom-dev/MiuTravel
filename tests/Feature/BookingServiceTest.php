@@ -200,7 +200,9 @@ class BookingServiceTest extends TestCase
             ->assertSee('Thời gian tour')
             ->assertSee('3 ngày 2 đêm')
             ->assertSee('Ngày về')
-            ->assertSee('Kiểm tra thông tin đặt tour')
+            ->assertSee('Đặt tour · Thanh toán sau')
+            ->assertDontSee('bookingConfirmModal')
+            ->assertSee('Chi phí chuyến đi')
             ->assertSee('Tổng số khách')
             ->assertSee('Tổng tiền')
             ->assertSee('Mỗi hành khách chiếm một chỗ.');
@@ -376,7 +378,8 @@ class BookingServiceTest extends TestCase
                 'b_status' => BookTour::STATUS_PENDING,
             ]))
             ->assertOk()
-            ->assertSee('<th width="5%" class="text-center">STT</th>', false)
+            ->assertSee('Xem chi tiết')
+            ->assertSee(route('book.tour.show', ['id'=>$booking->id, 'customer'=>'Customer', 'b_status'=>BookTour::STATUS_PENDING]))
             ->assertSee('Tran Customer')
             ->assertDontSee('STT ' . $booking->id)
             ->assertDontSee('Other Guest');
@@ -464,9 +467,12 @@ class BookingServiceTest extends TestCase
             ]))
             ->assertOk()
             ->assertSee('CSKH Alpha')
-            ->assertSee('Đã gọi lần 1, chờ khách xác nhận điểm đón')
+            ->assertDontSee('Đã gọi lần 1, chờ khách xác nhận điểm đón')
             ->assertSee('Khach can cham soc')
             ->assertDontSee('Khach ngoai khoang ngay');
+
+        $this->get(route('book.tour.show', $targetBooking->id))->assertOk()
+            ->assertSee('Đã gọi lần 1, chờ khách xác nhận điểm đón');
 
         $exportResponse = $this->actingAs($admin, 'admins')
             ->get(route('book.tour.export', [
@@ -501,6 +507,9 @@ class BookingServiceTest extends TestCase
             ->assertOk()
             ->assertSee('Assigned guest')
             ->assertDontSee('Unassigned guest')
+            ->assertSee(route('book.tour.show', $assignedBooking->id), false);
+
+        $this->get(route('book.tour.show', $assignedBooking->id))->assertOk()
             ->assertSee(route('book.tour.update.status', [
                 'status' => BookTour::STATUS_CONFIRMED,
                 'id' => $assignedBooking->id,

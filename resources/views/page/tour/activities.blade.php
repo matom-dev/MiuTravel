@@ -1,5 +1,5 @@
 @extends('page.layouts.page')
-@section('title', 'Hoạt động tour | ' . $tour->t_title)
+@section('title', ('' . __('Hoạt động tour |') . ' ') . public_content($tour->t_title))
 @section('style')
 <style>
     :root {
@@ -375,13 +375,13 @@
     <div class="container">
         <div class="tour-act-hero__inner">
             <div class="tour-act-breadcrumb">
-                <a href="{{ route('page.home') }}">Trang chủ</a>
+                <a href="{{ route('page.home') }}">{{ __('Trang chủ') }}</a>
                 <i class="fa fa-chevron-right" style="font-size:10px;margin:0 7px;"></i>
                 <a href="{{ route('tour') }}">Tours</a>
                 <i class="fa fa-chevron-right" style="font-size:10px;margin:0 7px;"></i>
-                Hoạt động tour
+                {{ __('Hoạt động tour') }}
             </div>
-            <h1>{{ $tour->t_title }}</h1>
+            <h1>{{ public_content($tour->t_title) }}</h1>
         </div>
     </div>
 </section>
@@ -392,8 +392,8 @@
             <div>
                 <div class="tour-act-panel">
                     <div class="tour-act-panel__head">
-                        <div class="tour-act-label"><i class="fa fa-compass"></i> Hoạt động dịch vụ</div>
-                        <h2>Những trải nghiệm có trong tour</h2>
+                        <div class="tour-act-label"><i class="fa fa-compass"></i> {{ __('Hoạt động dịch vụ') }}</div>
+                        <h2>{{ __('Những trải nghiệm có trong tour') }}</h2>
                     </div>
                     <div class="tour-act-panel__body">
                         @if(count($activities) > 0)
@@ -403,15 +403,15 @@
                                         <div class="activity-item__icon">
                                             <i class="{{ $activity['icon'] ?? 'fa fa-check-circle' }}"></i>
                                         </div>
-                                        <h3>{{ $activity['title'] ?? 'Hoạt động tour' }}</h3>
-                                        <p>{{ $activity['description'] ?? 'Thông tin hoạt động đang được cập nhật.' }}</p>
+                                        <h3>{{ public_content($activity['title'] ?? null) ?? __('Hoạt động tour') }}</h3>
+                                        <p>{{ public_content($activity['description'] ?? null) ?? __('Thông tin hoạt động đang được cập nhật.') }}</p>
                                     </div>
                                 @endforeach
                             </div>
                         @else
                             <div class="empty-note">
                                 <i class="fa fa-info-circle" style="color:var(--primary);font-size:22px;margin-bottom:8px;display:block;"></i>
-                                Admin chưa cập nhật hoạt động dịch vụ cho tour này.
+                                {{ __('Admin chưa cập nhật hoạt động dịch vụ cho tour này.') }}
                             </div>
                         @endif
                     </div>
@@ -419,8 +419,8 @@
 
                 <div class="tour-act-panel">
                     <div class="tour-act-panel__head">
-                        <div class="tour-act-label"><i class="fa fa-user-circle-o"></i> Hướng dẫn viên</div>
-                        <h2>Thông tin người đồng hành</h2>
+                        <div class="tour-act-label"><i class="fa fa-user-circle-o"></i> {{ __('Hướng dẫn viên') }}</div>
+                        <h2>{{ __('Thông tin người đồng hành') }}</h2>
                     </div>
                     <div class="tour-act-panel__body">
                         @if(count($guides) > 0)
@@ -430,21 +430,21 @@
                                         <div class="guide-card__top">
                                             <div class="guide-avatar">
                                                 @if(!empty($guide['photo']))
-                                                    <img src="{{ asset(pare_url_file($guide['photo'])) }}" alt="{{ $guide['name'] ?? 'Hướng dẫn viên' }}" loading="lazy">
+                                                    <img src="{{ asset(pare_url_file($guide['photo'])) }}" alt="{{ $guide['name'] ?? __('Hướng dẫn viên') }}" loading="lazy">
                                                 @else
                                                     {{ mb_substr($guide['name'] ?? 'H', 0, 1) }}
                                                 @endif
                                             </div>
                                             <div>
-                                                <h3>{{ $guide['name'] ?? 'Hướng dẫn viên' }}</h3>
-                                                <small>{{ $guide['role'] ?? 'Hướng dẫn viên' }}</small>
+                                                <h3>{{ $guide['name'] ?? __('Hướng dẫn viên') }}</h3>
+                                                <small>{{ public_content($guide['role'] ?? null) ?? __('Hướng dẫn viên') }}</small>
                                             </div>
                                         </div>
                                         @if(!empty($guide['experience']))
-                                            <div class="guide-info"><i class="fa fa-briefcase"></i><span>{{ $guide['experience'] }}</span></div>
+                                            <div class="guide-info"><i class="fa fa-briefcase"></i><span>{{ public_content($guide['experience']) }}</span></div>
                                         @endif
                                         @if(!empty($guide['languages']))
-                                            <div class="guide-info"><i class="fa fa-language"></i><span>{{ $guide['languages'] }}</span></div>
+                                            <div class="guide-info"><i class="fa fa-language"></i><span>{{ public_content($guide['languages']) }}</span></div>
                                         @endif
                                         @if(!empty($guide['phone']))
                                             <div class="guide-info"><i class="fa fa-phone"></i><span>{{ $guide['phone'] }}</span></div>
@@ -458,7 +458,7 @@
                         @else
                             <div class="empty-note">
                                 <i class="fa fa-info-circle" style="color:var(--primary);font-size:22px;margin-bottom:8px;display:block;"></i>
-                                Admin chưa cập nhật hướng dẫn viên cho tour này.
+                                {{ __('Admin chưa cập nhật hướng dẫn viên cho tour này.') }}
                             </div>
                         @endif
                     </div>
@@ -469,21 +469,21 @@
                 <div class="summary-card">
                     <div class="summary-card__image" style="background-image:url({{ $mainImage }});"></div>
                     <div class="summary-card__body">
-                        <div class="tour-act-label"><i class="fa fa-info-circle"></i> Thông tin tour</div>
+                        <div class="tour-act-label"><i class="fa fa-info-circle"></i> {{ __('Thông tin tour') }}</div>
                         <div class="summary-row">
                             <i class="fa fa-map-marker"></i>
-                            <div><strong>Địa điểm</strong>{{ optional($tour->location)->l_name ?: 'Đang cập nhật' }}</div>
+                            <div><strong>{{ __('Địa điểm') }}</strong>{{ public_content(optional($tour->location)->l_name) ?: __('Đang cập nhật') }}</div>
                         </div>
                         <div class="summary-row">
                             <i class="fa fa-clock-o"></i>
-                            <div><strong>Thời gian</strong>{{ $tour->duration_text ?: 'Đang cập nhật' }}</div>
+                            <div><strong>{{ __('Thời gian') }}</strong>{{ localized_duration($tour) ?: __('Đang cập nhật') }}</div>
                         </div>
                         <div class="summary-row">
                             <i class="fa fa-bus"></i>
-                            <div><strong>Phương tiện</strong>{{ $tour->t_move_method ?: 'Đang cập nhật' }}</div>
+                            <div><strong>{{ __('Phương tiện') }}</strong>{{ public_content($tour->t_move_method) ?: __('Đang cập nhật') }}</div>
                         </div>
                         <a href="{{ route('tour.detail', ['id' => $tour->id, 'slug' => safeTitle($tour->t_title)]) }}" class="btn-act-outline">
-                            <i class="fa fa-arrow-left"></i> Về chi tiết tour
+                            <i class="fa fa-arrow-left"></i> {{ __('Về chi tiết tour') }}
                         </a>
                     </div>
                 </div>
@@ -491,13 +491,13 @@
                 @if($relatedTours->count() > 0)
                     <div class="summary-card" style="margin-top:20px;">
                         <div class="summary-card__body">
-                            <div class="tour-act-label"><i class="fa fa-compass"></i> Tour liên quan</div>
+                            <div class="tour-act-label"><i class="fa fa-compass"></i> {{ __('Tour liên quan') }}</div>
                             @foreach($relatedTours as $relatedTour)
                                 <a href="{{ route('tour.activities', ['id' => $relatedTour->id, 'slug' => safeTitle($relatedTour->t_title)]) }}" class="related-mini">
-                                    <img src="{{ $relatedTour->t_image ? asset(pare_url_file($relatedTour->t_image)) : asset('admin/dist/img/no-image.png') }}" alt="{{ $relatedTour->t_title }}">
+                                    <img src="{{ $relatedTour->t_image ? asset(pare_url_file($relatedTour->t_image)) : asset('admin/dist/img/no-image.png') }}" alt="{{ public_content($relatedTour->t_title) }}">
                                     <div>
-                                        <strong>{{ the_excerpt($relatedTour->t_title, 52) }}</strong>
-                                        <span>Xem hoạt động</span>
+                                        <strong>{{ the_excerpt(public_content($relatedTour->t_title), 52) }}</strong>
+                                        <span>{{ __('Xem hoạt động') }}</span>
                                     </div>
                                 </a>
                             @endforeach

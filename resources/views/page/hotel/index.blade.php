@@ -1,5 +1,5 @@
 @extends('page.layouts.page')
-@section('title', 'Danh sách Khách Sạn | Miu Travel')
+@section('title', __('Danh sách Khách Sạn | Miu Travel'))
 @section('style')
 <style>
     .search-wrap-modern {
@@ -745,11 +745,11 @@
         <div class="row no-gutters slider-text justify-content-start">
             <div class="col-md-9 ftco-animate pb-5 text-left hotel-hero-copy">
                 <p class="breadcrumbs">
-                    <span class="mr-2"><a href="{{ route('page.home') }}">Trang chủ <i
+                    <span class="mr-2"><a href="{{ route('page.home') }}">{{ __('Trang chủ') }} <i
                                 class="fa fa-chevron-right"></i></a></span>
-                    <span>Khách sạn <i class="fa fa-chevron-right"></i></span>
+                    <span>{{ __('Khách sạn') }} <i class="fa fa-chevron-right"></i></span>
                 </p>
-                <h1 class="mb-0 bread">Tìm nơi lưu trú phù hợp</h1>
+                <h1 class="mb-0 bread">{{ __('Tìm nơi lưu trú phù hợp') }}</h1>
             </div>
         </div>
     </div>
@@ -769,11 +769,11 @@
 
         <div class="hotels-count-bar">
             <div class="count-text">
-                Tìm thấy <strong>{{ $hotels->total() }}</strong> nơi lưu trú phù hợp
+                {{ __('Tìm thấy') }} <strong>{{ $hotels->total() }}</strong> {{ __('nơi lưu trú phù hợp') }}
             </div>
             <div style="font-size:13px;color:var(--text-muted);">
                 <i class="fa fa-building" style="color:var(--primary);"></i>
-                Sắp xếp theo: Mới cập nhật
+                {{ __('Sắp xếp theo: Mới cập nhật') }}
             </div>
         </div>
 
@@ -785,27 +785,27 @@
             <div class="hotel-results-main">
                 @if(collect($selectedFilters)->flatten()->isNotEmpty())
                     <div class="hotel-active-filters">
-                        <span>Đang lọc:</span>
+                        <span>{{ __('Đang lọc:') }}</span>
                         @foreach($selectedFilters['types'] as $value)
-                            <div class="hotel-filter-chip">{{ \App\Models\Hotel::ACCOMMODATION_TYPES[$value] }}</div>
+                            <div class="hotel-filter-chip">{{ __(\App\Models\Hotel::ACCOMMODATION_TYPES[$value]) }}</div>
                         @endforeach
                         @foreach($selectedFilters['stars'] as $value)
-                            <div class="hotel-filter-chip">{{ $value }} sao</div>
+                            <div class="hotel-filter-chip">{{ __(':value1 sao', ['value1' => $value]) }}</div>
                         @endforeach
                         @foreach($selectedFilters['amenities'] as $value)
-                            <div class="hotel-filter-chip">{{ \App\Models\Hotel::AMENITIES[$value] }}</div>
+                            <div class="hotel-filter-chip">{{ __(\App\Models\Hotel::AMENITIES[$value]) }}</div>
                         @endforeach
                         @foreach($selectedFilters['room_facilities'] as $value)
-                            <div class="hotel-filter-chip">{{ \App\Models\Hotel::ROOM_FACILITIES[$value] }}</div>
+                            <div class="hotel-filter-chip">{{ __(\App\Models\Hotel::ROOM_FACILITIES[$value]) }}</div>
                         @endforeach
                         @foreach($selectedFilters['property_policies'] as $value)
-                            <div class="hotel-filter-chip">{{ \App\Models\Hotel::PROPERTY_POLICIES[$value] }}</div>
+                            <div class="hotel-filter-chip">{{ __(\App\Models\Hotel::PROPERTY_POLICIES[$value]) }}</div>
                         @endforeach
                         @foreach($selectedFilters['meal_plans'] as $value)
-                            <div class="hotel-filter-chip">{{ \App\Models\Hotel::MEAL_PLANS[$value] }}</div>
+                            <div class="hotel-filter-chip">{{ __(\App\Models\Hotel::MEAL_PLANS[$value]) }}</div>
                         @endforeach
                         @foreach($selectedFilters['suitable_for'] as $value)
-                            <div class="hotel-filter-chip">{{ \App\Models\Hotel::SUITABLE_FOR[$value] }}</div>
+                            <div class="hotel-filter-chip">{{ __(\App\Models\Hotel::SUITABLE_FOR[$value]) }}</div>
                         @endforeach
                     </div>
                 @endif
@@ -819,8 +819,8 @@
                         <div class="col-12">
                             <div class="empty-state">
                                 <i class="fa fa-building-o"></i>
-                                <h4>Không tìm thấy khách sạn nào</h4>
-                                <p>Thử thay đổi điều kiện tìm kiếm hoặc bộ lọc để xem thêm kết quả.</p>
+                                <h4>{{ __('Không tìm thấy khách sạn nào') }}</h4>
+                                <p>{{ __('Thử thay đổi điều kiện tìm kiếm hoặc bộ lọc để xem thêm kết quả.') }}</p>
                             </div>
                         </div>
                     @endif
@@ -881,9 +881,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function updateGuestSummary() {
-        summary.textContent = inputValue('hotel-adults', 2) + ' người lớn · '
-            + inputValue('hotel-children', 0) + ' trẻ em · '
-            + inputValue('hotel-rooms', 1) + ' phòng';
+        summary.textContent = window.miuT(':value1 người lớn · :value2 trẻ em · :value3 phòng', {
+            value1: inputValue('hotel-adults', 2), value2: inputValue('hotel-children', 0), value3: inputValue('hotel-rooms', 1)
+        });
     }
 
     function setPopover(open) {

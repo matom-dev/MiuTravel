@@ -7,7 +7,7 @@
     <a href="{{ $articleUrl }}"
        class="article-card__thumb">
         <img src="{{ asset(pare_url_file($article->a_avatar)) }}"
-             alt="{{ $article->a_title }}"
+             alt="{{ public_content($article->a_title) }}"
              loading="lazy">
         <div class="article-card__overlay"></div>
         {{-- Date badge --}}
@@ -20,15 +20,15 @@
 
     {{-- Body --}}
     <div class="article-card__body">
-        <h3 class="article-card__title" title="{{ $article->a_title }}">
+        <h3 class="article-card__title" title="{{ public_content($article->a_title) }}">
             <a href="{{ $articleUrl }}">
-                {{ the_excerpt($article->a_title, 80) }}
+                {{ the_excerpt(public_content($article->a_title), 80) }}
             </a>
         </h3>
-        <p class="article-card__desc">{!! the_excerpt($article->a_description ?? '', 110) !!}</p>
+        <p class="article-card__desc">{!! the_excerpt(public_content($article->a_description) ?? '', 110) !!}</p>
         <a href="{{ $articleUrl }}"
            class="article-card__btn">
-            Xem thêm <i class="fa fa-arrow-right ml-1"></i>
+            {{ __('Xem thêm') }} <i class="fa fa-arrow-right ml-1"></i>
         </a>
     </div>
 </div>

@@ -1,7 +1,6 @@
 @if(isset($tour) && $tour->exists)
-    <div class="alert alert-light border">@include('admin.tour.owner')</div>
+<div class="alert alert-light border">@include('admin.tour.owner')</div>
 @endif
-<div class="alert alert-info">Lưu thông tin tour, sau đó thêm đợt khởi hành với ngày đi, ngày về và số chỗ tối đa tại trang chỉnh sửa.</div>
 <style>
     .tour-form-sidebar {
         position: sticky;
@@ -104,7 +103,7 @@
 
     }
 </style>
-<div class="container-fluid admin-form-page">
+<div class="container-fluid admin-form-page tour-wizard">
     @php
         $adminUser = Auth::guard('admins')->user();
         $isAgencyForm = $isAgencyForm ?? false;
@@ -112,20 +111,21 @@
         $canCreateTourStaff = $adminUser && $adminUser->can(['full-quyen-quan-ly', 'quan-ly-nhan-su-tour']);
         $tourStatusValue = old('t_status', isset($tour->t_status) ? $tour->t_status : ($isAgencyForm ? \App\Models\Tour::STATUS_HIDDEN : \App\Models\Tour::STATUS_PENDING_REVIEW));
     @endphp
-    <form role="form" action="{{ $formAction ?? '' }}" method="post" enctype="multipart/form-data">
-        @csrf
-        <div class="row">
-            <div class="col-md-9">
-                <div class="card tour-program-card shadow-sm border-0 mb-4">
-                    <div class="card-header bg-white border-bottom pb-0">
-                        <h4 class="card-title font-weight-bold text-primary mb-3">Thông tin chương trình tour</h4>
-                    </div>
-                    <div class="card-body">
 
-                        <div class="form-group {{ $errors->first('t_title') ? 'has-error' : '' }} mb-4">
+<div class="wizard-intro"><span class="wizard-intro__icon"><i class="fas fa-route" aria-hidden="true"></i></span><div><h2>{{ isset($tour) && $tour->exists ? 'Hoàn thiện chương trình tour' : 'Tạo hành trình mới' }}</h2><p>Chăm chút từng chi tiết, sẵn sàng cho một chuyến đi đáng nhớ.</p></div></div>
+<form id="tour-wizard-form" role="form" action="{{ $formAction ?? '' }}" method="post" enctype="multipart/form-data">
+@csrf
+<div class="wizard-steps" role="tablist" aria-label="Các bước tạo tour">
+<button type="button" class="wizard-step" id="wizard-tab-0" role="tab" aria-controls="wizard-panel-0" aria-selected="true" tabindex="0" data-step="0"><span class="wizard-step__number">1</span><strong>Thông tin chung</strong></button>
+<button type="button" class="wizard-step" id="wizard-tab-1" role="tab" aria-controls="wizard-panel-1" aria-selected="false" tabindex="-1" data-step="1"><span class="wizard-step__number">2</span><strong>Nội dung & hình ảnh</strong></button>
+<button type="button" class="wizard-step" id="wizard-tab-2" role="tab" aria-controls="wizard-panel-2" aria-selected="false" tabindex="-1" data-step="2"><span class="wizard-step__number">3</span><strong>Giá & ưu đãi</strong></button>
+<button type="button" class="wizard-step" id="wizard-tab-3" role="tab" aria-controls="wizard-panel-3" aria-selected="false" tabindex="-1" data-step="3"><span class="wizard-step__number">4</span><strong>Kiểm tra & gửi duyệt</strong></button>
+</div>
+<div id="wizard-validation" class="wizard-validation" role="alert" hidden></div>
+<section class="wizard-panel" id="wizard-panel-0" role="tabpanel" aria-labelledby="wizard-tab-0" data-panel="0" tabindex="-1"><div class="card tour-program-card shadow-sm border-0 mb-4"><div class="card-header bg-white"><h3 class="card-title font-weight-bold">01 · Thông tin chương trình tour</h3></div><div class="card-body">                        <div class="form-group {{ $errors->first('t_title') ? 'has-error' : '' }} mb-4">
                             <label for="t_title" class="control-label font-weight-bold text-muted">Tên tour <sup class="text-danger">(*)</sup></label>
                             <div>
-                                <input type="text" class="form-control px-3 py-2" id="t_title" placeholder="VD: Tour Động Thiên Đường - Suối Nước Moọc..." name="t_title" value="{{ old('t_title',isset($tour) ? $tour->t_title : '') }}" style="border-radius: 5px;">
+                                <input type="text" class="form-control px-3 py-2" id="t_title" placeholder="VD: Tour Động Thiên Đường - Suối Nước Moọc..." name="t_title" required maxlength="191" value="{{ old('t_title',isset($tour) ? $tour->t_title : '') }}" style="border-radius: 5px;">
                                 @if($errors->has('t_title'))
                                     <span class="text-danger small mt-1 d-block"><i class="fas fa-exclamation-circle mr-1"></i>{{ $errors->first('t_title') }}</span>
                                 @endif
@@ -133,10 +133,10 @@
                         </div>
 
                         <div class="row mb-4">
-                            <div class="col-sm-12 col-md-4 mb-3 mb-md-0">
+                            <div class="col-sm-12 col-md-6 mb-3 mb-md-0">
                                 <div class="form-group mb-0">
-                                    <label class="control-label font-weight-bold text-muted">Địa điểm <sup class="text-danger">(*)</sup></label>
-                                    <select class="form-control custom-select px-3 py-2" name="t_location_id" style="border-radius: 5px;">
+                                    <label for="t_location_id" class="control-label font-weight-bold text-muted">Địa điểm <sup class="text-danger">(*)</sup></label>
+                                    <select class="form-control custom-select px-3 py-2" id="t_location_id" name="t_location_id" required style="border-radius: 5px;">
                                         <option value="">-- Chọn địa điểm --</option>
                                         @foreach($locations as $location)
                                             <option {{old('t_location_id', isset($tour->t_location_id ) ? $tour->t_location_id  : '') == $location->id ? 'selected="selected"' : ''}} value="{{$location->id}}">
@@ -149,10 +149,10 @@
                                     @endif
                                 </div>
                             </div>
-                            <div class="col-sm-12 col-md-4 mb-3 mb-md-0">
+                            <div class="col-sm-12 col-md-6 mb-3 mb-md-0">
                                 <div class="form-group mb-0">
-                                    <label class="control-label font-weight-bold text-muted">Loại tour</label>
-                                    <select class="form-control custom-select px-3 py-2" name="t_type" style="border-radius: 5px;">
+                                    <label for="t_type" class="control-label font-weight-bold text-muted">Loại tour</label>
+                                    <select class="form-control custom-select px-3 py-2" id="t_type" name="t_type" style="border-radius: 5px;">
                                         <option value="">-- Chọn loại tour --</option>
                                         @foreach(\App\Models\Tour::TOUR_TYPES as $key => $label)
                                             <option value="{{ $key }}" {{ old('t_type', isset($tour) ? $tour->t_type : '') === $key ? 'selected="selected"' : '' }}>
@@ -165,75 +165,12 @@
                                     @endif
                                 </div>
                             </div>
-                            <div class="col-sm-12 col-md-4">
-                                <div class="form-group mb-0">
-                                    <label class="control-label font-weight-bold text-muted">Trạng thái</label>
-                                    @if($isAgencyForm)
-                                        <select class="form-control custom-select px-3 py-2" name="t_status" style="border-radius: 5px;">
-                                            @if(isset($tour) && $tour->exists && in_array((int) $tour->t_status, [1, 2], true))
-                                                <option value="{{ $tour->t_status }}" @selected((string) $tourStatusValue === (string) $tour->t_status)>Giữ trạng thái hiện tại ({{ $tour->status_label }})</option>
-                                            @endif
-                                            <option value="3" @selected((string) $tourStatusValue === '3')>Lưu nháp / tạm ẩn</option>
-                                            <option value="4" @selected((string) $tourStatusValue === '4')>Gửi quản trị viên duyệt</option>
-                                        </select>
-                                        <small class="text-muted d-block mt-1">Tour chỉ hiển thị công khai sau khi được duyệt.</small>
-                                    @elseif($canPublishTour)
-                                        <select class="form-control custom-select px-3 py-2" name="t_status" style="border-radius: 5px;">
-                                            @foreach($status as $key => $statu)
-                                                <option {{ (string) $tourStatusValue === (string) $key ? 'selected="selected"' : '' }} value="{{$key}}">
-                                                    {{$statu}}
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                    @else
-                                        <input type="hidden" name="t_status" value="{{ \App\Models\Tour::STATUS_PENDING_REVIEW }}">
-                                        <div class="form-control px-3 py-2 bg-light text-muted" style="border-radius: 5px;">
-                                            Chờ duyệt
-                                        </div>
-                                        <small class="text-muted d-block mt-1">Tour cần được duyệt trước khi hiển thị công khai.</small>
-                                    @endif
-                                    @if($errors->has('t_status'))
-                                        <span class="text-danger small mt-1 d-block"><i class="fas fa-exclamation-circle mr-1"></i>{{ $errors->first('t_status') }}</span>
-                                    @endif
-
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row mb-4">
-                            <div class="col-sm-12 col-md-4 mb-3 mb-md-0">
-                                <div class="form-group mb-0">
-                                    <label class="control-label font-weight-bold text-muted">Giá người lớn (VNĐ) <sup class="text-danger">(*)</sup></label>
-                                    <input type="number" class="form-control px-3 py-2" placeholder="Giá..." name="t_price_adults" value="{{ old('t_price_adults',isset($tour) ? $tour->t_price_adults : '') }}" style="border-radius: 5px;">
-                                    @if($errors->has('t_price_adults'))
-                                        <span class="text-danger small mt-1 d-block"><i class="fas fa-exclamation-circle mr-1"></i>{{ $errors->first('t_price_adults') }}</span>
-                                    @endif
-                                </div>
-                            </div>
-                            <div class="col-sm-12 col-md-4 mb-3 mb-md-0">
-                                <div class="form-group mb-0">
-                                    <label class="control-label font-weight-bold text-muted">Giá trẻ em (VNĐ) <sup class="text-danger">(*)</sup></label>
-                                    <input type="number" class="form-control px-3 py-2" placeholder="Giá..." name="t_price_children" value="{{ old('t_price_children',isset($tour) ? $tour->t_price_children : '') }}" style="border-radius: 5px;">
-                                    @if($errors->has('t_price_children'))
-                                        <span class="text-danger small mt-1 d-block"><i class="fas fa-exclamation-circle mr-1"></i>{{ $errors->first('t_price_children') }}</span>
-                                    @endif
-                                </div>
-                            </div>
-                            <div class="col-sm-12 col-md-4">
-                                <div class="form-group mb-0">
-                                    <label class="control-label font-weight-bold text-muted">Khuyến mãi (%)</label>
-                                    <input type="number" max="100" class="form-control px-3 py-2" placeholder="0" name="t_sale" value="{{ old('t_sale',isset($tour) ? $tour->t_sale : '') }}" style="border-radius: 5px;">
-                                    @if($errors->has('t_sale'))
-                                        <span class="text-danger small mt-1 d-block"><i class="fas fa-exclamation-circle mr-1"></i>{{ $errors->first('t_sale') }}</span>
-                                    @endif
-                                </div>
-                            </div>
                         </div>
                         <div class="row mb-4">
                             <div class="col-sm-12 col-md-6 mb-3 mb-md-0">
                                 <div class="form-group mb-0">
-                                    <label class="control-label font-weight-bold text-muted">Phương tiện</label>
-                                    <input type="text" class="form-control px-3 py-2" placeholder="VD: Ô tô, Máy bay..." name="t_move_method" value="{{ old('t_move_method',isset($tour) ? $tour->t_move_method : '') }}" style="border-radius: 5px;">
+                                    <label for="t_move_method" class="control-label font-weight-bold text-muted">Phương tiện</label>
+                                    <input type="text" class="form-control px-3 py-2" placeholder="VD: Ô tô, Máy bay..." id="t_move_method" name="t_move_method" value="{{ old('t_move_method',isset($tour) ? $tour->t_move_method : '') }}" style="border-radius: 5px;">
                                     @if($errors->has('t_move_method'))
                                         <span class="text-danger small mt-1 d-block"><i class="fas fa-exclamation-circle mr-1"></i>{{ $errors->first('t_move_method') }}</span>
                                     @endif
@@ -241,8 +178,8 @@
                             </div>
                             <div class="col-sm-12 col-md-6">
                                 <div class="form-group mb-0">
-                                    <label class="control-label font-weight-bold text-muted">Điểm khởi hành</label>
-                                    <input type="text" class="form-control px-3 py-2" placeholder="VD: Hà Nội..." name="t_starting_gate" value="{{ old('t_starting_gate',isset($tour) ? $tour->t_starting_gate : '') }}" style="border-radius: 5px;">
+                                    <label for="t_starting_gate" class="control-label font-weight-bold text-muted">Điểm khởi hành</label>
+                                    <input type="text" class="form-control px-3 py-2" placeholder="VD: Hà Nội..." id="t_starting_gate" name="t_starting_gate" value="{{ old('t_starting_gate',isset($tour) ? $tour->t_starting_gate : '') }}" style="border-radius: 5px;">
                                     @if($errors->has('t_starting_gate'))
                                         <span class="text-danger small mt-1 d-block"><i class="fas fa-exclamation-circle mr-1"></i>{{ $errors->first('t_starting_gate') }}</span>
                                     @endif
@@ -270,7 +207,7 @@
                             <div class="col-sm-12 col-md-6 mb-3 mb-md-0">
                                 <div class="form-group {{ $errors->first('t_duration_days') ? 'has-error' : '' }} mb-0">
                                     <label for="t_duration_days" class="control-label font-weight-bold text-muted">Số ngày <sup class="text-danger">(*)</sup></label>
-                                    <input type="number" min="1" max="60" class="form-control px-3 py-2" id="t_duration_days" placeholder="VD: 3" name="t_duration_days" value="{{ $durationDaysValue }}" style="border-radius: 5px;">
+                                    <input type="number" min="1" max="60" class="form-control px-3 py-2" id="t_duration_days" placeholder="VD: 3" name="t_duration_days" required value="{{ $durationDaysValue }}" style="border-radius: 5px;">
                                     @if($errors->has('t_duration_days'))
                                         <span class="text-danger small mt-1 d-block"><i class="fas fa-exclamation-circle mr-1"></i>{{ $errors->first('t_duration_days') }}</span>
                                     @endif
@@ -279,7 +216,7 @@
                             <div class="col-sm-12 col-md-6">
                                 <div class="form-group {{ $errors->first('t_duration_nights') ? 'has-error' : '' }} mb-0">
                                     <label for="t_duration_nights" class="control-label font-weight-bold text-muted">Số đêm <sup class="text-danger">(*)</sup></label>
-                                    <input type="number" min="0" max="59" class="form-control px-3 py-2" id="t_duration_nights" placeholder="VD: 2" name="t_duration_nights" value="{{ $durationNightsValue }}" style="border-radius: 5px;">
+                                    <input type="number" min="0" max="59" class="form-control px-3 py-2" id="t_duration_nights" placeholder="VD: 2" name="t_duration_nights" required value="{{ $durationNightsValue }}" style="border-radius: 5px;">
                                     @if($errors->has('t_duration_nights'))
                                         <span class="text-danger small mt-1 d-block"><i class="fas fa-exclamation-circle mr-1"></i>{{ $errors->first('t_duration_nights') }}</span>
                                     @endif
@@ -288,7 +225,8 @@
 
                         </div>
 
-                        <div class="form-group {{ $errors->first('t_content') ? 'has-error' : '' }} mb-4">
+</div></div></section>
+<section class="wizard-panel" id="wizard-panel-1" role="tabpanel" aria-labelledby="wizard-tab-1" data-panel="1" tabindex="-1"><div class="card tour-program-card shadow-sm border-0 mb-4"><div class="card-header bg-white"><h3 class="card-title font-weight-bold">02 · Nội dung chương trình</h3></div><div class="card-body">                        <div class="form-group {{ $errors->first('t_content') ? 'has-error' : '' }} mb-4">
                             <label for="t_content" class="control-label font-weight-bold text-muted">Nội dung tour</label>
                             <div>
                                 <textarea name="t_content" id="t_content" cols="30" rows="10" class="form-control" style="height: 225px;">{{ old('t_content', isset($tour) ? $tour->t_content : '') }}</textarea>
@@ -640,29 +578,7 @@
                                 @endif
                             </div>
                         </div>
-                        @endunless
-                    </div>
-                </div>
-            </div>
-            
-            <div class="col-md-3 tour-form-sidebar admin-sticky-sidebar">
-                <div class="card shadow-sm border-0 mb-4">
-                    <div class="card-header bg-white border-bottom pb-0">
-                        <h5 class="card-title font-weight-bold text-dark mb-3"><i class="fas fa-cog text-muted mr-1"></i> Hành động</h5>
-                    </div>
-                    <div class="card-body">
-                        <div class="d-flex flex-column gap-2" style="gap: 10px;">
-                            <button type="submit" name="submit" value="{{ isset($tour) && $tour->exists ? 'update' : 'create' }}" class="btn btn-primary w-100 py-2 font-weight-bold rounded">
-                                <i class="fas fa-save mr-1"></i> Lưu dữ liệu
-                            </button>
-                            <button type="reset" name="reset" value="reset" class="btn btn-outline-secondary w-100 py-2 rounded mt-2">
-                                <i class="fas fa-undo mr-1"></i> Hủy thay đổi
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="card shadow-sm border-0 mb-4">
+                        @endunless<div class="wizard-media-grid tour-form-sidebar position-static">                <div class="card shadow-sm border-0 mb-4">
                     <div class="card-header bg-white border-bottom pb-0">
                         <h5 class="card-title font-weight-bold text-dark mb-3"><i class="fas fa-image text-muted mr-1"></i> Ảnh đại diện</h5>
                     </div>
@@ -670,14 +586,14 @@
                         <div class="form-group mb-0">
                             <div class="input-group mb-3">
                                 <div class="custom-file text-left">
-                                    <input type="file" class="custom-file-input" id="customFile" name="images">
+                                    <input type="file" class="custom-file-input" id="customFile" name="images" accept="image/jpeg,image/png,image/webp">
                                     <label class="custom-file-label" for="customFile">Chọn tệp...</label>
                                 </div>
                             </div>
                             @if($errors->has('images'))
                                 <span class="text-danger small mb-2 d-block text-left"><i class="fas fa-exclamation-circle mr-1"></i>{{ $errors->first('images') }}</span>
                             @endif
-                            
+
                             <div class="mt-3 p-2 border rounded bg-light" style="min-height: 160px; display: flex; align-items: center; justify-content: center;">
                                 @if(isset($tour) && !empty($tour->t_image))
                                     <img src="{{ asset(pare_url_file($tour->t_image)) }}" alt="Image" class="img-fluid rounded shadow-sm" id="image_render" style="max-height: 150px; object-fit: cover;">
@@ -688,7 +604,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="card shadow-sm border-0 mb-4">
                     <div class="card-header bg-white border-bottom pb-0">
                         <h5 class="card-title font-weight-bold text-dark mb-3"><i class="fas fa-images text-muted mr-1"></i> Album ảnh</h5>
@@ -737,10 +653,79 @@
                         <div id="new-album-preview" class="mt-3" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap:10px;"></div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </form>
+</div></div></div></section>
+<section class="wizard-panel" id="wizard-panel-2" role="tabpanel" aria-labelledby="wizard-tab-2" data-panel="2" tabindex="-1"><div class="card tour-program-card shadow-sm border-0 mb-4"><div class="card-header bg-white"><h3 class="card-title font-weight-bold">03 · Giá & ưu đãi</h3></div><div class="card-body"><p class="text-muted">Giá tham khảo của chương trình. Bạn có thể đặt giá riêng cho từng đợt khởi hành sau khi lưu tour.</p>                        <div class="row mb-4">
+                            <div class="col-sm-12 col-md-4 mb-3 mb-md-0">
+                                <div class="form-group mb-0">
+                                    <label for="t_price_adults" class="control-label font-weight-bold text-muted">Giá người lớn (VNĐ) <sup class="text-danger">(*)</sup></label>
+                                    <input type="number" class="form-control px-3 py-2" placeholder="Giá..." id="t_price_adults" name="t_price_adults" required min="0" max="2000000000" value="{{ old('t_price_adults',isset($tour) ? $tour->t_price_adults : '') }}" style="border-radius: 5px;">
+                                    @if($errors->has('t_price_adults'))
+                                        <span class="text-danger small mt-1 d-block"><i class="fas fa-exclamation-circle mr-1"></i>{{ $errors->first('t_price_adults') }}</span>
+                                    @endif
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-4 mb-3 mb-md-0">
+                                <div class="form-group mb-0">
+                                    <label for="t_price_children" class="control-label font-weight-bold text-muted">Giá trẻ em (VNĐ) <sup class="text-danger">(*)</sup></label>
+                                    <input type="number" class="form-control px-3 py-2" placeholder="Giá..." id="t_price_children" name="t_price_children" required min="0" max="2000000000" value="{{ old('t_price_children',isset($tour) ? $tour->t_price_children : '') }}" style="border-radius: 5px;">
+                                    @if($errors->has('t_price_children'))
+                                        <span class="text-danger small mt-1 d-block"><i class="fas fa-exclamation-circle mr-1"></i>{{ $errors->first('t_price_children') }}</span>
+                                    @endif
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-4">
+                                <div class="form-group mb-0">
+                                    <label for="t_sale" class="control-label font-weight-bold text-muted">Khuyến mãi (%)</label>
+                                    <input type="number" max="100" class="form-control px-3 py-2" placeholder="0" id="t_sale" name="t_sale" min="0" value="{{ old('t_sale',isset($tour) ? $tour->t_sale : '') }}" style="border-radius: 5px;">
+                                    @if($errors->has('t_sale'))
+                                        <span class="text-danger small mt-1 d-block"><i class="fas fa-exclamation-circle mr-1"></i>{{ $errors->first('t_sale') }}</span>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+</div></div></section>
+<section class="wizard-panel" id="wizard-panel-3" role="tabpanel" aria-labelledby="wizard-tab-3" data-panel="3" tabindex="-1"><div class="card tour-program-card shadow-sm border-0 mb-4"><div class="card-header bg-white"><h3 class="card-title font-weight-bold">04 · Kiểm tra & gửi duyệt</h3></div><div class="card-body"><p class="text-muted mb-4">Kiểm tra thông tin trước khi lưu. Các thay đổi chỉ được lưu sau khi bạn xác nhận ở bước này.</p>
+<dl class="wizard-review" id="wizard-review" aria-live="polite"></dl>
+<div class="row mt-4">                            <div class="col-sm-12 col-md-4">
+                                <div class="form-group mb-0">
+                                    <label for="t_status" class="control-label font-weight-bold text-muted">Trạng thái</label>
+                                    @if($isAgencyForm)
+                                        <select class="form-control custom-select px-3 py-2" id="t_status" name="t_status" style="border-radius: 5px;">
+                                            @if(isset($tour) && $tour->exists && in_array((int) $tour->t_status, [1, 2], true))
+                                                <option value="{{ $tour->t_status }}" @selected((string) $tourStatusValue === (string) $tour->t_status)>Giữ trạng thái hiện tại ({{ $tour->status_label }})</option>
+                                            @endif
+                                            <option value="3" @selected((string) $tourStatusValue === '3')>Lưu nháp / tạm ẩn</option>
+                                            <option value="4" @selected((string) $tourStatusValue === '4')>Gửi quản trị viên duyệt</option>
+                                        </select>
+                                        <small class="text-muted d-block mt-1">Tour chỉ hiển thị công khai sau khi được duyệt.</small>
+                                    @elseif($canPublishTour)
+                                        <select class="form-control custom-select px-3 py-2" id="t_status" name="t_status" style="border-radius: 5px;">
+                                            @foreach($status as $key => $statu)
+                                                <option {{ (string) $tourStatusValue === (string) $key ? 'selected="selected"' : '' }} value="{{$key}}">
+                                                    {{$statu}}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    @else
+                                        <input type="hidden" id="t_status" name="t_status" value="{{ \App\Models\Tour::STATUS_PENDING_REVIEW }}">
+                                        <div class="form-control px-3 py-2 bg-light text-muted" style="border-radius: 5px;">
+                                            Chờ duyệt
+                                        </div>
+                                        <small class="text-muted d-block mt-1">Tour cần được duyệt trước khi hiển thị công khai.</small>
+                                    @endif
+                                    @if($errors->has('t_status'))
+                                        <span class="text-danger small mt-1 d-block"><i class="fas fa-exclamation-circle mr-1"></i>{{ $errors->first('t_status') }}</span>
+                                    @endif
 
+                                </div>
+                            </div>
+</div>
+<div class="invitation-notice mt-4 mb-0"><i class="fas fa-calendar-check" aria-hidden="true"></i><div><strong>Tiếp theo: thiết lập đợt khởi hành</strong><p>Sau khi lưu tour, thêm ngày đi, ngày về, giá và số chỗ cho từng đợt. Khách chỉ đặt được đợt còn hạn đăng ký và còn chỗ.</p></div></div></div></div></section>
+
+<div class="wizard-footer"><button type="button" class="btn btn-outline-secondary" id="wizard-back"><i class="fas fa-arrow-left mr-1" aria-hidden="true"></i> Quay lại</button><span class="wizard-footer__meta" id="wizard-position" aria-live="polite">Bước 1 / 4</span><button type="button" class="btn btn-primary" id="wizard-next">Tiếp tục <i class="fas fa-arrow-right ml-1" aria-hidden="true"></i></button><button type="submit" class="btn btn-primary" id="wizard-submit">{{ $canPublishTour ? 'Xác nhận & lưu tour' : 'Gửi duyệt' }}</button></div>
+<noscript><p class="alert alert-info">Bạn có thể điền toàn bộ thông tin và lưu tour bên dưới.</p><button type="submit" class="btn btn-primary">Lưu tour</button></noscript>
+</form>
+<script src="{{ asset('admin/dist/js/tour-wizard.js') }}?v={{ filemtime(public_path('admin/dist/js/tour-wizard.js')) }}" defer></script>
     <script>
         function makeActivityRow() {
             var wrapper = document.createElement('div');
@@ -871,12 +856,12 @@
             if (!files.length) {
                 return;
             }
-            
+
             // Update label
             var fileName = files.length > 1 ? files.length + " tệp được chọn" : files[0].name;
             var nextSibling = e.target.nextElementSibling;
             nextSibling.innerText = fileName;
-            
+
             for (var i = 0; i < files.length; i++) {
                 var reader = new FileReader();
                 reader.onload = (function(file) {
@@ -894,7 +879,7 @@
                 reader.readAsDataURL(files[i]);
             }
         });
-        
+
         // Update main image input label
         document.addEventListener('DOMContentLoaded', function() {
             const fileInput = document.getElementById('customFile');

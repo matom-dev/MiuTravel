@@ -65,10 +65,12 @@ class RegisterController extends Controller
             $user->save();
             Auth::guard('users')->loginUsingId($user->id, true);
             \DB::commit();
-            return redirect()->route('page.home');
+            $request->session()->regenerate();
+
+            return redirect()->intended(route('page.home'));
         } catch (\Exception $exception) {
             \DB::rollBack();
-            return redirect()->back()->with('error', 'Đã xảy ra lỗi không thể đăng ký tài khoản');
+            return redirect()->back()->with('error', __('Đã xảy ra lỗi không thể đăng ký tài khoản'));
         }
     }
 }

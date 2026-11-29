@@ -1,6 +1,21 @@
 <?php
 use Carbon\Carbon;
 
+function public_content(?string $text): ?string
+{
+    return $text === null ? null : app(\App\Services\PublicContentTranslator::class)->text($text);
+}
+
+function localized_duration(\App\Models\Tour $tour): string
+{
+    if (app()->getLocale() === 'vi') return $tour->duration_text;
+    $days = $tour->effective_duration_days;
+    $nights = $tour->effective_duration_nights;
+    if ($nights < 1) return $days === 1 ? __('1 ngày') : __(':days ngày', ['days' => $days]);
+
+    return __(':days ngày :nights đêm', ['days' => $days, 'nights' => $nights]);
+}
+
 function randString($length)
 {
     $chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
@@ -20,7 +35,7 @@ function randString($length)
  */
 function customDate($startDate, $endDate){
 
-    Carbon::setLocale('vn'); // hiển thị ngôn ngữ tiếng việt.
+    Carbon::setLocale(app()->getLocale());
     $fromDate = Carbon::parse($startDate);
     $toDate = Carbon::parse($endDate);
 
@@ -146,18 +161,14 @@ if (!function_exists('pare_url_file')) {
  * @return     string lenght $num
  */
 function the_excerpt($text ,$num){
+    $text = (string) $text;
+    if (mb_strlen($text, 'UTF-8') <= $num) return $text;
 
-    if(strlen($text)> $num){
+    $cut = mb_substr($text, 0, $num, 'UTF-8');
+    $space = mb_strrpos($cut, ' ', 0, 'UTF-8');
+    if ($space !== false && $space >= $num * 0.6) $cut = mb_substr($cut, 0, $space, 'UTF-8');
 
-        $cutstring = substr($text,0,$num);
-        $word = substr($text,0,strrpos($cutstring,' '));
-        return $word. ' ...';
-
-    }
-    else{
-        return $text;
-    }
-
+    return rtrim($cut).' ...';
 }
 
 if (!function_exists('article_url')) {

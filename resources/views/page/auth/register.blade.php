@@ -1,5 +1,5 @@
 @extends('page.layouts.page')
-@section('title', 'Đăng ký tài khoản | Miu Travel')
+@section('title', __('Đăng ký tài khoản | Miu Travel'))
 @section('style')
 <style>
     /* ═══════════════════════════════════════════════
@@ -555,11 +555,11 @@
             style="min-height:200px;padding-bottom:30px;">
             <div class="col-md-9 ftco-animate pb-5 text-left">
                 <p class="breadcrumbs">
-                    <span class="mr-2"><a href="{{ route('page.home') }}">Trang chủ <i
+                    <span class="mr-2"><a href="{{ route('page.home') }}">{{ __('Trang chủ') }} <i
                                 class="fa fa-chevron-right"></i></a></span>
-                    <span>Đăng ký <i class="fa fa-chevron-right"></i></span>
+                    <span>{{ __('Đăng ký') }} <i class="fa fa-chevron-right"></i></span>
                 </p>
-                <h1 class="mb-0 bread">Tạo tài khoản</h1>
+                <h1 class="mb-0 bread">{{ __('Tạo tài khoản') }}</h1>
             </div>
         </div>
     </div>
@@ -575,43 +575,43 @@
                     <div class="rb-logo-ic"><i class="fa fa-paper-plane"></i></div>
                     <div class="rb-logo-tx">
                         Miu Travel
-                        <small>Du Lịch Việt Nam</small>
+                        <small>{{ __('Du Lịch Việt Nam') }}</small>
                     </div>
                 </div>
 
                 <div class="rb-steps">
                     <div class="rb-step on">
                         <div class="rb-step-n">1</div>
-                        Thông tin
+                        {{ __('Thông tin') }}
                     </div>
                     <div class="rb-line"></div>
                     <div class="rb-step">
                         <div class="rb-step-n">2</div>
-                        Bảo mật
+                        {{ __('Bảo mật') }}
                     </div>
                     <div class="rb-line"></div>
                     <div class="rb-step">
                         <div class="rb-step-n">3</div>
-                        Hoàn tất
+                        {{ __('Hoàn tất') }}
                     </div>
                 </div>
 
                 <div class="rb-tag">
-                    Tạo tài khoản miễn phí &amp; khám phá<br>hàng nghìn tour hấp dẫn.
+                    {{ __('Tạo tài khoản miễn phí &amp; khám phá') }}<br>{{ __('hàng nghìn tour hấp dẫn.') }}
                 </div>
             </div>
 
             {{-- FORM BODY --}}
             <div class="reg-body">
                 <div class="rg-head">
-                    <h3>Tạo tài khoản mới ✨</h3>
-                    <p>Điền thông tin bên dưới — chỉ mất khoảng 1 phút!</p>
+                    <h3>{{ __('Tạo tài khoản mới ✨') }}</h3>
+                    <p>{{ __('Điền thông tin bên dưới — chỉ mất khoảng 1 phút!') }}</p>
                 </div>
 
                 @if ($errors->any())
                     <div class="rg-alert rg-alert-err">
                         <i class="fa fa-exclamation-circle"></i>
-                        {{ $errors->first() }}
+                        {{ __($errors->first()) }}
                     </div>
                 @endif
 
@@ -620,36 +620,36 @@
 
                     {{-- Thông tin cá nhân --}}
                     <div class="rg-sec">
-                        <i class="fa fa-user"></i> Thông tin cá nhân
+                        <i class="fa fa-user"></i> {{ __('Thông tin cá nhân') }}
                     </div>
 
                     <div class="row">
                         <div class="col-md-6">
                             <div class="rg-group">
-                                <label for="rg-name">Họ và tên <sup>*</sup></label>
+                                <label for="rg-name">{{ __('Họ và tên') }} <sup>*</sup></label>
                                 <div class="rg-field">
                                     <i class="fa fa-user rg-ico"></i>
-                                    <input type="text" id="rg-name" name="name" placeholder="Ví dụ: Nguyễn Văn A"
+                                    <input type="text" id="rg-name" name="name" placeholder="{{ __('Ví dụ: Nguyễn Văn A') }}"
                                         value="{{ old('name') }}" autocomplete="name"
                                         class="{{ $errors->has('name') ? 'err' : '' }}">
                                 </div>
                                 @if ($errors->first('name'))
-                                    <div class="rg-err"><i class="fa fa-times-circle"></i> {{ $errors->first('name') }}
+                                    <div class="rg-err"><i class="fa fa-times-circle"></i> {{ __($errors->first('name')) }}
                                     </div>
                                 @endif
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="rg-group">
-                                <label for="rg-phone">Số điện thoại <sup>*</sup></label>
+                                <label for="rg-phone">{{ __('Số điện thoại') }} <sup>*</sup></label>
                                 <div class="rg-field">
                                     <i class="fa fa-phone rg-ico"></i>
-                                    <input type="tel" id="rg-phone" name="phone" placeholder="Ví dụ: 0123 456 789"
+                                    <input type="tel" id="rg-phone" name="phone" placeholder="{{ __('Ví dụ: 0123 456 789') }}"
                                         value="{{ old('phone') }}" autocomplete="tel"
                                         class="{{ $errors->has('phone') ? 'err' : '' }}">
                                 </div>
                                 @if ($errors->first('phone'))
-                                    <div class="rg-err"><i class="fa fa-times-circle"></i> {{ $errors->first('phone') }}
+                                    <div class="rg-err"><i class="fa fa-times-circle"></i> {{ __($errors->first('phone')) }}
                                     </div>
                                 @endif
                             </div>
@@ -660,27 +660,27 @@
                                 <div class="rg-field">
                                     <i class="fa fa-envelope rg-ico"></i>
                                     <input type="email" id="rg-email" name="email"
-                                        placeholder="Ví dụ: nguyenvana@gmail.com" value="{{ old('email') }}"
+                                        placeholder="{{ __('Ví dụ: nguyenvana@gmail.com') }}" value="{{ old('email') }}"
                                         autocomplete="email" class="{{ $errors->has('email') ? 'err' : '' }}">
                                 </div>
                                 @if ($errors->first('email'))
-                                    <div class="rg-err"><i class="fa fa-times-circle"></i> {{ $errors->first('email') }}
+                                    <div class="rg-err"><i class="fa fa-times-circle"></i> {{ __($errors->first('email')) }}
                                     </div>
                                 @endif
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="rg-group">
-                                <label for="rg-address">Địa chỉ <sup>*</sup></label>
+                                <label for="rg-address">{{ __('Địa chỉ') }} <sup>*</sup></label>
                                 <div class="rg-field">
                                     <i class="fa fa-map-marker rg-ico"></i>
                                     <input type="text" id="rg-address" name="address"
-                                        placeholder="Ví dụ: 566 Núi Thành, Hòa Cường, Đà Nẵng"
+                                        placeholder="{{ __('Ví dụ: 566 Núi Thành, Hòa Cường, Đà Nẵng') }}"
                                         value="{{ old('address') }}" autocomplete="street-address"
                                         class="{{ $errors->has('address') ? 'err' : '' }}">
                                 </div>
                                 @if ($errors->first('address'))
-                                    <div class="rg-err"><i class="fa fa-times-circle"></i> {{ $errors->first('address') }}
+                                    <div class="rg-err"><i class="fa fa-times-circle"></i> {{ __($errors->first('address')) }}
                                     </div>
                                 @endif
                             </div>
@@ -689,16 +689,16 @@
 
                     {{-- Bảo mật --}}
                     <div class="rg-sec">
-                        <i class="fa fa-lock"></i> Bảo mật tài khoản
+                        <i class="fa fa-lock"></i> {{ __('Bảo mật tài khoản') }}
                     </div>
 
                     <div class="row">
                         <div class="col-md-6">
                             <div class="rg-group">
-                                <label for="rg-pwd">Mật khẩu <sup>*</sup></label>
+                                <label for="rg-pwd">{{ __('Mật khẩu') }} <sup>*</sup></label>
                                 <div class="rg-field">
                                     <i class="fa fa-lock rg-ico"></i>
-                                    <input type="password" id="rg-pwd" name="password" placeholder="Tối thiểu 6 ký tự"
+                                    <input type="password" id="rg-pwd" name="password" placeholder="{{ __('Tối thiểu 6 ký tự') }}"
                                         autocomplete="new-password" oninput="checkStr(this.value)"
                                         class="{{ $errors->has('password') ? 'err' : '' }}">
                                     <button type="button" class="rg-eye" onclick="toggleP('rg-pwd',this)" tabindex="-1">
@@ -713,18 +713,18 @@
                                     <div class="pwd-str-lbl" id="psLbl"></div>
                                 </div>
                                 @if ($errors->first('password'))
-                                    <div class="rg-err"><i class="fa fa-times-circle"></i> {{ $errors->first('password') }}
+                                    <div class="rg-err"><i class="fa fa-times-circle"></i> {{ __($errors->first('password')) }}
                                     </div>
                                 @endif
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="rg-group">
-                                <label for="rg-rpwd">Xác nhận mật khẩu <sup>*</sup></label>
+                                <label for="rg-rpwd">{{ __('Xác nhận mật khẩu') }} <sup>*</sup></label>
                                 <div class="rg-field">
                                     <i class="fa fa-lock rg-ico"></i>
                                     <input type="password" id="rg-rpwd" name="r_password"
-                                        placeholder="Nhập lại mật khẩu" autocomplete="new-password"
+                                        placeholder="{{ __('Nhập lại mật khẩu') }}" autocomplete="new-password"
                                         class="{{ $errors->has('r_password') ? 'err' : '' }}">
                                     <button type="button" class="rg-eye" onclick="toggleP('rg-rpwd',this)"
                                         tabindex="-1">
@@ -733,7 +733,7 @@
                                 </div>
                                 @if ($errors->first('r_password'))
                                     <div class="rg-err"><i class="fa fa-times-circle"></i>
-                                        {{ $errors->first('r_password') }}
+                                        {{ __($errors->first('r_password')) }}
                                     </div>
                                 @endif
                             </div>
@@ -744,19 +744,19 @@
                     <div class="rg-terms">
                         <input type="checkbox" id="rg-terms" required>
                         <label for="rg-terms">
-                            Tôi đã đọc và đồng ý với
-                            <a href="#">Điều khoản dịch vụ</a> và
-                            <a href="#">Chính sách bảo mật</a> của Miu Travel
+                            {{ __('Tôi đã đọc và đồng ý với') }}
+                            <a href="#">{{ __('Điều khoản dịch vụ') }}</a> {{ __('và') }}
+                            <a href="#">{{ __('Chính sách bảo mật') }}</a> {{ __('của Miu Travel') }}
                         </label>
                     </div>
 
                     <div class="rg-actions">
                         <button type="submit" class="rg-submit" id="rgBtn">
-                            <i class="fa fa-user-plus"></i> Tạo tài khoản
+                            <i class="fa fa-user-plus"></i> {{ __('Tạo tài khoản') }}
                         </button>
                         <div class="rg-switch">
-                            Đã có tài khoản?
-                            <a href="{{ route('page.user.account') }}">Đăng nhập ngay →</a>
+                            {{ __('Đã có tài khoản?') }}
+                            <a href="{{ route('page.user.account') }}">{{ __('Đăng nhập ngay →') }}</a>
                         </div>
                     </div>
 
@@ -790,7 +790,7 @@
         if (/[A-Z]/.test(v) && /[0-9]/.test(v)) sc++;
         if (/[^A-Za-z0-9]/.test(v)) sc++;
         const cl = ['#f87171', '#fb923c', '#facc15', '#4ade80'];
-        const tx = ['Rất yếu', 'Yếu', 'Trung bình', 'Mạnh 💪'];
+        const tx = {{ \Illuminate\Support\Js::from([__('Rất yếu'), __('Yếu'), __('Trung bình'), __('Mạnh 💪')]) }};
         ss.forEach((s, i) => s.style.background = i < sc ? cl[sc - 1] : '#ebe8e5');
         lb.textContent = tx[sc - 1] || '';
         lb.style.color = cl[sc - 1] || '#b0aaa4';

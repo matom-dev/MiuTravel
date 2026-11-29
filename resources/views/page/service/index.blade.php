@@ -1,5 +1,5 @@
 @extends('page.layouts.page')
-@section('title', 'Dịch vụ du lịch | Miu Travel')
+@section('title', __('Dịch vụ du lịch | Miu Travel'))
 @section('style')
 <style>
 .service-page {
@@ -605,10 +605,10 @@
     <section class="service-banner miu-page-banner">
         <div class="container">
             <p class="breadcrumbs">
-                <span class="mr-2"><a href="{{ route('page.home') }}">Trang chủ <i class="fa fa-chevron-right"></i></a></span>
-                <span>Dịch vụ</span>
+                <span class="mr-2"><a href="{{ route('page.home') }}">{{ __('Trang chủ') }} <i class="fa fa-chevron-right"></i></a></span>
+                <span>{{ __('Dịch vụ') }}</span>
             </p>
-            <h1 class="miu-page-banner-title">Dịch vụ Miu Travel</h1>
+            <h1 class="miu-page-banner-title">{{ __('Dịch vụ Miu Travel') }}</h1>
         </div>
     </section>
 
@@ -616,53 +616,50 @@
         <div class="service-wrap">
             <div class="service-hero-grid">
                 <div>
-                    <span class="service-kicker"><i class="fa fa-compass"></i> Chọn lịch khởi hành phù hợp</span>
-                    <h1 class="service-title">Từ chọn tour đến chuẩn bị chuyến đi, mọi thứ rõ ràng hơn.</h1>
+                    <span class="service-kicker"><i class="fa fa-compass"></i> {{ __('Chọn lịch khởi hành phù hợp') }}</span>
+                    <h1 class="service-title">{{ __('Từ chọn tour đến chuẩn bị chuyến đi, mọi thứ rõ ràng hơn.') }}</h1>
                     <p class="service-lead">
-                        Miu Travel tập trung vào mô hình tour khởi hành cố định: khách chọn chương trình phù hợp và đợt khởi hành còn chỗ,
-                        xem ngày đi, ngày về, giá và hạn đăng ký đã công bố
-                        trước khi chốt booking.
+                        {{ __('Miu Travel tập trung vào mô hình tour khởi hành cố định: khách chọn chương trình phù hợp và đợt khởi hành còn chỗ, xem ngày đi, ngày về, giá và hạn đăng ký đã công bố trước khi chốt booking.') }}
                     </p>
                     <div class="service-actions">
                         <a href="{{ route('tour') }}" class="service-btn service-btn-primary">
-                            <i class="fa fa-map-signs"></i> Chọn tour
+                            <i class="fa fa-map-signs"></i> {{ __('Chọn tour') }}
                         </a>
                         <a href="{{ route('about.us') }}#lien-he" class="service-btn service-btn-outline">
-                            <i class="fa fa-phone"></i> Tư vấn lịch trình
+                            <i class="fa fa-phone"></i> {{ __('Tư vấn lịch trình') }}
                         </a>
                     </div>
                     <div class="service-hero-points">
                         <div class="service-point">
-                            <strong>Tự chọn</strong>
-                            <span>Đợt khởi hành đã mở bán.</span>
+                            <strong>{{ __('Tự chọn') }}</strong>
+                            <span>{{ __('Đợt khởi hành đã mở bán.') }}</span>
                         </div>
                         <div class="service-point">
-                            <strong>Cố định</strong>
-                            <span>Ngày đi và ngày về theo từng đợt.</span>
+                            <strong>{{ __('Cố định') }}</strong>
+                            <span>{{ __('Ngày đi và ngày về theo từng đợt.') }}</span>
                         </div>
                         <div class="service-point">
-                            <strong>Xác nhận</strong>
-                            <span>Miu Travel liên hệ trước khi chốt booking.</span>
+                            <strong>{{ __('Xác nhận') }}</strong>
+                            <span>{{ __('Miu Travel liên hệ trước khi chốt booking.') }}</span>
                         </div>
                     </div>
                 </div>
                 <div class="service-hero-card">
                     <div class="service-hero-photo"></div>
-                    <div class="service-hero-badge"><i class="fa fa-calendar-check-o"></i> Tour khởi hành cố định</div>
+                    <div class="service-hero-badge"><i class="fa fa-calendar-check-o"></i> {{ __('Tour khởi hành cố định') }}</div>
                     <div class="service-hero-body">
-                        <h2>Tour có ngày đi, ngày về và số chỗ rõ ràng</h2>
+                        <h2>{{ __('Tour có ngày đi, ngày về và số chỗ rõ ràng') }}</h2>
                         <p>
-                            Ví dụ tour 3 ngày 2 đêm: bạn chọn đợt khởi hành đã công bố, xem số chỗ và ngày về. Miu
-                            Travel liên hệ xác nhận lại trước khi hoàn tất booking.
+                            {{ __('Ví dụ tour 3 ngày 2 đêm: bạn chọn đợt khởi hành đã công bố, xem số chỗ và ngày về. Miu Travel liên hệ xác nhận lại trước khi hoàn tất booking.') }}
                         </p>
                         <div class="hero-mini-grid">
                             <div class="hero-mini">
-                                <strong>3 ngày 2 đêm</strong>
-                                <span>Thời gian chương trình tour</span>
+                                <strong>{{ __('3 ngày 2 đêm') }}</strong>
+                                <span>{{ __('Thời gian chương trình tour') }}</span>
                             </div>
                             <div class="hero-mini">
-                                <strong>Ngày về</strong>
-                                <span>Hiển thị ngay khi đặt tour</span>
+                                <strong>{{ __('Ngày về') }}</strong>
+                                <span>{{ __('Hiển thị ngay khi đặt tour') }}</span>
                             </div>
                         </div>
                     </div>
@@ -675,11 +672,10 @@
         <div class="service-wrap">
             <div class="service-section-head">
                 <div>
-                    <span class="service-kicker"><i class="fa fa-briefcase"></i> Nhóm dịch vụ chính</span>
-                    <h2 class="service-section-title">Một hệ sinh thái cho chuyến đi du lịch</h2>
+                    <span class="service-kicker"><i class="fa fa-briefcase"></i> {{ __('Nhóm dịch vụ chính') }}</span>
+                    <h2 class="service-section-title">{{ __('Một hệ sinh thái cho chuyến đi du lịch') }}</h2>
                     <p class="service-section-text">
-                        Trang dịch vụ được chia theo đúng nhu cầu của khách: chọn tour, chọn nơi ở, chọn phương tiện và
-                        tham khảo kinh nghiệm/hoạt động trước chuyến đi.
+                        {{ __('Trang dịch vụ được chia theo đúng nhu cầu của khách: chọn tour, chọn nơi ở, chọn phương tiện và tham khảo kinh nghiệm/hoạt động trước chuyến đi.') }}
                     </p>
                 </div>
             </div>
@@ -687,46 +683,46 @@
             <div class="service-grid">
                 <a href="{{ route('tour') }}" class="service-card service-card--tour">
                     <div class="service-card-photo" style="background-image:url({{ asset('page/images/services-1.jpg') }});">
-                        <span>Tour khởi hành cố định</span>
+                        <span>{{ __('Tour khởi hành cố định') }}</span>
                     </div>
                     <div class="service-card-body">
                         <span class="service-card-icon"><i class="fa fa-map-signs"></i></span>
-                        <h3>Tour khởi hành cố định</h3>
-                        <p>Chọn hành trình, thời gian tour và đợt khởi hành cố định. Ngày đi, ngày về và số chỗ hiển thị khi đặt.</p>
-                        <span>Xem chi tiết <i class="fa fa-angle-right"></i></span>
+                        <h3>{{ __('Tour khởi hành cố định') }}</h3>
+                        <p>{{ __('Chọn hành trình, thời gian tour và đợt khởi hành cố định. Ngày đi, ngày về và số chỗ hiển thị khi đặt.') }}</p>
+                        <span>{{ __('Xem chi tiết') }} <i class="fa fa-angle-right"></i></span>
                     </div>
                 </a>
                 <a href="{{ route('hotel') }}" class="service-card service-card--hotel">
                     <div class="service-card-photo" style="background-image:url({{ asset('page/images/services-2.jpg') }});">
-                        <span>Lưu trú phù hợp</span>
+                        <span>{{ __('Lưu trú phù hợp') }}</span>
                     </div>
                     <div class="service-card-body">
                         <span class="service-card-icon"><i class="fa fa-building"></i></span>
-                        <h3>Khách sạn</h3>
-                        <p>Tham khảo nơi lưu trú theo điểm đến và liên hệ trực tiếp khách sạn để xác nhận phòng.</p>
-                        <span>Xem chi tiết <i class="fa fa-angle-right"></i></span>
+                        <h3>{{ __('Khách sạn') }}</h3>
+                        <p>{{ __('Tham khảo nơi lưu trú theo điểm đến và liên hệ trực tiếp khách sạn để xác nhận phòng.') }}</p>
+                        <span>{{ __('Xem chi tiết') }} <i class="fa fa-angle-right"></i></span>
                     </div>
                 </a>
                 <a href="{{ route('car.rental') }}" class="service-card service-card--car">
                     <div class="service-card-photo" style="background-image:url({{ asset('page/images/services-3.jpg') }});">
-                        <span>Di chuyển chủ động</span>
+                        <span>{{ __('Di chuyển chủ động') }}</span>
                     </div>
                     <div class="service-card-body">
                         <span class="service-card-icon"><i class="fa fa-car"></i></span>
-                        <h3>Thuê xe</h3>
-                        <p>Chọn xe theo số chỗ, cung đường, thời gian sử dụng và điểm đón phù hợp với lịch trình.</p>
-                        <span>Xem chi tiết <i class="fa fa-angle-right"></i></span>
+                        <h3>{{ __('Thuê xe') }}</h3>
+                        <p>{{ __('Chọn xe theo số chỗ, cung đường, thời gian sử dụng và điểm đón phù hợp với lịch trình.') }}</p>
+                        <span>{{ __('Xem chi tiết') }} <i class="fa fa-angle-right"></i></span>
                     </div>
                 </a>
                 <a href="{{ route('articles.category', 'kinh-nghiem-du-lich') }}" class="service-card service-card--experience">
                     <div class="service-card-photo" style="background-image:url({{ asset('page/images/services-4.jpg') }});">
-                        <span>Gợi ý trải nghiệm</span>
+                        <span>{{ __('Gợi ý trải nghiệm') }}</span>
                     </div>
                     <div class="service-card-body">
                         <span class="service-card-icon"><i class="fa fa-star"></i></span>
-                        <h3>Kinh nghiệm du lịch</h3>
-                        <p>Tham khảo điểm đến, hoạt động nổi bật, thời điểm nên đi và những lưu ý trước khi khởi hành.</p>
-                        <span>Xem chi tiết <i class="fa fa-angle-right"></i></span>
+                        <h3>{{ __('Kinh nghiệm du lịch') }}</h3>
+                        <p>{{ __('Tham khảo điểm đến, hoạt động nổi bật, thời điểm nên đi và những lưu ý trước khi khởi hành.') }}</p>
+                        <span>{{ __('Xem chi tiết') }} <i class="fa fa-angle-right"></i></span>
                     </div>
                 </a>
             </div>
@@ -737,11 +733,10 @@
         <div class="service-wrap">
             <div class="service-section-head">
                 <div>
-                    <span class="service-kicker"><i class="fa fa-calendar-check-o"></i> Quy trình đặt tour</span>
-                    <h2 class="service-section-title">Đặt tour theo đợt khởi hành cố định</h2>
+                    <span class="service-kicker"><i class="fa fa-calendar-check-o"></i> {{ __('Quy trình đặt tour') }}</span>
+                    <h2 class="service-section-title">{{ __('Đặt tour theo đợt khởi hành cố định') }}</h2>
                     <p class="service-section-text">
-                        Mỗi đợt khởi hành có ngày đi và ngày về cố định, kèm giá, số chỗ và hạn đăng ký.
-                        Bạn chọn trong các đợt đã công bố phù hợp với kế hoạch của mình.
+                        {{ __('Mỗi đợt khởi hành có ngày đi và ngày về cố định, kèm giá, số chỗ và hạn đăng ký. Bạn chọn trong các đợt đã công bố phù hợp với kế hoạch của mình.') }}
                     </p>
                 </div>
             </div>
@@ -751,32 +746,32 @@
                         <div class="model-step-number">01</div>
                         <div class="model-step-icon"><i class="fa fa-map-o"></i></div>
                     </div>
-                    <h3>Chọn chương trình tour</h3>
-                    <p>Xem điểm đến, thời gian, giá người lớn/trẻ em, lịch trình chi tiết và trạng thái còn nhận đặt.</p>
+                    <h3>{{ __('Chọn chương trình tour') }}</h3>
+                    <p>{{ __('Xem điểm đến, thời gian, giá người lớn/trẻ em, lịch trình chi tiết và trạng thái còn nhận đặt.') }}</p>
                 </div>
                 <div class="model-step">
                     <div class="model-step-top">
                         <div class="model-step-number">02</div>
                         <div class="model-step-icon"><i class="fa fa-calendar-plus-o"></i></div>
                     </div>
-                    <h3>Chọn đợt khởi hành còn chỗ</h3>
-                    <p>Xem ngày đi, ngày về, giá và hạn đăng ký để chọn một đợt khởi hành đang mở bán.</p>
+                    <h3>{{ __('Chọn đợt khởi hành còn chỗ') }}</h3>
+                    <p>{{ __('Xem ngày đi, ngày về, giá và hạn đăng ký để chọn một đợt khởi hành đang mở bán.') }}</p>
                 </div>
                 <div class="model-step">
                     <div class="model-step-top">
                         <div class="model-step-number">03</div>
                         <div class="model-step-icon"><i class="fa fa-calculator"></i></div>
                     </div>
-                    <h3>Xem ngày về cố định</h3>
-                    <p>Ngày đi và ngày về được lấy từ đợt khởi hành đã chọn.</p>
+                    <h3>{{ __('Xem ngày về cố định') }}</h3>
+                    <p>{{ __('Ngày đi và ngày về được lấy từ đợt khởi hành đã chọn.') }}</p>
                 </div>
                 <div class="model-step">
                     <div class="model-step-top">
                         <div class="model-step-number">04</div>
                         <div class="model-step-icon"><i class="fa fa-check-circle-o"></i></div>
                     </div>
-                    <h3>Xác nhận trước khi chốt</h3>
-                    <p>Miu Travel liên hệ lại để xác nhận lịch trình, số khách, điểm đón và tổng tiền tạm tính.</p>
+                    <h3>{{ __('Xác nhận trước khi chốt') }}</h3>
+                    <p>{{ __('Miu Travel liên hệ lại để xác nhận lịch trình, số khách, điểm đón và tổng tiền tạm tính.') }}</p>
                 </div>
             </div>
         </div>
@@ -786,11 +781,10 @@
         <div class="service-wrap">
             <div class="service-section-head">
                 <div>
-                    <span class="service-kicker"><i class="fa fa-lightbulb-o"></i> Gợi ý hiện có</span>
-                    <h2 class="service-section-title">Các lựa chọn hỗ trợ cho chuyến đi</h2>
+                    <span class="service-kicker"><i class="fa fa-lightbulb-o"></i> {{ __('Gợi ý hiện có') }}</span>
+                    <h2 class="service-section-title">{{ __('Các lựa chọn hỗ trợ cho chuyến đi') }}</h2>
                     <p class="service-section-text">
-                        Sau khi chọn tour và đợt khởi hành, khách có thể tham khảo thêm nơi lưu trú và xe di chuyển để hoàn
-                        thiện lịch trình.
+                        {{ __('Sau khi chọn tour và đợt khởi hành, khách có thể tham khảo thêm nơi lưu trú và xe di chuyển để hoàn thiện lịch trình.') }}
                     </p>
                 </div>
             </div>
@@ -798,8 +792,8 @@
             <div class="featured-shell">
                 <div class="featured-panel">
                     <div class="featured-panel-head">
-                        <h3><i class="fa fa-building"></i> Khách sạn tham khảo</h3>
-                        <a href="{{ route('hotel') }}">Xem tất cả</a>
+                        <h3><i class="fa fa-building"></i> {{ __('Khách sạn tham khảo') }}</h3>
+                        <a href="{{ route('hotel') }}">{{ __('Xem tất cả') }}</a>
                     </div>
                     <div class="featured-list">
                         @forelse($hotels as $hotel)
@@ -807,21 +801,21 @@
                             <a href="{{ route('hotel.detail', ['id' => $hotel->id, 'slug' => safeTitle($hotel->h_name)]) }}" class="featured-item">
                                 <div class="featured-thumb" style="background-image:url({{ $hotelImage }});"></div>
                                 <div>
-                                    <h4>{{ $hotel->h_name }}</h4>
-                                    <p>{{ the_excerpt(strip_tags($hotel->h_description ?? 'Thông tin lưu trú đang được cập nhật.'), 86) }}</p>
-                                    <span class="featured-meta"><i class="fa fa-phone"></i> Liên hệ trực tiếp khách sạn</span>
+                                    <h4>{{ public_content($hotel->h_name) }}</h4>
+                                    <p>{{ the_excerpt(strip_tags(public_content($hotel->h_description) ?? __('Thông tin lưu trú đang được cập nhật.')), 86) }}</p>
+                                    <span class="featured-meta"><i class="fa fa-phone"></i> {{ __('Liên hệ trực tiếp khách sạn') }}</span>
                                 </div>
                             </a>
                         @empty
-                            <div class="service-empty">Khách sạn đang được cập nhật.</div>
+                            <div class="service-empty">{{ __('Khách sạn đang được cập nhật.') }}</div>
                         @endforelse
                     </div>
                 </div>
 
                 <div class="featured-panel">
                     <div class="featured-panel-head">
-                        <h3><i class="fa fa-car"></i> Thuê xe</h3>
-                        <a href="{{ route('car.rental') }}">Xem tất cả</a>
+                        <h3><i class="fa fa-car"></i> {{ __('Thuê xe') }}</h3>
+                        <a href="{{ route('car.rental') }}">{{ __('Xem tất cả') }}</a>
                     </div>
                     <div class="featured-list">
                         @forelse($carRentals as $carRental)
@@ -829,15 +823,15 @@
                             <a href="{{ route('car.rental.detail', ['id' => $carRental->id, 'slug' => safeTitle($carRental->cr_name)]) }}" class="featured-item">
                                 <div class="featured-thumb" style="background-image:url({{ $carImage }});"></div>
                                 <div>
-                                    <h4>{{ $carRental->cr_name }}</h4>
-                                    <p>{{ the_excerpt(strip_tags($carRental->cr_description ?? 'Thông tin xe đang được cập nhật.'), 86) }}</p>
+                                    <h4>{{ public_content($carRental->cr_name) }}</h4>
+                                    <p>{{ the_excerpt(strip_tags(public_content($carRental->cr_description) ?? __('Thông tin xe đang được cập nhật.')), 86) }}</p>
                                     <span class="featured-meta">
-                                        {{ $carRental->cr_number_seats ? $carRental->cr_number_seats . ' chỗ' : 'Số chỗ đang cập nhật' }} · Liên hệ báo giá
+                                        {{ __(':value1 · Liên hệ báo giá', ['value1' => ($carRental->cr_number_seats ? $carRental->cr_number_seats . (' ' . __('chỗ') . '') : __('Số chỗ đang cập nhật'))]) }}
                                     </span>
                                 </div>
                             </a>
                         @empty
-                            <div class="service-empty">Dịch vụ thuê xe đang được cập nhật.</div>
+                            <div class="service-empty">{{ __('Dịch vụ thuê xe đang được cập nhật.') }}</div>
                         @endforelse
                     </div>
                 </div>
@@ -850,30 +844,29 @@
         <div class="service-wrap">
             <div class="support-grid">
                 <div class="support-copy">
-                    <span class="service-kicker"><i class="fa fa-headphones"></i> Hỗ trợ trước khi đi</span>
-                    <h2>Cần tư vấn chọn đợt khởi hành cho nhóm?</h2>
+                    <span class="service-kicker"><i class="fa fa-headphones"></i> {{ __('Hỗ trợ trước khi đi') }}</span>
+                    <h2>{{ __('Cần tư vấn chọn đợt khởi hành cho nhóm?') }}</h2>
                     <p>
-                        Gửi nhu cầu về điểm đến, đợt khởi hành quan tâm, số khách và ngân sách. Miu Travel sẽ tư vấn phương
-                        án phù hợp trong các đợt đang mở bán và xác nhận thông tin trước khi chốt đặt tour.
+                        {{ __('Gửi nhu cầu về điểm đến, đợt khởi hành quan tâm, số khách và ngân sách. Miu Travel sẽ tư vấn phương án phù hợp trong các đợt đang mở bán và xác nhận thông tin trước khi chốt đặt tour.') }}
                     </p>
                     <div class="service-actions">
                         <a href="{{ route('about.us') }}#lien-he" class="service-btn service-btn-primary">
-                            <i class="fa fa-paper-plane-o"></i> Gửi yêu cầu tư vấn
+                            <i class="fa fa-paper-plane-o"></i> {{ __('Gửi yêu cầu tư vấn') }}
                         </a>
                     </div>
                 </div>
                 <div class="support-list">
                     <div class="support-item">
                         <i class="fa fa-calendar-plus-o"></i>
-                        <div><strong>Ngày đi cố định</strong><span>Khách chọn trong các đợt khởi hành đã mở bán.</span></div>
+                        <div><strong>{{ __('Ngày đi cố định') }}</strong><span>{{ __('Khách chọn trong các đợt khởi hành đã mở bán.') }}</span></div>
                     </div>
                     <div class="support-item">
                         <i class="fa fa-calculator"></i>
-                        <div><strong>Tổng tiền tạm tính</strong><span>Hiển thị theo số khách và bảng giá từng nhóm tuổi.</span></div>
+                        <div><strong>{{ __('Tổng tiền tạm tính') }}</strong><span>{{ __('Hiển thị theo số khách và bảng giá từng nhóm tuổi.') }}</span></div>
                     </div>
                     <div class="support-item">
                         <i class="fa fa-check-circle"></i>
-                        <div><strong>Xác nhận rõ ràng</strong><span>Booking được Miu Travel liên hệ xác nhận trước khi chốt.</span></div>
+                        <div><strong>{{ __('Xác nhận rõ ràng') }}</strong><span>{{ __('Booking được Miu Travel liên hệ xác nhận trước khi chốt.') }}</span></div>
                     </div>
                 </div>
             </div>

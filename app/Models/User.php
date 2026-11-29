@@ -31,6 +31,7 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'invitation_token',
     ];
 
     /**
@@ -40,11 +41,14 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'invitation_sent_at' => 'datetime',
     ];
 
     public function getInfoEmail($email)
     {
-        return $this->where(['email'=>$email,'status'=>1])->first();
+        $user = $this->where(['email'=>$email,'status'=>1])->first();
+
+        return $user && ! $user->invitation_token ? $user : null;
     }
 
     public function userRole()

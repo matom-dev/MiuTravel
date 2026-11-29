@@ -49,7 +49,7 @@ class TourController extends Controller
     public function index(Request $request)
     {
         //
-        $tours = Tour::with(['agency', 'location', 'guideAssignments.guide'])
+        $tours = Tour::with(['agency', 'location'])
             ->withCount([
                 'activeSchedules',
                 'guideAssignments',
@@ -163,9 +163,17 @@ class TourController extends Controller
 
     public function preview($id)
     {
-        $tour = Tour::with(['agency', 'location', 'guideAssignments.guide'])->findOrFail($id);
+        $tour = Tour::with(['agency', 'location', 'guideAssignments.guide', 'schedules'])
+            ->withCount(['activeSchedules', 'guideAssignments'])->findOrFail($id);
+        $guestExpression = 'COALESCE(b_number_adults,0) + COALESCE(b_number_children,0) + COALESCE(b_number_child6,0) + COALESCE(b_number_child2,0)';
+        $guestCounts = BookTour::where('b_tour_id', $tour->id)
+            ->where('b_status', '!=', BookTour::STATUS_CANCELLED)
+            ->select('b_status')->selectRaw('SUM('.$guestExpression.') as guests_count')
+            ->groupBy('b_status')->pluck('guests_count', 'b_status');
+        $pendingGuests = (int) ($guestCounts[BookTour::STATUS_PENDING] ?? 0);
+        $reservedGuests = (int) $guestCounts->sum();
 
-        return view('admin.tour.preview', compact('tour'));
+        return view('admin.tour.preview', compact('tour', 'pendingGuests', 'reservedGuests'));
     }
 
     public function publish(Request $request, $id, $status)

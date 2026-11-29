@@ -1,5 +1,5 @@
 @extends('page.layouts.page')
-@section('title', $tour->t_title)
+@section('title', public_content($tour->t_title))
 @section('style')
 <style>
 :root {
@@ -770,7 +770,7 @@
 @stop
 @section('seo')
 @php
-    $tourSeoDescription = the_excerpt(strip_tags($tour->t_description ?: $tour->t_content ?: $tour->t_title), 155);
+    $tourSeoDescription = the_excerpt(strip_tags(public_content($tour->t_description) ?: public_content($tour->t_content) ?: public_content($tour->t_title)), 155);
     $tourSeoImage = $tour->t_image ? asset(pare_url_file($tour->t_image)) : asset('admin/dist/img/no-image.png');
     $tourSeoUrl = route('tour.detail', ['id' => $tour->id, 'slug' => safeTitle($tour->t_title)]);
     $tourSeoPrice = max(0, (int) ($tour->t_price_adults - ($tour->t_price_adults * $tour->t_sale / 100)));
@@ -779,7 +779,7 @@
         '@graph' => [
             [
                 '@type' => 'Product',
-                'name' => $tour->t_title,
+                'name' => public_content($tour->t_title),
                 'description' => $tourSeoDescription,
                 'image' => [$tourSeoImage],
                 'brand' => [
@@ -797,9 +797,9 @@
             [
                 '@type' => 'BreadcrumbList',
                 'itemListElement' => [
-                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Trang chủ', 'item' => route('page.home')],
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => __('Trang chủ'), 'item' => route('page.home')],
                     ['@type' => 'ListItem', 'position' => 2, 'name' => 'Tours', 'item' => route('tour')],
-                    ['@type' => 'ListItem', 'position' => 3, 'name' => $tour->t_title, 'item' => $tourSeoUrl],
+                    ['@type' => 'ListItem', 'position' => 3, 'name' => public_content($tour->t_title), 'item' => $tourSeoUrl],
                 ],
             ],
         ],
@@ -808,7 +808,7 @@
 <meta name="description" content="{{ $tourSeoDescription }}">
 <link rel="canonical" href="{{ $tourSeoUrl }}">
 <meta property="og:type" content="product">
-<meta property="og:title" content="{{ $tour->t_title }}">
+<meta property="og:title" content="{{ public_content($tour->t_title) }}">
 <meta property="og:description" content="{{ $tourSeoDescription }}">
 <meta property="og:image" content="{{ $tourSeoImage }}">
 <meta property="og:url" content="{{ $tourSeoUrl }}">
@@ -834,7 +834,7 @@
     $childPrice = $tour->t_price_children - ($tour->t_price_children * $tour->t_sale / 100);
     $child6Price = $childPrice * 50 / 100;
     $child2Price = $childPrice * 25 / 100;
-    $durationText = $tour->duration_text;
+    $durationText = localized_duration($tour);
     $publicStatusClass = $tour->is_bookable ? 'status-chip' : 'status-chip status-chip--paused';
 @endphp
 
@@ -842,13 +842,13 @@
     <div class="overlay"></div>
     <div class="hero-inner">
         <div class="breadcrumbs">
-            <a href="{{ route('page.home') }}">Trang chủ</a>
+            <a href="{{ route('page.home') }}">{{ __('Trang chủ') }}</a>
             <i class="fa fa-chevron-right" style="font-size:10px;margin:0 6px;"></i>
             <a href="{{ route('tour') }}">Tours</a>
             <i class="fa fa-chevron-right" style="font-size:10px;margin:0 6px;"></i>
-            Chi tiết tour
+            {{ __('Chi tiết tour') }}
         </div>
-        <h1>{{ $tour->t_title }}</h1>
+        <h1>{{ public_content($tour->t_title) }}</h1>
     </div>
 </section>
 
@@ -859,16 +859,16 @@
                 <div class="content-card">
                     <div class="content-card__header">
                         @if(isset($tour->location))
-                            <div class="tour-location-badge"><i class="fa fa-map-marker"></i> {{ $tour->location->l_name }}</div>
+                            <div class="tour-location-badge"><i class="fa fa-map-marker"></i> {{ public_content($tour->location->l_name) }}</div>
                         @endif
-                        <h2 class="tour-title">{{ $tour->t_title }}</h2>
+                        <h2 class="tour-title">{{ public_content($tour->t_title) }}</h2>
                         <div class="tour-status-line">
-                            <span class="{{ $publicStatusClass }}"><i class="{{ $tour->public_status_icon }}"></i> {{ $tour->status_label }}</span>
+                            <span class="{{ $publicStatusClass }}"><i class="{{ $tour->public_status_icon }}"></i> {{ __($tour->status_label) }}</span>
                             @if($tour->agency)
-                                <span><i class="fa fa-building-o"></i> Tổ chức bởi <a href="{{ route('agency.public', $tour->agency->id) }}">{{ $tour->agency->name }}</a></span>
-                                <span><i class="fa fa-calendar-check-o"></i> Chọn đợt khởi hành khi đặt tour</span>
+                                <span><i class="fa fa-building-o"></i> {{ __('Tổ chức bởi') }} <a href="{{ route('agency.public', $tour->agency->id) }}">{{ $tour->agency->name }}</a></span>
+                                <span><i class="fa fa-calendar-check-o"></i> {{ __('Chọn đợt khởi hành khi đặt tour') }}</span>
                             @else
-                                <span><i class="fa fa-calendar-check-o"></i> Khách chọn đợt khởi hành cố định</span>
+                                <span><i class="fa fa-calendar-check-o"></i> {{ __('Khách chọn đợt khởi hành cố định') }}</span>
                             @endif
                         </div>
                     </div>
@@ -877,16 +877,16 @@
                             <div class="gallery-main">
                                 <img id="gallery-main-img"
                                      src="{{ $mainImage }}"
-                                     alt="{{ $tour->t_title }}"
+                                     alt="{{ public_content($tour->t_title) }}"
                                      class="js-public-gallery"
                                      data-public-images='@json($allImageUrls)'
                                      data-public-index="0"
-                                     data-public-title="{{ $tour->t_title }}"
-                                     title="Bấm để xem ảnh lớn">
+                                     data-public-title="{{ public_content($tour->t_title) }}"
+                                     title="{{ __('Bấm để xem ảnh lớn') }}">
                                 @if(count($allImageUrls) > 1)
                                     <div class="gallery-nav">
-                                        <button type="button" class="gallery-btn" onclick="galleryPrev()" aria-label="Ảnh trước">&#8249;</button>
-                                        <button type="button" class="gallery-btn" onclick="galleryNext()" aria-label="Ảnh sau">&#8250;</button>
+                                        <button type="button" class="gallery-btn" onclick="galleryPrev()" aria-label="{{ __('Ảnh trước') }}">&#8249;</button>
+                                        <button type="button" class="gallery-btn" onclick="galleryNext()" aria-label="{{ __('Ảnh sau') }}">&#8250;</button>
                                     </div>
                                     <div class="gallery-counter"><span id="gallery-counter">1</span> / {{ count($allImageUrls) }}</div>
                                 @endif
@@ -894,7 +894,7 @@
                             @if(count($allImageUrls) > 1)
                                 <div class="gallery-thumbs">
                                     @foreach($allImageUrls as $i => $thumbUrl)
-                                        <img src="{{ $thumbUrl }}" alt="Ảnh tour {{ $i + 1 }}" class="gallery-thumb {{ $i == 0 ? 'active' : '' }}" onclick="galleryGoTo({{ $i }})">
+                                        <img src="{{ $thumbUrl }}" alt="{{ __('Ảnh tour :value1', ['value1' => ($i + 1)]) }}" class="gallery-thumb {{ $i == 0 ? 'active' : '' }}" onclick="galleryGoTo({{ $i }})">
                                     @endforeach
                                 </div>
                             @endif
@@ -904,23 +904,23 @@
 
                 <div class="content-card" id="overview">
                     <div class="content-card__body">
-                        <div class="section-label"><i class="fa fa-info-circle"></i> Tổng quan tour</div>
+                        <div class="section-label"><i class="fa fa-info-circle"></i> {{ __('Tổng quan tour') }}</div>
                         <div class="overview-grid">
                             <div class="overview-item">
                                 <div class="overview-icon"><i class="fa fa-road"></i></div>
-                                <div><small>Hành trình</small><strong>{{ $tour->t_journeys ?: 'Đang cập nhật' }}</strong></div>
+                                <div><small>{{ __('Hành trình') }}</small><strong>{{ public_content($tour->t_journeys) ?: __('Đang cập nhật') }}</strong></div>
                             </div>
                             <div class="overview-item">
                                 <div class="overview-icon"><i class="fa fa-clock-o"></i></div>
-                                <div><small>Thời gian</small><strong>{{ $durationText }}</strong></div>
+                                <div><small>{{ __('Thời gian') }}</small><strong>{{ $durationText }}</strong></div>
                             </div>
                             <div class="overview-item">
                                 <div class="overview-icon"><i class="fa fa-bus"></i></div>
-                                <div><small>Phương tiện</small><strong>{{ $tour->t_move_method ?: 'Đang cập nhật' }}</strong></div>
+                                <div><small>{{ __('Phương tiện') }}</small><strong>{{ public_content($tour->t_move_method) ?: __('Đang cập nhật') }}</strong></div>
                             </div>
                             <div class="overview-item">
                                 <div class="overview-icon"><i class="fa fa-map-pin"></i></div>
-                                <div><small>Điểm khởi hành</small><strong>{{ $tour->t_starting_gate ?: 'Sẽ xác nhận khi tư vấn' }}</strong></div>
+                                <div><small>{{ __('Điểm khởi hành') }}</small><strong>{{ public_content($tour->t_starting_gate) ?: __('Sẽ xác nhận khi tư vấn') }}</strong></div>
                             </div>
                         </div>
                     </div>
@@ -929,7 +929,7 @@
                 @if($tour->agency)
                     <div class="content-card" id="agency">
                         <div class="content-card__body">
-                            <div class="section-label"><i class="fa fa-building-o"></i> Đại lý tổ chức</div>
+                            <div class="section-label"><i class="fa fa-building-o"></i> {{ __('Đại lý tổ chức') }}</div>
                             <div class="agency-profile">
                                 <div class="agency-profile__logo">
                                     @if($tour->agency->logo)
@@ -941,11 +941,11 @@
                                 <div class="agency-profile__details">
                                     <a class="agency-profile__name" href="{{ route('agency.public', $tour->agency->id) }}">{{ $tour->agency->name }}</a>
                                     @if($tour->agency->description)
-                                        <p class="agency-profile__description">{{ $tour->agency->description }}</p>
+                                        <p class="agency-profile__description">{{ public_content($tour->agency->description) }}</p>
                                     @endif
                                     <div class="agency-profile__contacts">
                                         @if($tour->agency->address)
-                                            <span><i class="fa fa-map-marker"></i> {{ $tour->agency->address }}</span>
+                                            <span><i class="fa fa-map-marker"></i> {{ public_content($tour->agency->address) }}</span>
                                         @endif
                                         @if($tour->agency->phone)
                                             <a href="tel:{{ preg_replace('/[^0-9+]/', '', $tour->agency->phone) }}"><i class="fa fa-phone"></i> {{ $tour->agency->phone }}</a>
@@ -954,7 +954,7 @@
                                             <a href="mailto:{{ $tour->agency->email }}"><i class="fa fa-envelope-o"></i> {{ $tour->agency->email }}</a>
                                         @endif
                                     </div>
-                                    <a href="{{ route('agency.public', $tour->agency->id) }}" class="btn btn-outline-primary mt-3">Xem hồ sơ và các tour của đại lý <i class="fa fa-arrow-right ml-1"></i></a>
+                                    <a href="{{ route('agency.public', $tour->agency->id) }}" class="btn btn-outline-primary mt-3">{{ __('Xem hồ sơ và các tour của đại lý') }} <i class="fa fa-arrow-right ml-1"></i></a>
                                 </div>
                             </div>
                         </div>
@@ -962,74 +962,41 @@
                 @endif
 
                 <div class="content-card" id="departures">
-                    <h3>Lịch khởi hành cố định</h3>
-                    <div class="table-responsive"><table class="price-table">
-                        <thead><tr><th>Ngày đi / Ngày về</th><th>Hạn đăng ký</th><th>Số chỗ</th><th>Trạng thái</th></tr></thead>
-                        <tbody>
-                        @forelse($tour->activeSchedules()->whereDate('ts_start_date', '>', today())->get() as $departure)
-                            @php
-                                $remainingSeats = $departure->remaining_seats;
-                                $registrationClosed = !$departure->registration_deadline
-                                    || \Carbon\Carbon::parse($departure->registration_deadline)->endOfDay()->isPast();
-                                $isAlmostFull = $tour->is_bookable && !$registrationClosed
-                                    && $remainingSeats > 0 && $remainingSeats <= 5
-                                    && $remainingSeats * 100 <= (int) $departure->ts_number_guests * 20;
-                            @endphp
-                            <tr><td>{{ \Carbon\Carbon::parse($departure->ts_start_date)->format('d/m/Y') }} / {{ \Carbon\Carbon::parse($departure->ts_end_date)->format('d/m/Y') }}</td>
-                            <td>{{ $departure->registration_deadline ? \Carbon\Carbon::parse($departure->registration_deadline)->format('d/m/Y') : 'Chưa mở đăng ký' }}</td>
-                            <td>{{ $remainingSeats }}/{{ $departure->ts_number_guests }}</td>
-                            <td>
-                                @if($registrationClosed)
-                                    Đã đóng đăng ký
-                                @elseif(!$tour->is_bookable)
-                                    Tạm ngưng nhận đặt
-                                @elseif($remainingSeats < 1)
-                                    Hết chỗ
-                                @elseif($isAlmostFull)
-                                    <span class="badge badge-warning"><i class="fa fa-exclamation-circle" aria-hidden="true"></i> Sắp hết chỗ</span>
-                                @else
-                                    Còn chỗ
-                                @endif
-                            </td></tr>
-                        @empty
-                            <tr><td colspan="4">Chưa có đợt khởi hành mở bán.</td></tr>
-                        @endforelse
-                        </tbody>
-                    </table></div>
+                    @include('page.tour.departures')
                 </div>
                 <div class="content-card" id="prices">
                     <div class="content-card__body">
-                        <div class="section-label"><i class="fa fa-tags"></i> Bảng giá theo nhóm tuổi</div>
+                        <div class="section-label"><i class="fa fa-tags"></i> {{ __('Bảng giá theo nhóm tuổi') }}</div>
                         @if($tour->agency)
-                            <p class="agency-profile__description">Giá dưới đây là giá tham khảo. Giá áp dụng cho từng đợt khởi hành sẽ hiển thị khi đặt tour.</p>
+                            <p class="agency-profile__description">{{ __('Giá dưới đây là giá tham khảo. Giá áp dụng cho từng đợt khởi hành sẽ hiển thị khi đặt tour.') }}</p>
                         @endif
                         <table class="price-table">
                             <thead>
                                 <tr>
-                                    <th>Nhóm khách</th>
-                                    <th>Quy định áp dụng</th>
-                                    <th>Giá / người</th>
+                                    <th>{{ __('Nhóm khách') }}</th>
+                                    <th>{{ __('Quy định áp dụng') }}</th>
+                                    <th>{{ __('Giá / người') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>Người lớn</td>
-                                    <td>Trên 12 tuổi</td>
+                                    <td>{{ __('Người lớn') }}</td>
+                                    <td>{{ __('Trên 12 tuổi') }}</td>
                                     <td>{{ number_format($adultPrice, 0, ',', '.') }} ₫</td>
                                 </tr>
                                 <tr>
-                                    <td>Trẻ em</td>
-                                    <td>Từ 6 đến 12 tuổi</td>
+                                    <td>{{ __('Trẻ em') }}</td>
+                                    <td>{{ __('Từ 6 đến 12 tuổi') }}</td>
                                     <td>{{ number_format($childPrice, 0, ',', '.') }} ₫</td>
                                 </tr>
                                 <tr>
-                                    <td>Trẻ nhỏ</td>
-                                    <td>Từ 2 đến 6 tuổi<small>Tính 50% giá trẻ em.</small></td>
+                                    <td>{{ __('Trẻ nhỏ') }}</td>
+                                    <td>{{ __('Từ 2 đến 6 tuổi') }}<small>{{ __('Tính 50% giá trẻ em.') }}</small></td>
                                     <td>{{ number_format($child6Price, 0, ',', '.') }} ₫</td>
                                 </tr>
                                 <tr>
-                                    <td>Sơ sinh</td>
-                                    <td>Dưới 2 tuổi<small>Tính 25% giá trẻ em.</small></td>
+                                    <td>{{ __('Sơ sinh') }}</td>
+                                    <td>{{ __('Dưới 2 tuổi') }}<small>{{ __('Tính 25% giá trẻ em.') }}</small></td>
                                     <td>{{ number_format($child2Price, 0, ',', '.') }} ₫</td>
                                 </tr>
                             </tbody>
@@ -1039,60 +1006,60 @@
 
                 <div class="content-card" id="intro">
                     <div class="content-card__body rich-content">
-                        <div class="section-label"><i class="fa fa-star"></i> Giới thiệu tour</div>
-                        @if(trim(strip_tags((string) $tour->t_content)) !== '')
-                            {!! $tour->t_content !!}
+                        <div class="section-label"><i class="fa fa-star"></i> {{ __('Giới thiệu tour') }}</div>
+                        @if(trim(strip_tags((string) public_content($tour->t_content))) !== '')
+                            {!! public_content($tour->t_content) !!}
                         @else
-                            <p class="empty-soft">Nội dung tổng quan tour đang được cập nhật.</p>
+                            <p class="empty-soft">{{ __('Nội dung tổng quan tour đang được cập nhật.') }}</p>
                         @endif
                     </div>
                 </div>
 
                 <div class="content-card" id="schedule">
                     <div class="content-card__body rich-content">
-                        <div class="section-label"><i class="fa fa-list-alt"></i> Lịch trình chi tiết từng ngày</div>
+                        <div class="section-label"><i class="fa fa-list-alt"></i> {{ __('Lịch trình chi tiết từng ngày') }}</div>
                         @if(!empty($itineraryDays))
                             <div class="itinerary-timeline">
                                 @foreach($itineraryDays as $index => $day)
                                     <div class="itinerary-day">
                                         <div class="itinerary-day__marker">{{ $index + 1 }}</div>
                                         <div class="itinerary-day__body">
-                                            <h3>{{ $day['title'] }}</h3>
-                                            {!! $day['content'] !!}
+                                            <h3>{{ public_content($day['title']) }}</h3>
+                                            {!! public_content($day['content']) !!}
                                         </div>
                                     </div>
                                 @endforeach
                             </div>
-                        @elseif(trim(strip_tags((string) $tour->t_description)) !== '')
-                            {!! $tour->t_description !!}
+                        @elseif(trim(strip_tags((string) public_content($tour->t_description))) !== '')
+                            {!! public_content($tour->t_description) !!}
                         @else
-                            <p class="empty-soft">Lịch trình chi tiết từng ngày đang được cập nhật theo chương trình tour {{ $durationText }}.</p>
+                            <p class="empty-soft">{{ __('Lịch trình chi tiết từng ngày đang được cập nhật theo chương trình tour :value1.', ['value1' => ($durationText)]) }}</p>
                         @endif
                     </div>
                 </div>
 
                 <div class="content-card" id="guides">
                     <div class="content-card__body">
-                        <div class="section-label"><i class="fa fa-user-circle-o"></i> Hướng dẫn viên phụ trách</div>
+                        <div class="section-label"><i class="fa fa-user-circle-o"></i> {{ __('Hướng dẫn viên phụ trách') }}</div>
                         @if(count($tourGuides) > 0)
                             <div class="guide-grid">
                                 @foreach($tourGuides as $guide)
                                     <div class="guide-card">
                                         <div class="guide-avatar">
                                             @if(!empty($guide['photo']))
-                                                <img src="{{ asset(pare_url_file($guide['photo'])) }}" alt="{{ $guide['name'] ?? 'Hướng dẫn viên' }}" loading="lazy">
+                                                <img src="{{ asset(pare_url_file($guide['photo'])) }}" alt="{{ $guide['name'] ?? __('Hướng dẫn viên') }}" loading="lazy">
                                             @else
                                                 {{ mb_substr($guide['name'] ?? 'H', 0, 1, 'UTF-8') }}
                                             @endif
                                         </div>
                                         <div class="guide-info">
-                                            <strong>{{ $guide['name'] ?? 'Đang cập nhật' }}</strong>
-                                            <span>{{ $guide['role'] ?? 'Hướng dẫn viên' }}</span>
+                                            <strong>{{ $guide['name'] ?? __('Đang cập nhật') }}</strong>
+                                            <span>{{ public_content($guide['role'] ?? null) ?? __('Hướng dẫn viên') }}</span>
                                             @if(!empty($guide['experience']))
-                                                <p><i class="fa fa-briefcase"></i> {{ $guide['experience'] }}</p>
+                                                <p><i class="fa fa-briefcase"></i> {{ public_content($guide['experience']) }}</p>
                                             @endif
                                             @if(!empty($guide['languages']))
-                                                <p><i class="fa fa-language"></i> {{ $guide['languages'] }}</p>
+                                                <p><i class="fa fa-language"></i> {{ public_content($guide['languages']) }}</p>
                                             @endif
                                             @if(!empty($guide['phone']))
                                                 <p><i class="fa fa-phone"></i> {{ $guide['phone'] }}</p>
@@ -1102,14 +1069,14 @@
                                 @endforeach
                             </div>
                         @else
-                            <p class="empty-soft">Hướng dẫn viên phụ trách sẽ được Miu Travel xác nhận theo đợt khởi hành đã chọn.</p>
+                            <p class="empty-soft">{{ __('Hướng dẫn viên phụ trách sẽ được Miu Travel xác nhận theo đợt khởi hành đã chọn.') }}</p>
                         @endif
                     </div>
                 </div>
 
                 <div class="content-card">
                     <div class="content-card__body">
-                        <div class="section-label"><i class="fa fa-picture-o"></i> Album ảnh</div>
+                        <div class="section-label"><i class="fa fa-picture-o"></i> {{ __('Album ảnh') }}</div>
                         @if(count($allImageUrls) > 0)
                             <div class="album-grid">
                                 @foreach($allImageUrls as $i => $imageUrl)
@@ -1117,20 +1084,20 @@
                                             class="album-photo js-public-gallery"
                                             data-public-images='@json($allImageUrls)'
                                             data-public-index="{{ $i }}"
-                                            data-public-title="{{ $tour->t_title }}">
-                                        <img src="{{ $imageUrl }}" alt="Album ảnh {{ $tour->t_title }} {{ $i + 1 }}" loading="lazy">
+                                            data-public-title="{{ public_content($tour->t_title) }}">
+                                        <img src="{{ $imageUrl }}" alt="{{ __('Album ảnh :value1 :value2', ['value1' => (public_content($tour->t_title)), 'value2' => ($i + 1)]) }}" loading="lazy">
                                     </button>
                                 @endforeach
                             </div>
                         @else
-                            <p class="empty-soft">Album ảnh tour đang được cập nhật.</p>
+                            <p class="empty-soft">{{ __('Album ảnh tour đang được cập nhật.') }}</p>
                         @endif
                     </div>
                 </div>
 
                 <div class="content-card" id="comments">
                     <div class="content-card__body">
-                        <div class="section-label"><i class="fa fa-comments"></i> Đánh giá và bình luận ({{ $tour->comments->count() }})</div>
+                        <div class="section-label"><i class="fa fa-comments"></i> {{ __('Đánh giá và bình luận (:value1)', ['value1' => ($tour->comments->count())]) }}</div>
 
                         <ul class="comment-list">
                             @if($tour->comments->count() > 0)
@@ -1140,47 +1107,47 @@
                             @endif
                         </ul>
                         @if($tour->comments->count() === 0)
-                            <p class="empty-soft" style="text-align:center;">Chưa có bình luận nào cho tour này.</p>
+                            <p class="empty-soft" style="text-align:center;">{{ __('Chưa có bình luận nào cho tour này.') }}</p>
                         @endif
 
                         @if(Auth::guard('users')->check() && $canReviewTour)
                             <div class="comment-form" style="margin-top:20px;padding-top:20px;border-top:1px solid var(--border);">
-                                <div class="section-label"><i class="fa fa-edit"></i> Viết đánh giá tour</div>
+                                <div class="section-label"><i class="fa fa-edit"></i> {{ __('Viết đánh giá tour') }}</div>
                                 <form action="#" enctype="multipart/form-data">
                                     <div class="comment-rating-input">
-                                        <span>Điểm sao</span>
-                                        <div class="comment-rating-stars" aria-label="Chọn điểm đánh giá">
+                                        <span>{{ __('Điểm sao') }}</span>
+                                        <div class="comment-rating-stars" aria-label="{{ __('Chọn điểm đánh giá') }}">
                                             @for($star = 5; $star >= 1; $star--)
                                                 <input type="radio" id="tour-rating-{{ $star }}" name="rating" value="{{ $star }}" {{ $star === 5 ? 'checked' : '' }}>
                                                 <label for="tour-rating-{{ $star }}"><i class="fa fa-star"></i></label>
                                             @endfor
                                         </div>
                                     </div>
-                                    <textarea id="message" placeholder="Chia sẻ đánh giá hoặc trải nghiệm của bạn về tour này..."></textarea>
+                                    <textarea id="message" placeholder="{{ __('Chia sẻ đánh giá hoặc trải nghiệm của bạn về tour này...') }}"></textarea>
                                     <div class="comment-checkin-box">
                                         <label class="comment-checkin-label" for="checkin_images">
                                             <i class="fa fa-camera"></i>
-                                            Thêm ảnh check-in
+                                            {{ __('Thêm ảnh check-in') }}
                                             <input type="file" id="checkin_images" name="checkin_images[]" accept="image/jpeg,image/png,image/webp" multiple>
                                         </label>
-                                        <span class="comment-checkin-hint">Tối đa 5 ảnh, mỗi ảnh không quá 5MB.</span>
+                                        <span class="comment-checkin-hint">{{ __('Tối đa 5 ảnh, mỗi ảnh không quá 5MB.') }}</span>
                                         <div class="comment-image-preview"></div>
                                     </div>
-                                    <span class="text-errors-comment" style="display:none;color:#e74c3c;font-size:13px;">Vui lòng nhập nội dung bình luận!</span>
+                                    <span class="text-errors-comment" style="display:none;color:#e74c3c;font-size:13px;">{{ __('Vui lòng nhập nội dung bình luận!') }}</span>
                                     <button type="button" class="btn-comment-submit btn-comment" tour_id="{{ $tour->id }}">
-                                        <i class="fa fa-paper-plane"></i> Gửi đánh giá
+                                        <i class="fa fa-paper-plane"></i> {{ __('Gửi đánh giá') }}
                                     </button>
                                 </form>
                             </div>
                         @elseif(Auth::guard('users')->check())
                             <div style="margin-top:16px;padding:14px 18px;background:#f8f9fc;border-radius:8px;text-align:center;font-size:14px;color:var(--text-muted);">
                                 <i class="fa fa-shield" style="color:var(--primary);margin-right:6px;"></i>
-                                Chỉ khách đã có booking tour được xác nhận mới được gửi đánh giá.
+                                {{ __('Chỉ khách đã có booking tour được xác nhận mới được gửi đánh giá.') }}
                             </div>
                         @else
                             <div style="margin-top:16px;padding:14px 18px;background:#f8f9fc;border-radius:8px;text-align:center;font-size:14px;color:var(--text-muted);">
                                 <i class="fa fa-lock" style="color:var(--primary);margin-right:6px;"></i>
-                                Bạn cần <a href="{{ route('page.user.account') }}" style="color:var(--primary);font-weight:700;">đăng nhập</a> để bình luận
+                                {{ __('Bạn cần') }} <a href="{{ route('page.user.account') }}" style="color:var(--primary);font-weight:700;">{{ __('đăng nhập') }}</a> {{ __('để bình luận') }}
                             </div>
                         @endif
                     </div>
@@ -1190,17 +1157,17 @@
             <aside class="sidebar-sticky">
                 <div class="booking-card">
                     <div class="booking-card__top">
-                        <div class="bc-label">Giá từ</div>
+                        <div class="bc-label">{{ __('Giá từ') }}</div>
                         <div class="bc-price">
                             {{ number_format($adultPrice, 0, ',', '.') }}
-                            <span>₫ / người lớn</span>
+                            <span>{{ __('₫ / người lớn') }}</span>
                         </div>
                         @if($tour->t_sale > 0)
                             <div style="font-size:12px;color:rgba(255,255,255,.75);margin-top:4px;text-decoration:line-through;">
-                                Giá gốc: {{ number_format($tour->t_price_adults, 0, ',', '.') }} ₫
+                                {{ __('Giá gốc: :value1 ₫', ['value1' => (number_format($tour->t_price_adults, 0, ',', '.'))]) }}
                             </div>
                             <div style="display:inline-block;background:rgba(255,255,255,.2);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;margin-top:5px;">
-                                Giảm {{ $tour->t_sale }}%
+                                {{ __('Giảm :value1%', ['value1' => ($tour->t_sale)]) }}
                             </div>
                         @endif
                     </div>
@@ -1208,38 +1175,38 @@
                         <div class="mini-info">
                             <div class="mini-info-row">
                                 <i class="fa fa-clock-o mi-icon"></i>
-                                <div><strong>Thời gian:</strong> {{ $durationText }}</div>
+                                <div><strong>{{ __('Thời gian:') }}</strong> {{ $durationText }}</div>
                             </div>
                             <div class="mini-info-row">
                                 <i class="fa fa-road mi-icon"></i>
-                                <div><strong>Hành trình:</strong> {{ $tour->t_journeys ?: 'Đang cập nhật' }}</div>
+                                <div><strong>{{ __('Hành trình:') }}</strong> {{ public_content($tour->t_journeys) ?: __('Đang cập nhật') }}</div>
                             </div>
                             <div class="mini-info-row">
                                 <i class="fa fa-bus mi-icon"></i>
-                                <div><strong>Phương tiện:</strong> {{ $tour->t_move_method ?: 'Đang cập nhật' }}</div>
+                                <div><strong>{{ __('Phương tiện:') }}</strong> {{ public_content($tour->t_move_method) ?: __('Đang cập nhật') }}</div>
                             </div>
                             <div class="mini-info-row">
                                 <i class="fa fa-map-pin mi-icon"></i>
-                                <div><strong>Điểm khởi hành:</strong> {{ $tour->t_starting_gate ?: 'Sẽ xác nhận' }}</div>
+                                <div><strong>{{ __('Điểm khởi hành:') }}</strong> {{ public_content($tour->t_starting_gate) ?: __('Sẽ xác nhận') }}</div>
                             </div>
                             <div class="mini-info-row">
                                 <i class="fa fa-calendar-check-o mi-icon"></i>
-                                <div><strong>Lịch khởi hành:</strong> Chọn đợt khởi hành khi đặt tour</div>
+                                <div><strong>{{ __('Lịch khởi hành:') }}</strong> {{ __('Chọn đợt khởi hành khi đặt tour') }}</div>
                             </div>
                         </div>
 
                         <a href="{{ route('tour.activities', ['id' => $tour->id, 'slug' => safeTitle($tour->t_title)]) }}" class="btn-activity-main">
-                            <i class="fa fa-list-ul"></i> Xem hoạt động & HDV
+                            <i class="fa fa-list-ul"></i> {{ __('Xem hoạt động & HDV') }}
                         </a>
 
                         @if($tour->is_bookable)
                             <a href="{{ route('book.tour', ['id' => $tour->id, 'slug' => safeTitle($tour->t_title)]) }}" class="btn-book-main">
-                                <i class="fa fa-calendar-plus-o"></i> Chọn đợt và đặt tour
+                                <i class="fa fa-calendar-plus-o"></i> {{ __('Chọn đợt và đặt tour') }}
                             </a>
                         @else
-                            <span class="btn-sold-out"><i class="{{ $tour->public_status_icon }}"></i> {{ $tour->status_label }}</span>
+                            <span class="btn-sold-out"><i class="{{ $tour->public_status_icon }}"></i> {{ __($tour->status_label) }}</span>
                             <div style="font-size:12.5px;color:#64748b;line-height:1.5;margin-top:8px;">
-                                Tour vẫn có thể xem thông tin, nhưng chưa mở nhận booking mới.
+                                {{ __('Tour vẫn có thể xem thông tin, nhưng chưa mở nhận booking mới.') }}
                             </div>
                         @endif
 
@@ -1247,7 +1214,7 @@
                             <div class="hotline-mini">
                                 <i class="fa fa-phone-square"></i>
                                 <div>
-                                    <small>{{ $tour->agency ? 'Liên hệ đại lý tổ chức' : 'Tư vấn lịch trình' }}</small>
+                                    <small>{{ $tour->agency ? __('Liên hệ đại lý tổ chức') : __('Tư vấn lịch trình') }}</small>
                                     <strong>{{ $tour->agency?->phone ?: '0886 733 538' }}</strong>
                                 </div>
                             </div>
@@ -1258,17 +1225,17 @@
                 @if($tours->count() > 0)
                     <div class="related-card">
                         <div class="related-card__header">
-                            <h4><i class="fa fa-compass" style="margin-right:6px;"></i> Tour liên quan</h4>
+                            <h4><i class="fa fa-compass" style="margin-right:6px;"></i> {{ __('Tour liên quan') }}</h4>
                         </div>
                         <div class="related-list">
                             @foreach($tours as $relTour)
                                 @if($relTour->is_publicly_visible)
                                     <a href="{{ route('tour.detail', ['id' => $relTour->id, 'slug' => safeTitle($relTour->t_title)]) }}" class="related-item">
                                         <img src="{{ $relTour->t_image ? asset(pare_url_file($relTour->t_image)) : asset('admin/dist/img/no-image.png') }}"
-                                             alt="{{ $relTour->t_title }}"
+                                             alt="{{ public_content($relTour->t_title) }}"
                                              loading="lazy">
                                         <div style="flex:1;min-width:0;">
-                                            <strong>{{ $relTour->t_title }}</strong>
+                                            <strong>{{ public_content($relTour->t_title) }}</strong>
                                             <span>{{ number_format($relTour->t_price_adults - ($relTour->t_price_adults * $relTour->t_sale / 100), 0, ',', '.') }} ₫</span>
                                         </div>
                                     </a>

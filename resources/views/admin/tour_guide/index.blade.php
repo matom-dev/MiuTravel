@@ -29,8 +29,7 @@
                 <div class="card-header border-0 bg-white pb-0">
                     <h3 class="card-title font-weight-bold text-muted"><i class="fas fa-search mr-1"></i> Tìm kiếm nhân sự</h3>
                 </div>
-                <div class="card-body">
-                    <form action="" method="GET" class="admin-search-form">
+                <x-admin.filters>
                         <div class="row align-items-end">
                             <div class="col-sm-12 col-md-4 mb-3 mb-md-0">
                                 <label class="text-muted" style="font-size: 13px;">Họ tên</label>
@@ -50,8 +49,8 @@
                                 <a href="{{ route('tour.guide.index') }}" class="btn btn-secondary admin-reset-btn"><i class="fas fa-sync-alt mr-1"></i> Xóa lọc</a>
                             </div>
                         </div>
-                    </form>
-                </div>
+
+</x-admin.filters>
             </div>
 
             <div class="card shadow-sm">
@@ -59,14 +58,14 @@
                     <h3 class="card-title font-weight-bold">Danh sách nhân sự tour</h3>
                     <div class="card-tools ml-auto">
                         @if($canCreateTourGuide)
-                        <a href="{{ route('tour.guide.create') }}" class="btn btn-primary btn-sm">
+                        <a data-admin-drawer data-drawer-title="Thêm nhân sự tour" href="{{ route('tour.guide.create') }}" class="btn btn-primary btn-sm">
                             <i class="fas fa-plus-circle mr-1"></i> Thêm Mới
                         </a>
                         @endif
                     </div>
                 </div>
                 <div class="card-body p-0 table-responsive">
-                    <table class="table table-hover table-striped m-0">
+                    <table class="table table-hover table-striped m-0 admin-record-table">
                         <thead>
                             <tr>
                                 <th width="5%" class="text-center">STT</th>
@@ -105,10 +104,12 @@
                                             <div><i class="fas fa-envelope text-info mr-1" style="width:16px;"></i>{{ $guide->tg_email ?: '---' }}</div>
                                         </td>
                                         <td class="align-middle" style="font-size:13.5px;">
-                                            <div class="mb-1"><b>Kinh nghiệm:</b> <span class="text-muted">{{ $guide->tg_experience ?: '---' }}</span></div>
-                                            <div><b>Ngôn ngữ:</b> <span class="text-muted">{{ $guide->tg_languages ?: '---' }}</span></div>
-                                            <div class="mt-1"><b>Ngày sinh:</b> <span class="text-muted">{{ $guide->tg_birth_date ? $guide->tg_birth_date->format('d/m/Y') : '---' }}</span></div>
-                                            <div class="mt-1"><b>Quê quán:</b> <span class="text-muted">{{ $guide->tg_hometown ?: '---' }}</span></div>
+                                            <span class="admin-record-meta">{{ $guide->tg_languages ?: 'Chưa cập nhật ngôn ngữ' }}</span>
+                                            <details class="admin-inline-details"><summary>Xem hồ sơ</summary><div>
+                                                <p class="mb-1">Kinh nghiệm: {{ $guide->tg_experience ?: 'Chưa cập nhật' }}</p>
+                                                <p class="mb-1">Ngày sinh: {{ $guide->tg_birth_date?->format('d/m/Y') ?: 'Chưa cập nhật' }}</p>
+                                                <p class="mb-0">Quê quán: {{ $guide->tg_hometown ?: 'Chưa cập nhật' }}</p>
+                                            </div></details>
                                         </td>
                                         <td class="text-center align-middle">
                                             @if($guide->tg_status == 1)
@@ -120,7 +121,7 @@
                                         <td class="text-center align-middle">
                                             <div class="btn-group">
                                                 @if($canEditTourGuide)
-                                                <a href="{{ route('tour.guide.update', $guide->id) }}" class="btn btn-info btn-sm" title="Chỉnh sửa">
+                                                <a data-admin-drawer data-drawer-title="Chỉnh sửa thông tin" href="{{ route('tour.guide.update', $guide->id) }}" class="btn btn-info btn-sm" title="Chỉnh sửa">
                                                     <i class="fas fa-edit"></i>
                                                 </a>
                                                 @endif

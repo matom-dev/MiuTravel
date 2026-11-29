@@ -43,4 +43,10 @@ class ResetPasswordController extends Controller
     {
         return Auth::guard('users');
     }
+
+    protected function credentials(Request $request)
+    {
+        // Pending invitations must be accepted through the signed activation link.
+        return $request->only('email', 'password', 'password_confirmation', 'token') + ['invitation_token' => null];
+    }
 }

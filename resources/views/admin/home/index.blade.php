@@ -671,7 +671,7 @@
             </div>
             <div class="dashboard-hero-actions">
                 @if($canCreateTour)
-                <a href="{{ route('tour.create') }}" class="btn btn-outline-primary btn-sm">
+                <a data-admin-drawer data-drawer-title="Thêm mới" href="{{ route('tour.create') }}" class="btn btn-outline-primary btn-sm">
                     <i class="fas fa-plus"></i> Thêm tour
                 </a>
                 @endif

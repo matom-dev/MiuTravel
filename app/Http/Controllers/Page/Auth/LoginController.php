@@ -45,7 +45,7 @@ class LoginController extends Controller
     public function login()
     {
         if (Auth::guard('users')->check()) {
-            return redirect()->back();
+            return redirect()->intended(route('page.home'));
         }
 
         return view('page.auth.login');
@@ -53,17 +53,23 @@ class LoginController extends Controller
 
     public function postLogin(LoginRequest $request)
     {
-        $data = $request->except('_token');
+        $data = $request->only(['email', 'password']);
         $user = $this->user->getInfoEmail($data['email']);
 
         if (!$user) {
-            return redirect()->back()->with('danger', 'Thông tin tài khoản không tồn tại');
+            return redirect()->route('page.user.account')
+                ->withErrors(['email' => __('Email hoặc mật khẩu không đúng.')])
+                ->withInput($request->only('email'));
         }
 
         if (Auth::guard('users')->attempt($data)) {
-            return redirect()->route('page.home');
+            $request->session()->regenerate();
+
+            return redirect()->intended(route('page.home'));
         }
-        return redirect()->back()->with('danger', 'Đăng nhập thất bại.');
+        return redirect()->route('page.user.account')
+            ->withErrors(['email' => __('Email hoặc mật khẩu không đúng.')])
+            ->withInput($request->only('email'));
     }
 
     public function logout()

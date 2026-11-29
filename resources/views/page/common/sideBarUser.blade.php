@@ -11,11 +11,11 @@
         {{-- Avatar & name --}}
         <div class="us-profile">
             <div class="us-avatar">
-                <button type="button" class="us-avatar-view" data-avatar-viewer aria-label="Xem ảnh đại diện">
-                    <img src="{{ $sidebarAvatar }}" alt="{{ $sidebarUser->name ?? 'Khách hàng' }}">
+                <button type="button" class="us-avatar-view" data-avatar-viewer aria-label="{{ __('Xem ảnh đại diện') }}">
+                    <img src="{{ $sidebarAvatar }}" alt="{{ $sidebarUser->name ?? __('Khách hàng') }}">
                 </button>
             </div>
-            <div class="us-name">{{ $sidebarUser->name ?? 'Khách hàng' }}</div>
+            <div class="us-name">{{ $sidebarUser->name ?? __('Khách hàng') }}</div>
             <div class="us-email">{{ $sidebarUser->email ?? '' }}</div>
         </div>
 
@@ -24,23 +24,23 @@
             <a href="{{ route('info.account') }}"
                 class="us-nav-item {{ request()->is('thong-tin-tai-khoan.html') ? 'active' : '' }}">
                 <span class="us-nav-ic"><i class="fa fa-user"></i></span>
-                Thông tin tài khoản
+                {{ __('Thông tin tài khoản') }}
             </a>
             <a href="{{ route('my.tour') }}"
-                class="us-nav-item {{ request()->is('danh-sach-tour.html') ? 'active' : '' }}">
+                class="us-nav-item {{ request()->routeIs('my.tour', 'my.tour.*') ? 'active' : '' }}">
                 <span class="us-nav-ic"><i class="fa fa-map-signs"></i></span>
-                Tour đã đặt
+                {{ __('Tour đã đặt') }}
             </a>
             <a href="{{ route('change.password') }}"
                 class="us-nav-item {{ request()->is('thay-doi-mat-khau.html') ? 'active' : '' }}">
                 <span class="us-nav-ic"><i class="fa fa-lock"></i></span>
-                Đổi mật khẩu
+                {{ __('Đổi mật khẩu') }}
             </a>
             <form method="POST" action="{{ route('page.user.logout') }}" onsubmit="return confirm('Bạn có chắc muốn đăng xuất?')" style="margin:0;">
                 @csrf
                 <button type="submit" class="us-nav-item us-nav-logout" style="width:100%; border:0; background:transparent; text-align:left;">
                     <span class="us-nav-ic"><i class="fa fa-sign-out"></i></span>
-                    Đăng xuất
+                    {{ __('Đăng xuất') }}
                 </button>
             </form>
         </nav>
@@ -49,12 +49,12 @@
 </div>
 
 <div class="avatar-viewer" id="avatarViewer" aria-hidden="true">
-    <button type="button" class="avatar-viewer__backdrop" data-avatar-viewer-close aria-label="Đóng xem ảnh"></button>
-    <div class="avatar-viewer__dialog" role="dialog" aria-modal="true" aria-label="Ảnh đại diện">
-        <button type="button" class="avatar-viewer__close" data-avatar-viewer-close aria-label="Đóng">
+    <button type="button" class="avatar-viewer__backdrop" data-avatar-viewer-close aria-label="{{ __('Đóng xem ảnh') }}"></button>
+    <div class="avatar-viewer__dialog" role="dialog" aria-modal="true" aria-label="{{ __('Ảnh đại diện') }}">
+        <button type="button" class="avatar-viewer__close" data-avatar-viewer-close aria-label="{{ __('Đóng') }}">
             <i class="fa fa-times"></i>
         </button>
-        <img src="" alt="Ảnh đại diện" id="avatarViewerImg">
+        <img src="" alt="{{ __('Ảnh đại diện') }}" id="avatarViewerImg">
     </div>
 </div>
 
@@ -138,7 +138,7 @@
         function openViewer(src, alt) {
             if (!src) return;
             viewerImg.src = src;
-            viewerImg.alt = alt || 'Ảnh đại diện';
+            viewerImg.alt = alt || window.miuT('Ảnh đại diện');
             viewer.classList.add('is-open');
             viewer.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';

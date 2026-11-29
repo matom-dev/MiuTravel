@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="{!! asset('admin/dist/css/adminlte.min.css') !!}">
     <!-- Custom -->
     <link rel="stylesheet" href="{!! asset('admin/dist/css/admin_custom.css') !!}">
+<link rel="stylesheet" href="{{ asset('shared/typography.css') }}?v={{ filemtime(public_path('shared/typography.css')) }}">
 </head>
 <body class="hold-transition login-page">
 

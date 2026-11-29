@@ -157,7 +157,8 @@ class VnpayPaymentTest extends TestCase
     {
         $book = $this->booking(BookTour::STATUS_PENDING);
         $this->actingAs($book->user, 'users');
-        $this->get(route('my.tour'))->assertOk()->assertSee('Thanh toán online');
+        $this->get(route('my.tour'))->assertOk()->assertSee(route('my.tour.show', $book->id), false);
+        $this->get(route('my.tour.show', $book->id))->assertOk()->assertSee('Thanh toán online');
         $this->get(route('vnpay.checkout', $book->id))->assertOk();
         $this->getJson(route('vnpay.ipn', $this->signedResult($book)))->assertJson(['RspCode' => '00']);
         $this->assertSame(BookTour::STATUS_PAID, (int) $book->fresh()->b_status);

@@ -1,12 +1,12 @@
 @extends('page.layouts.page')
 @php
     $categoryLabel = isset($category)
-        ? ($category->c_slug === 'dac-san' ? 'Đặc sản địa phương' : $category->c_name)
-        : 'Tin tức';
+        ? ($category->c_slug === 'dac-san' ? __('Đặc sản địa phương') : public_content($category->c_name))
+        : __('Tin tức');
     $usesTwoColumnLayout = isset($category)
         && in_array($category->c_slug, ['dac-san', 'kinh-nghiem-du-lich', 'tin-tuc'], true);
 @endphp
-@section('title', isset($category) ? $categoryLabel . ' | Miu Travel' : 'Tin tức Du lịch - Thông tin Du lịch, Tin tức Du Lịch Việt Nam 2026')
+@section('title', isset($category) ? $categoryLabel . ' | Miu Travel' : __('Tin tức Du lịch - Thông tin Du lịch, Tin tức Du Lịch Việt Nam 2026'))
 @section('style')
 <style>
 .article-hero-news {
@@ -420,10 +420,10 @@
             <div class="row no-gutters slider-text justify-content-start">
                 <div class="col-md-9 ftco-animate pb-5 text-left article-page-hero__copy">
                     <p class="breadcrumbs">
-                        <span class="mr-2"><a href="{{ route('page.home') }}">Trang chủ <i class="fa fa-chevron-right"></i></a></span>
-                        <span>{{ $categoryLabel }} <i class="fa fa-chevron-right"></i></span>
+                        <span class="mr-2"><a href="{{ route('page.home') }}">{{ __('Trang chủ') }} <i class="fa fa-chevron-right"></i></a></span>
+                        <span>{{ __($categoryLabel) }} <i class="fa fa-chevron-right"></i></span>
                     </p>
-                    <h1 class="mb-0 bread">{{ $categoryLabel }}</h1>
+                    <h1 class="mb-0 bread">{{ __($categoryLabel) }}</h1>
                 </div>
             </div>
         </div>
@@ -437,7 +437,7 @@
                         <div class="home-search-pill__field">
                             <label class="home-search-pill__label" for="article-keyword">
                                 <i class="fa fa-search"></i>
-                                Từ khóa
+                                {{ __('Từ khóa') }}
                             </label>
                             <div class="home-search-pill__control">
                                 <input
@@ -445,12 +445,12 @@
                                     id="article-keyword"
                                     name="key_search"
                                     value="{{ request('key_search') }}"
-                                    placeholder="Nhập từ khóa tìm kiếm"
+                                    placeholder="{{ __('Nhập từ khóa tìm kiếm') }}"
                                     autocomplete="off"
                                 >
                             </div>
                         </div>
-                        <button type="submit" class="home-search-pill__btn" aria-label="Tìm kiếm bài viết">
+                        <button type="submit" class="home-search-pill__btn" aria-label="{{ __('Tìm kiếm bài viết') }}">
                             <i class="fa fa-search"></i>
                         </button>
                     </form>
@@ -470,7 +470,7 @@
                     @endphp
                     <a href="{{ $mainUrl }}" class="article-feature-main" style="background-image:url({{ $mainImage }});">
                         <div class="article-feature-content">
-                            <h2>{{ $mainArticle->a_title }}</h2>
+                            <h2>{{ public_content($mainArticle->a_title) }}</h2>
                             <div class="article-meta-line">
                                 <span>{{ optional($mainArticle->user)->name ?? 'Miu Travel' }}</span>
                                 <span><i class="fa fa-clock-o"></i> {{ optional($mainArticle->created_at)->format('H:i - d.m.Y') }}</span>
@@ -485,7 +485,7 @@
                             @endphp
                             <a href="{{ $featuredUrl }}" class="article-feature-side" style="background-image:url({{ $featuredImage }});">
                                 <div class="article-feature-content">
-                                    <h3>{{ $featuredArticle->a_title }}</h3>
+                                    <h3>{{ public_content($featuredArticle->a_title) }}</h3>
                                     <div class="article-meta-line">
                                         <span>{{ optional($featuredArticle->user)->name ?? 'Miu Travel' }}</span>
                                         <span>{{ optional($featuredArticle->created_at)->format('H:i - d.m.Y') }}</span>
@@ -504,10 +504,10 @@
             <div class="article-result-bar">
                 <div>
                     <strong>{{ $articles->firstItem() ?? 0 }} - {{ $articles->lastItem() ?? 0 }}</strong>
-                    của <strong>{{ $articles->total() }}</strong> kết quả
+                    {{ __('của') }} <strong>{{ $articles->total() }}</strong> {{ __('kết quả') }}
                 </div>
                 @if(request('key_search'))
-                    <div>Kết quả tìm kiếm cho: <strong>"{{ request('key_search') }}"</strong></div>
+                    <div>{{ __('Kết quả tìm kiếm cho:') }} <strong>"{{ request('key_search') }}"</strong></div>
                 @endif
             </div>
 
@@ -522,18 +522,18 @@
                             <a href="{{ $articleUrl }}"
                                class="article-feed-item__image"
                                style="background-image:url({{ $articleImage }});"
-                               aria-label="{{ $article->a_title }}"></a>
+                               aria-label="{{ public_content($article->a_title) }}"></a>
                             <div class="article-feed-item__content">
                                 <div class="article-feed-item__source">
                                     <span><i class="fa fa-user-o"></i> {{ optional($article->user)->name ?? 'Miu Travel' }}</span>
                                     <span><i class="fa fa-clock-o"></i> {{ optional($article->created_at)->format('H:i - d.m.Y') }}</span>
                                 </div>
                                 <h2 class="article-feed-item__title">
-                                    <a href="{{ $articleUrl }}">{{ $article->a_title }}</a>
+                                    <a href="{{ $articleUrl }}">{{ public_content($article->a_title) }}</a>
                                 </h2>
-                                <p class="article-feed-item__desc">{!! the_excerpt(strip_tags($article->a_description ?? ''), 230) !!}</p>
+                                <p class="article-feed-item__desc">{!! the_excerpt(strip_tags(public_content($article->a_description) ?? ''), 230) !!}</p>
                                 <a href="{{ $articleUrl }}" class="article-feed-item__btn">
-                                    Đọc bài viết <i class="fa fa-arrow-right"></i>
+                                    {{ __('Đọc bài viết') }} <i class="fa fa-arrow-right"></i>
                                 </a>
                             </div>
                         </article>
@@ -542,7 +542,7 @@
             @else
                 <div class="article-empty">
                     <i class="fa fa-newspaper-o" style="font-size:3rem;color:#e2e8f0;display:block;margin-bottom:14px;"></i>
-                    <p style="font-size:15px;margin:0;">Không tìm thấy bài viết nào.</p>
+                    <p style="font-size:15px;margin:0;">{{ __('Không tìm thấy bài viết nào.') }}</p>
                 </div>
             @endif
 
