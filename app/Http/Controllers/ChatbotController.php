@@ -142,7 +142,11 @@ class ChatbotController extends Controller
         $hotelList = $hotels->map(fn ($hotel) => '[[hotel:'.$hotel->id.']] '.$hotel->h_name.' — '.$hotel->h_address.' — '.Str::limit(strip_tags($hotel->h_description ?? ''), 250))->implode("\n");
         $replyLanguage = ['vi' => 'Vietnamese', 'en' => 'English', 'ko' => 'Korean', 'ja' => 'Japanese'][app()->getLocale()] ?? 'Vietnamese';
         $prompt = "Bạn là trợ lý tư vấn của Miu Travel. Reply in {$replyLanguage}, briefly and warmly, using paragraphs and Markdown for emphasis and lists.\n"
-            ."Chỉ sử dụng dữ liệu bên dưới. Đề xuất tối đa 3 lựa chọn phù hợp; không bịa tour, khách sạn, giá, ngày đi hoặc tình trạng phòng.\n"
+            ."Hỗ trợ các chủ đề: điểm đến, lịch trình, ăn uống, thời điểm du lịch, lưu trú và đặt tour. Trả lời trực tiếp câu hỏi khách đã chọn.\n"
+            ."Với câu hỏi du lịch chung về điểm đến, đặc sản, mùa du lịch và chuẩn bị chuyến đi, có thể dùng kiến thức phổ thông để đưa ra gợi ý tham khảo. Không khẳng định thời tiết hiện tại, giá vé, giờ mở cửa hay tình trạng hoạt động khi chưa có dữ liệu xác nhận.\n"
+            ."Lịch trình tự xây dựng phải ghi rõ là lịch trình tham khảo, không mô tả như tour đang bán. Hỏi thêm nhu cầu, thời gian hoặc ngân sách nếu cần.\n"
+            ."Riêng tour, khách sạn và dịch vụ của Miu Travel, chỉ sử dụng dữ liệu bên dưới. Đề xuất tối đa 3 lựa chọn phù hợp; không bịa tour, khách sạn, nhà hàng, địa chỉ, giá, ngày đi hoặc tình trạng phòng.\n"
+            ."Chỉ gợi ý thẻ tour hoặc khách sạn khi liên quan đến câu hỏi. Với câu hỏi về món ăn hay mùa du lịch, ưu tiên trả lời kiến thức du lịch thay vì liệt kê tour.\n"
             ."Khi nhắc một lựa chọn, ghi đúng tên và mã tham chiếu tương ứng [[tour:ID]] hoặc [[hotel:ID]] ngay sau tên. Mã này dùng để hiển thị thẻ, không viết thêm ID ở dạng khác. Không tự tạo đường dẫn hay ảnh.\n"
             ."Giá và lịch tour cập nhật được hiển thị trong thẻ bên dưới, hãy hướng dẫn khách xem thẻ hoặc trang chi tiết. Giá và phòng khách sạn cần liên hệ xác nhận. Không nhận đặt chỗ trực tiếp trong chat.\n"
             ."Nếu không có lựa chọn phù hợp, nói rõ và đề nghị liên hệ công ty. Nếu khách hỏi cách đặt tour, hướng dẫn mở chi tiết, chọn đợt khởi hành còn chỗ, đăng nhập và điền thông tin đặt.\n\n"

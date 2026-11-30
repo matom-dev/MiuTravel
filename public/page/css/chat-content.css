@@ -123,10 +123,170 @@
 #chat-widget .chat-header-art circle { opacity: .3; }
 #chat-widget .chat-flight-path { stroke-dasharray: 4 6; }
 #chat-close { flex-shrink: 0; background: #ffffff20; }
-#chat-widget .chat-trip-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); flex-shrink: 0; gap: 10px; padding: 12px 24px; background: #fffdf9; border-bottom: 1px solid #eee7dc; }
+/* The traveller shares the existing banner row with the title and close button. */
+#chat-widget #chat-header {
+    --chat-runner-width: 120px;
+    --chat-runner-height: 88px;
+    --chat-runner-duration: 36s;
+}
+#chat-widget .chat-banner-track {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-width: var(--chat-runner-width);
+    height: var(--chat-runner-height);
+    margin: -11px 4px;
+    pointer-events: none;
+    user-select: none;
+}
+#chat-widget .chat-banner-runner {
+    position: relative;
+    width: calc(100% - var(--chat-runner-width));
+    height: 100%;
+    transform: translateX(50%);
+}
+#chat-widget .chat-banner-facing,
+#chat-widget .chat-banner-robot {
+    display: block;
+    width: var(--chat-runner-width);
+    height: var(--chat-runner-height);
+}
+#chat-widget .chat-banner-robot {
+    overflow: visible;
+    fill: none;
+    stroke: none;
+}
+#chat-box[open] .chat-banner-runner {
+    animation: chat-banner-travel var(--chat-runner-duration) cubic-bezier(.4, 0, .6, 1) infinite;
+}
+#chat-box[open] .chat-banner-facing {
+    animation: chat-banner-turn var(--chat-runner-duration) ease-in-out infinite;
+}
+#chat-box[open] .miu-traveller-wordmark {
+    animation: chat-banner-lettering var(--chat-runner-duration) ease-in-out infinite;
+}
+#chat-widget .miu-traveller-wordmark {
+    transform-box: view-box;
+    transform-origin: 155px 106px;
+}
+#chat-widget .miu-traveller-body,
+#chat-widget .miu-traveller-head,
+#chat-widget .miu-traveller-leg,
+#chat-widget .miu-traveller-knee,
+#chat-widget .miu-traveller-foot,
+#chat-widget .miu-traveller-wave-arm,
+#chat-widget .miu-traveller-wave-forearm,
+#chat-widget .miu-traveller-hand,
+#chat-widget .miu-traveller-luggage,
+#chat-widget .miu-traveller-wheel,
+#chat-widget .miu-traveller-eyes {
+    transform-box: view-box;
+}
+#chat-box[open] .miu-traveller-body { transform-origin: 143px 124px; animation: miu-traveller-bob 2.2s ease-in-out infinite; }
+#chat-box[open] .miu-traveller-head { transform-origin: 147px 78px; animation: miu-traveller-head 4.2s ease-in-out infinite; }
+#chat-box[open] .miu-traveller-leg { animation: miu-traveller-step 2.2s cubic-bezier(.45, 0, .55, 1) infinite; }
+#chat-widget .miu-traveller-leg-back { transform-origin: 134px 120px; }
+#chat-widget .miu-traveller-leg-front { transform-origin: 146px 120px; }
+#chat-box[open] .miu-traveller-knee { animation: miu-traveller-knee 2.2s ease-in-out infinite; }
+#chat-widget .miu-traveller-knee-back { transform-origin: 134px 133px; }
+#chat-widget .miu-traveller-knee-front { transform-origin: 146px 133px; }
+#chat-box[open] .miu-traveller-foot { animation: miu-traveller-foot 2.2s ease-in-out infinite; }
+#chat-widget .miu-traveller-foot-back { transform-origin: 134px 144px; }
+#chat-widget .miu-traveller-foot-front { transform-origin: 146px 144px; }
+#chat-box[open] .miu-traveller-leg-back,
+#chat-box[open] .miu-traveller-knee-back,
+#chat-box[open] .miu-traveller-foot-back { animation-delay: -1.1s; }
+#chat-box[open] .miu-traveller-wave-arm { transform-origin: 164px 94px; animation: miu-traveller-wave-arm 2.8s ease-in-out infinite; }
+#chat-box[open] .miu-traveller-wave-forearm { transform-origin: 178px 81px; animation: miu-traveller-wave-forearm 1.4s ease-in-out infinite; }
+#chat-box[open] .miu-traveller-hand { transform-origin: 187px 67px; animation: miu-traveller-wave-hand 1.4s ease-in-out infinite; }
+#chat-box[open] .miu-traveller-luggage { transform-origin: 116px 94px; animation: miu-traveller-luggage 2.2s ease-in-out infinite; }
+#chat-box[open] .miu-traveller-wheel { transform-origin: 0 0; animation: miu-traveller-wheel 1.4s linear infinite; }
+#chat-box[open] .miu-traveller-eyes { transform-origin: 164px 52px; animation: miu-traveller-blink 5.6s linear infinite; }
+#chat-widget .chat-header-art { top: auto; bottom: 4px; }
+@keyframes chat-banner-travel {
+    0%, 4%, 94%, 100% { transform: translateX(0); }
+    44%, 54% { transform: translateX(100%); }
+}
+@keyframes chat-banner-turn {
+    0%, 46% { transform: perspective(360px) rotateY(0deg); }
+    50%, 96% { transform: perspective(360px) rotateY(180deg); }
+    100% { transform: perspective(360px) rotateY(360deg); }
+}
+@keyframes chat-banner-lettering {
+    0%, 46%, 100% { transform: scaleX(1); }
+    50%, 96% { transform: scaleX(-1); }
+}
+@keyframes miu-traveller-bob {
+    0%, 50%, 100% { transform: translateY(0) rotate(3deg); }
+    25%, 75% { transform: translateY(-1.5px) rotate(3deg); }
+}
+@keyframes miu-traveller-head {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(1deg); }
+}
+@keyframes miu-traveller-step {
+    0%, 100% { transform: rotate(-16deg); }
+    50% { transform: rotate(16deg); }
+}
+@keyframes miu-traveller-knee {
+    0%, 100% { transform: rotate(4deg); }
+    25% { transform: rotate(0); }
+    50% { transform: rotate(6deg); }
+    70% { transform: rotate(34deg); }
+    85% { transform: rotate(20deg); }
+}
+@keyframes miu-traveller-foot {
+    0%, 100% { transform: rotate(12deg); }
+    25% { transform: rotate(0); }
+    50% { transform: rotate(-16deg); }
+    75% { transform: rotate(-8deg); }
+}
+@keyframes miu-traveller-wave-arm {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(5deg); }
+}
+@keyframes miu-traveller-wave-forearm {
+    0%, 100% { transform: rotate(-9deg); }
+    50% { transform: rotate(11deg); }
+}
+@keyframes miu-traveller-wave-hand {
+    0%, 100% { transform: rotate(-12deg); }
+    50% { transform: rotate(14deg); }
+}
+@keyframes miu-traveller-luggage {
+    0%, 50%, 100% { transform: rotate(-.6deg); }
+    25%, 75% { transform: translateY(-.4px) rotate(.6deg); }
+}
+@keyframes miu-traveller-wheel { to { transform: rotate(360deg); } }
+@keyframes miu-traveller-blink {
+    0%, 43%, 47%, 100% { transform: scaleY(1); }
+    45% { transform: scaleY(.12); }
+}
+@media (max-width: 640px) {
+    #chat-widget #chat-header {
+        --chat-runner-width: 88px;
+        --chat-runner-height: 65px;
+        --chat-runner-duration: 24s;
+        gap: 8px;
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+    #chat-header > .chat-avatar { display: none; }
+    #chat-widget .chat-header-copy { flex: 0 1 45%; }
+    #chat-widget .chat-banner-track { margin: -8px 0; }
+}
+@media (max-width: 360px) {
+    #chat-widget #chat-header { --chat-runner-width: 78px; --chat-runner-height: 58px; }
+    #chat-widget .chat-header-copy { flex-basis: 43%; }
+    #chat-widget .chat-header-copy .chat-subtitle { font-size: 12px; }
+}
+#chat-widget .chat-trip-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); flex-shrink: 0; gap: 10px; padding: 12px 24px; background: #fffdf9; border-bottom: 1px solid #eee7dc; }
 #chat-widget .chat-trip-actions button { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; min-height: 40px; padding: 8px 12px; border: 1px solid #e1e8df; border-radius: 12px; background: #fff; color: #315e53; font-size: 12px; font-weight: 600; transition: background .2s, border-color .2s; }
 #chat-widget .chat-trip-actions button svg { width: 19px; height: 19px; color: #477c6a; }
 #chat-widget .chat-trip-actions button:hover { background: #f0f6ed; border-color: #acc7b6; }
+#chat-widget .chat-trip-actions button:disabled { opacity: .5; cursor: wait; }
+#chat-widget #chat-questions-toggle { background: #edf5e7; border-color: #bbd2b5; }
+#chat-widget #chat-questions-toggle[aria-expanded="true"] { background: #dfeeda; border-color: #8db48e; }
 #chat-messages { gap: 18px; background-color: #f6f8f2; background-image: radial-gradient(#84a89825 .8px, transparent .8px), linear-gradient(160deg, #fffaf3, #f0f6f1); background-size: 20px 20px, 100% 100%; scrollbar-color: #bed0c2 transparent; }
 #chat-widget .chat-turn { gap: 8px; }
 #chat-widget .bot-msg { border-color: #e4e9e0; box-shadow: 0 3px 14px #2b4d3b04; }
@@ -151,6 +311,24 @@
 #chat-widget .chat-starter-copy strong { font-size: 13px; font-weight: 700; color: #314f43; line-height: 1.45; }
 #chat-widget .chat-starter-copy > span { font-size: 11px; line-height: 1.6; color: #788477; }
 #chat-widget .chat-starter-arrow { position: absolute; right: 12px; top: 25px; width: 15px; height: 15px; color: #86a078; }
+/* Suggested questions are immediately actionable and remain available during a conversation. */
+#chat-widget .chat-question-panel { flex-shrink: 0; min-width: 0; margin-top: 18px; }
+#chat-widget .chat-question-panel > h4 { margin: 0; color: #294a40; font-size: 18px; line-height: 1.5; font-weight: 700; }
+#chat-widget .chat-question-panel > .chat-question-hint { margin: 3px 0 12px; max-width: none; color: #61725e; font-size: 14px; line-height: 1.6; }
+#chat-widget .chat-question-topics { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+#chat-widget .chat-question-topics button { min-height: 38px; padding: 7px 12px; border: 1px solid #dbe5d6; border-radius: 100px; background: #fffdf8; color: #4e6857; font-size: 14px; line-height: 1.4; }
+#chat-widget .chat-question-topics button:hover { background: #edf5e7; border-color: #abc7a2; }
+#chat-widget .chat-question-topics button[aria-pressed="true"] { background: #2e6b59; border-color: #2e6b59; color: #fff; }
+#chat-widget .chat-question-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+#chat-widget .chat-question { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 82px; padding: 12px; border: 1px solid #dfe7d9; border-radius: 14px; background: #fffefb; color: #2e5144; text-align: left; transition: background .2s, border-color .2s; }
+#chat-widget .chat-question:hover { background: #edf5e7; border-color: #abc7a2; }
+#chat-widget .chat-question:disabled { opacity: .5; cursor: wait; }
+#chat-widget .chat-question-icon { display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border-radius: 11px; background: #edf4e5; color: #46765b; }
+#chat-widget .chat-question-icon svg { width: 19px; height: 19px; }
+#chat-widget .chat-question-copy { flex: 1; min-width: 0; }
+#chat-widget .chat-question-category { display: block; margin-bottom: 3px; color: #77866b; font-size: 12px; line-height: 1.4; }
+#chat-widget .chat-question-text { display: block; color: #2e5144; font-size: 15px; line-height: 1.55; font-weight: 600; overflow-wrap: anywhere; }
+#chat-widget .chat-question-chevron { width: 15px; height: 15px; color: #809873; }
 #chat-widget .chat-results-label { display: flex; align-items: center; gap: 6px; color: #57765f; font-size: 11px; }
 #chat-widget .chat-results-label svg { width: 15px; height: 15px; }
 #chat-widget .chat-results { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 0; }
@@ -275,6 +453,10 @@
     #chat-widget .chat-subtitle { font-size: 13px; }
     #chat-widget .chat-trip-actions button { font-size: 14px; padding: 8px 3px; gap: 4px; }
     #chat-widget .chat-welcome h3 { font-size: 26px; }
+    #chat-widget .chat-trip-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #chat-widget .chat-question-list { grid-template-columns: minmax(0, 1fr); }
+    #chat-widget .chat-question { min-height: 76px; }
+    #chat-widget .chat-question-topics button { min-height: 40px; padding-right: 10px; padding-left: 10px; }
 }
 
 /* Keep a generous conversation area beside the travel companion panel. */

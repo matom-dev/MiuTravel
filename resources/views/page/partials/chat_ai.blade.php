@@ -433,6 +433,17 @@
             <symbol id="miu-chat-arrow" viewBox="0 0 24 24">
                 <path d="M5 12h14m-5-5 5 5-5 5" />
             </symbol>
+            <symbol id="miu-chat-question" viewBox="0 0 24 24">
+                <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l-3 2v-8.5A8.5 8.5 0 1 1 21 11.5Z" />
+                <path d="M9 8a3 3 0 0 1 6 0c0 2-3 2-3 4m0 3h.01" />
+            </symbol>
+            <symbol id="miu-chat-food" viewBox="0 0 24 24">
+                <path d="M4 3v7m3-7v7M4 7h3M5.5 10v11M18 3c-4 3-4 9 0 9V3Zm0 9v9" />
+            </symbol>
+            <symbol id="miu-chat-sun" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+            </symbol>
         </defs>
     </svg>
     <button id="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-box">
@@ -454,6 +465,13 @@
                 <h2 id="chat-title">Miu Travel</h2><span
                     class="chat-subtitle">{{ __('Cùng bạn vẽ nên hành trình') }}</span>
             </div>
+            <div class="chat-banner-track" aria-hidden="true">
+                <div class="chat-banner-runner">
+                    <span class="chat-banner-facing">
+                        @include('page.partials.chat_banner_robot')
+                    </span>
+                </div>
+            </div>
             <svg class="chat-header-art" viewBox="0 0 260 90" aria-hidden="true">
                 <circle cx="193" cy="44" r="34" />
                 <circle cx="193" cy="44" r="27" />
@@ -469,6 +487,10 @@
         <div class="chat-workspace">
             <div class="chat-main">
                 <nav class="chat-trip-actions" aria-label="{{ __('Gợi ý bắt đầu trò chuyện') }}">
+                    <button id="chat-questions-toggle" type="button" aria-controls="chat-question-panel" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#miu-chat-question" /></svg>
+                        <span>{{ __('Câu hỏi gợi ý') }}</span>
+                    </button>
                     <button type="button" data-chat-prompt="{{ __('Gợi ý tour Phong Nha') }}"><svg viewBox="0 0 24 24"
                             aria-hidden="true">
                             <use href="#miu-chat-plane" />
@@ -479,8 +501,8 @@
                         </svg><span>{{ __('Lưu trú') }}</span></button>
                     <button type="button" data-chat-prompt="{{ __('Hướng dẫn đặt tour') }}"><svg viewBox="0 0 24 24"
                             aria-hidden="true">
-                            <use href="#miu-chat-ticket" />
-                        </svg><span>{{ __('Cách đặt') }}</span></button>
+                            <use href="#miu-chat-calendar" />
+                        </svg><span>{{ __('Hướng dẫn đặt tour') }}</span></button>
                 </nav>
                 <div id="chat-messages" role="log" aria-label="{{ __('Nội dung trò chuyện') }}" aria-live="polite"
                     aria-relevant="additions" tabindex="0"></div>
@@ -490,7 +512,7 @@
                         <svg class="chat-compose-icon" viewBox="0 0 24 24" aria-hidden="true">
                             <use href="#miu-chat-pin" />
                         </svg>
-                        <textarea id="message-input" placeholder="{{ __('Bạn muốn khám phá đâu?') }}"
+                        <textarea id="message-input" placeholder="{{ __('Miu có thể giúp gì cho bạn?') }}"
                             aria-label="{{ __('Tin nhắn của bạn') }}" maxlength="2000" rows="1"></textarea>
                         <button id="send-btn" type="submit" aria-label="{{ __('Gửi tin nhắn') }}" disabled><svg
                                 viewBox="0 0 24 24" aria-hidden="true">

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 128 64" role="img" aria-label="Miu">
+  <g fill="none" stroke="#2e6b59" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 50V16l19 23 19-23v34"/>
+    <path d="M70 31v19"/>
+    <path d="M89 31v9c0 8 4 11 11 11s11-3 11-11V31"/>
+  </g>
+  <circle cx="70" cy="18" r="4.5" fill="#db8550" stroke="none"/>
+</svg>

@@ -14,9 +14,42 @@
         let loaded = false;
         let lastFailed = null;
         let backdropPressed = false;
+        const questionTopics = [
+            {id: 'destinations', label: 'Điểm đến', icon: 'pin', questions: [
+                'Những địa điểm du lịch nổi tiếng ở Quảng Trị?',
+                'Có những tour khám phá Phong Nha nào?',
+                'Gợi ý điểm đến phù hợp cho gia đình có trẻ nhỏ.'
+            ]},
+            {id: 'itineraries', label: 'Lịch trình', icon: 'calendar', questions: [
+                'Gợi ý lịch trình du lịch Quảng Trị 2 ngày 1 đêm.',
+                'Một ngày ở Phong Nha nên tham quan những đâu?',
+                'Có tour nào phù hợp cho chuyến đi cuối tuần?'
+            ]},
+            {id: 'food', label: 'Ăn uống', icon: 'food', questions: [
+                'Những đặc sản nên thử khi đến Quảng Trị?',
+                'Đi Phong Nha nên thưởng thức những món ăn nào?',
+                'Tour có bao gồm bữa ăn không?'
+            ]},
+            {id: 'seasons', label: 'Thời điểm', icon: 'sun', questions: [
+                'Du lịch Quảng Trị mùa nào đẹp nhất?',
+                'Nên đi Phong Nha vào thời gian nào trong năm?',
+                'Cần chuẩn bị gì khi đi tham quan hang động?'
+            ]},
+            {id: 'stays', label: 'Lưu trú', icon: 'hotel', questions: [
+                'Gợi ý khách sạn và nơi lưu trú ở Phong Nha.',
+                'Có nơi lưu trú nào phù hợp cho gia đình?',
+                'Làm thế nào để kiểm tra giá và tình trạng phòng?'
+            ]},
+            {id: 'booking', label: 'Đặt tour', icon: 'ticket', questions: [
+                'Làm thế nào để đặt tour trên Miu Travel?',
+                'Làm sao để xem lịch khởi hành và số chỗ còn lại?',
+                'Khi đặt tour cho trẻ em cần cung cấp thông tin gì?'
+            ]}
+        ];
 
         function updateSend() {
             $('#send-btn').prop('disabled', sending || loading || !input.val().trim());
+            $(root).find('[data-chat-prompt], #chat-questions-toggle').prop('disabled', sending || loading);
         }
         function resizeInput() {
             input.css('height', 'auto');
@@ -25,6 +58,47 @@
         function scrollToEnd() { messages.scrollTop(messages[0].scrollHeight); }
         function travelIcon(name) {
             return $('<svg viewBox="0 0 24 24" aria-hidden="true" class="chat-detail-icon"><use href="#miu-chat-' + name + '"></use></svg>');
+        }
+        function questionPanel(parent) {
+            const panel = $('<section>', {id: 'chat-question-panel', class: 'chat-question-panel', 'aria-labelledby': 'chat-question-title'}).appendTo(parent);
+            $('<h4>', {id: 'chat-question-title', text: window.miuT('Bạn có thể hỏi Miu')}).appendTo(panel);
+            $('<p>', {class: 'chat-question-hint', text: window.miuT('Chọn một câu hỏi, Miu sẽ trả lời ngay.')}).appendTo(panel);
+            const topics = $('<div>', {class: 'chat-question-topics', role: 'group', 'aria-label': window.miuT('Chủ đề du lịch')}).appendTo(panel);
+            [{id: 'all', label: 'Gợi ý cho bạn'}, ...questionTopics].forEach(function (topic) {
+                $('<button>', {type: 'button', 'data-chat-topic': topic.id, 'aria-pressed': topic.id === 'all' ? 'true' : 'false', text: window.miuT(topic.label)}).appendTo(topics);
+            });
+            $('<div>', {class: 'chat-question-list'}).appendTo(panel);
+            renderQuestions(panel, 'all');
+            $('#chat-questions-toggle').attr('aria-expanded', 'true');
+            return panel;
+        }
+        function renderQuestions(panel, topicId) {
+            const list = panel.find('.chat-question-list').empty();
+            panel.find('[data-chat-topic]').each(function () {
+                $(this).attr('aria-pressed', $(this).attr('data-chat-topic') === topicId ? 'true' : 'false');
+            });
+            const topics = topicId === 'all' ? questionTopics : questionTopics.filter(topic => topic.id === topicId);
+            topics.forEach(function (topic) {
+                const questions = topicId === 'all' ? topic.questions.slice(0, 1) : topic.questions;
+                questions.forEach(function (question) {
+                    const text = window.miuT(question);
+                    const button = $('<button>', {type: 'button', class: 'chat-question', 'data-chat-prompt': text, disabled: sending || loading}).appendTo(list);
+                    $('<span>', {class: 'chat-question-icon', 'aria-hidden': 'true'}).append(travelIcon(topic.icon)).appendTo(button);
+                    const copy = $('<span>', {class: 'chat-question-copy'}).appendTo(button);
+                    $('<span>', {class: 'chat-question-category', text: window.miuT(topic.label)}).appendTo(copy);
+                    $('<span>', {class: 'chat-question-text', text: text}).appendTo(copy);
+                    $('<svg viewBox="0 0 24 24" class="chat-question-chevron" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>').appendTo(button);
+                });
+            });
+        }
+        function showQuestions(resetTopic) {
+            const existing = $('#chat-question-panel');
+            const panel = existing.length ? existing.prop('hidden', false) : questionPanel(messages);
+            if (existing.length && resetTopic) renderQuestions(panel, 'all');
+            $('#chat-questions-toggle').attr('aria-expanded', 'true');
+            if (dialog.open) {
+                messages.scrollTop(messages.scrollTop() + panel[0].getBoundingClientRect().top - messages[0].getBoundingClientRect().top - 16);
+            }
         }
         function setStatus(text, retry) {
             status.empty().append(document.createTextNode(text));
@@ -93,9 +167,9 @@
                 <div class="chat-welcome">
                     <div class="chat-welcome-hero">
                         <div class="chat-welcome-copy">
-                            <span class="chat-eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#miu-chat-pin" /></svg>Cùng bạn khám phá</span>
-                            <h3>Chuyến đi tiếp theo,<br>bạn muốn đến đâu?</h3>
-                            <p>Xin chào, mình là Miu! Cùng tìm tour yêu thích và một nơi nghỉ thật ưng cho chuyến đi của bạn nhé.</p>
+                            <span class="chat-eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#miu-chat-pin" /></svg><span class="chat-welcome-eyebrow"></span></span>
+                            <h3></h3>
+                            <p></p>
                         </div>
                         <div class="chat-welcome-art" aria-hidden="true">
                             <svg viewBox="0 0 190 165">
@@ -115,24 +189,11 @@
                             </svg>
                         </div>
                     </div>
-                    <div class="chat-suggestions">
-                        <button type="button" class="chat-suggestion" data-chat-prompt=window.miuT("Gợi ý tour Phong Nha")>
-                            <span class="chat-starter-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#miu-chat-compass" /></svg></span>
-                            <span class="chat-starter-copy"><strong>Khám phá tour</strong><span>Tour phù hợp với bạn</span></span>
-                            <svg class="chat-starter-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#miu-chat-arrow" /></svg>
-                        </button>
-                        <button type="button" class="chat-suggestion" data-chat-prompt=window.miuT("Tìm khách sạn ở Phong Nha")>
-                            <span class="chat-starter-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#miu-chat-hotel" /></svg></span>
-                            <span class="chat-starter-copy"><strong>Chọn nơi lưu trú</strong><span>Gợi ý nơi nghỉ</span></span>
-                            <svg class="chat-starter-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#miu-chat-arrow" /></svg>
-                        </button>
-                        <button type="button" class="chat-suggestion" data-chat-prompt=window.miuT("Hướng dẫn đặt tour")>
-                            <span class="chat-starter-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#miu-chat-ticket" /></svg></span>
-                            <span class="chat-starter-copy"><strong>Cách đặt tour</strong><span>Hướng dẫn từng bước</span></span>
-                            <svg class="chat-starter-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#miu-chat-arrow" /></svg>
-                        </button>
-                    </div>
                 </div>`);
+            messages.find('.chat-welcome h3').text(window.miuT('Xin chào, mình là Miu!'));
+            messages.find('.chat-welcome-copy > p').text(window.miuT('Miu giúp bạn khám phá điểm đến, lên lịch trình và tìm chuyến đi phù hợp. Bạn muốn tìm hiểu điều gì?'));
+            messages.find('.chat-welcome-eyebrow').text(window.miuT('Cùng bạn khám phá'));
+            questionPanel(messages.find('.chat-welcome'));
         }
         function loadHistory() {
             if (loading || sending) return;
@@ -142,15 +203,16 @@
             $.ajax({url: '/chat/messages', timeout: 10000}).done(function (items) {
                 messages.empty();
                 nodes.clear();
+                $('#chat-questions-toggle').attr('aria-expanded', 'false');
                 if (Array.isArray(items) && items.length) items.forEach(appendOne);
                 else welcome();
                 loaded = true;
                 setStatus('');
-                if (Array.isArray(items) && items.length) scrollToEnd();
-                else messages.scrollTop(0);
+                showQuestions(true);
             }).fail(function () {
                 if (!messages.children().length) welcome();
                 setStatus(window.miuT('Chưa tải được lịch sử. '), loadHistory);
+                showQuestions(true);
             }).always(function () { loading = false; updateSend(); });
         }
         function updateViewport() {
@@ -177,7 +239,8 @@
         function send(text, record) {
             if (!text || sending || loading) return;
             sending = true;
-            messages.find('.chat-welcome').remove();
+            messages.find('.chat-welcome, .chat-question-panel').remove();
+            $('#chat-questions-toggle').attr('aria-expanded', 'false');
             record = record || {text: text, requestId: requestId(), turn: appendOne({sender: 'user', message: text})};
             if (lastFailed === record) lastFailed = null;
             record.turn.find('.chat-delivery').remove();
@@ -228,7 +291,9 @@
             document.documentElement.classList.add('chat-modal-open');
             $(this).prop('hidden', true).attr('aria-expanded', 'true');
             resizeInput();
-            input[0].focus({preventScroll: true});
+            if (!messages.children().length) welcome();
+            showQuestions(true);
+            messages[0].focus({preventScroll: true});
             if (!loaded && !loading && !sending) loadHistory();
         });
         $('#chat-close').on('click', closeChat);
@@ -270,7 +335,23 @@
             }
         });
         $(root).on('click', '[data-chat-prompt]', function () {
-            input.val($(this).attr('data-chat-prompt')).trigger('input').trigger('focus');
+            if (sending || loading) return;
+            const text = ($(this).attr('data-chat-prompt') || '').trim();
+            send(text, lastFailed && lastFailed.text === text ? lastFailed : null);
+            messages[0].focus({preventScroll: true});
+        });
+        $(root).on('click', '[data-chat-topic]', function () {
+            renderQuestions($(this).closest('.chat-question-panel'), $(this).attr('data-chat-topic'));
+        });
+        $('#chat-questions-toggle').on('click', function () {
+            if (sending || loading) return;
+            const existing = $('#chat-question-panel');
+            if (existing.length && !existing.prop('hidden')) {
+                existing.prop('hidden', true);
+                $(this).attr('aria-expanded', 'false');
+                return;
+            }
+            showQuestions(false);
         });
         $('#chat-input').on('submit', function (event) {
             event.preventDefault();
