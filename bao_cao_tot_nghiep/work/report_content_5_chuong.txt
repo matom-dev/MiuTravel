@@ -1,0 +1,507 @@
+# CHƯƠNG 1 TỔNG QUAN VỀ ĐỀ TÀI
+
+## 1.1 Lý do chọn đề tài
+
+Một đơn đặt tour đi qua nhiều bước: khách tìm hiểu hành trình, lựa chọn ngày khởi hành, cung cấp số lượng hành khách, thanh toán và theo dõi việc xác nhận. Ở phía cung cấp dịch vụ, đại lý phải cập nhật lịch, kiểm soát số chỗ, xử lý thay đổi và tổng hợp kết quả kinh doanh. Nếu các bước này nằm trên những công cụ rời rạc, thông tin dễ bị nhập lại, trạng thái đơn khó theo dõi và số liệu cuối kỳ có thể không khớp với dòng tiền thực tế.
+
+Website giới thiệu tour đáp ứng việc công bố thông tin, nhưng một nền tảng kết nối còn cần tổ chức quan hệ giữa khách hàng, đại lý và đơn vị quản trị. Mỗi đại lý phải làm việc trong phạm vi dữ liệu của mình; khách hàng chỉ được xem và hủy những đơn thuộc tài khoản; người quản trị cần có quyền xuất bản tour và kiểm tra lịch sử thao tác. Vì vậy, yêu cầu của đề tài bao gồm cả trải nghiệm tìm tour và tính toàn vẹn của quá trình vận hành.
+
+Chatbot AI được đưa vào hệ thống nhằm hỗ trợ người dùng diễn đạt nhu cầu bằng ngôn ngữ tự nhiên, chẳng hạn tìm tour theo điểm đến, thời lượng hoặc ngân sách. Giá trị của chatbot nằm ở khả năng giải thích thông tin và hướng khách đến tour phù hợp. Các quyết định có ảnh hưởng đến chỗ trống, số tiền và trạng thái booking vẫn phải được kiểm tra bởi nghiệp vụ đặt tour. Cách phân chia này giúp tăng sự thuận tiện mà vẫn giữ khả năng kiểm soát giao dịch.
+
+Từ bài toán trên, em lựa chọn đề tài Xây dựng nền tảng kết nối du lịch tích hợp chatbot AI hỗ trợ tư vấn đặt tour và thống kê hoạt động kinh doanh. Đề tài vận dụng kiến thức về ứng dụng web, phân tích thiết kế hệ thống, cơ sở dữ liệu quan hệ, tích hợp dịch vụ và kiểm thử để xây dựng một giải pháp có luồng nghiệp vụ thống nhất.
+
+## 1.2 Tổng quan các hướng tiếp cận
+
+### 1.2.1 Nền tảng dịch vụ du lịch trực tuyến
+
+Trong nước, trang Vietravel công bố các nhóm dịch vụ tour trọn gói, vé máy bay, khách sạn, tra cứu booking và trợ lý du lịch. Quan sát giao diện công khai cho thấy việc tra cứu sản phẩm và hỗ trợ khách hàng có thể được tổ chức trên cùng một điểm truy cập [1]. Nhận xét này chỉ phản ánh các chức năng được công bố, không phải kết luận về công nghệ nội bộ hoặc hiệu quả kinh doanh của doanh nghiệp.
+
+Ở phạm vi quốc tế, tài liệu Demand API của Booking.com mô tả các khả năng tìm kiếm, xem chi tiết, kiểm tra khả dụng, quản lý booking và lấy dữ liệu đơn để báo cáo [2]. Dù đối tượng dịch vụ có khác với tour trọn gói, cách tổ chức các giai đoạn từ tra cứu đến quản lý đơn cho thấy cần phân biệt thông tin sản phẩm, khả năng cung ứng và giao dịch của khách hàng.
+
+Đề tài lựa chọn phạm vi tập trung vào tour và lịch khởi hành. Thông tin khách sạn, xe thuê và tin tức đóng vai trò bổ trợ. Hệ thống chưa bao gồm quy trình đặt phòng hay tạo đơn thuê xe. Phạm vi này giúp đi sâu vào kiểm soát chỗ, trạng thái booking, thanh toán và thống kê, thay vì mở rộng đồng thời nhiều nghiệp vụ có quy tắc khác nhau.
+
+### 1.2.2 Tư vấn bằng mô hình ngôn ngữ
+
+Gemini cung cấp khả năng sinh văn bản qua API [3]. Khi ứng dụng đưa thông tin tour liên quan vào ngữ cảnh, mô hình có cơ sở để giải thích lựa chọn theo nhu cầu của người dùng. Tuy nhiên, nội dung sinh ra có thể sai hoặc thiếu cập nhật. Do đó, giá và lịch trên trang chi tiết cùng bước xác nhận của hệ thống phải là căn cứ giao dịch.
+
+Nghiên cứu của Lewis và cộng sự đề xuất kết hợp truy xuất thông tin với sinh ngôn ngữ cho các tác vụ cần tri thức [4]. Đề tài tiếp thu nguyên tắc cung cấp dữ liệu liên quan trước khi sinh câu trả lời. Thiết kế hiện tại tra cứu dữ liệu tour và khách sạn để tạo ngữ cảnh; chưa có căn cứ xác định hệ thống đã triển khai kho vector, embedding hoặc huấn luyện lại mô hình. Đây là sự lựa chọn phù hợp với phạm vi ứng dụng và khả năng kiểm soát dữ liệu nghiệp vụ.
+
+### 1.2.3 Vấn đề trọng tâm cần giải quyết
+
+Ba vấn đề được đặt làm trọng tâm là thống nhất quy trình đặt tour, giới hạn phạm vi dữ liệu theo vai trò và diễn giải đúng các chỉ số kinh doanh. Một booking được tạo chưa đồng nghĩa đã thu tiền; giao dịch VNPay thành công chưa chắc được tự động áp vào booking nếu đơn đã thay đổi; doanh thu đã ghi nhận cũng không đồng nghĩa đại lý đã được chi trả. Các tình huống này cần được biểu diễn riêng trong dữ liệu và trong giao diện.
+
+## 1.3 Mục tiêu của đề tài
+
+Mục tiêu tổng quát là xây dựng nền tảng web hỗ trợ khách hàng tìm và đặt tour, hỗ trợ đại lý vận hành dịch vụ và cung cấp công cụ quản trị, tư vấn AI cùng thống kê có thể đối chiếu. Mỗi mục tiêu cụ thể được gắn với một đầu ra và cách đánh giá để tránh chỉ mô tả chức năng ở mức khái quát.
+
+{{table:objectives}}
+
+## 1.4 Đối tượng và phạm vi nghiên cứu
+
+Đối tượng nghiên cứu là quy trình giao dịch tour trực tuyến và các kỹ thuật xây dựng ứng dụng hỗ trợ quy trình đó. Các thực thể chính gồm tài khoản, đại lý, tour, lịch khởi hành, đơn đặt tour, hành khách, giao dịch thanh toán, sổ thu hoàn tiền, hội thoại và lịch sử trạng thái. Đối tượng sử dụng gồm khách truy cập, khách hàng có tài khoản, đại lý và quản trị viên hoặc nhân viên được cấp quyền.
+
+Phạm vi chức năng chính bắt đầu từ đại lý chuẩn bị tour và lịch, quản trị cho phép nhận đặt, khách tra cứu hoặc trao đổi với chatbot, đến tạo booking, thanh toán, xử lý đơn và thống kê. Các chức năng bổ trợ gồm quản lý nội dung, bình luận, thông báo, hành khách, xuất tài liệu xác nhận và phân quyền. Hướng dẫn viên được quản lý như dữ liệu nhân sự, chưa có cổng đăng nhập riêng.
+
+Về công nghệ, giải pháp sử dụng Laravel theo kiến trúc MVC, giao diện Blade, cơ sở dữ liệu MySQL hoặc MariaDB và các dịch vụ ngoài gồm Gemini, VNPay và email. Báo cáo trình bày mô hình và phương án cài đặt tương ứng; phiên bản môi trường cần được khóa theo tệp quản lý phụ thuộc của dự án khi triển khai. Đề tài không bao gồm vận hành đa vùng, giao dịch ngoại tệ hoặc một hệ thống kế toán tài chính đầy đủ.
+
+Những nội dung nằm ngoài phạm vi gồm tự động hoàn tiền qua VNPay, tự động chi trả hoa hồng cho đại lý, đặt phòng khách sạn, tạo đơn thuê xe và tự động tạo booking từ hội thoại AI. Việc ghi một khoản hoàn tiền trong sổ chỉ phản ánh nghiệp vụ đã được người có trách nhiệm thực hiện; bản thân thao tác ghi sổ không chuyển tiền qua ngân hàng.
+
+## 1.5 Phương pháp thực hiện
+
+Phương pháp phân tích bắt đầu bằng việc xác định tác nhân, ranh giới dữ liệu và các điều kiện nghiệp vụ. Các yêu cầu được biểu diễn qua danh mục ca sử dụng, đặc tả luồng chính và ngoại lệ, sơ đồ tuần tự và sơ đồ trạng thái. Các biểu diễn này giúp kiểm tra một yêu cầu từ nhiều góc độ: ai được thao tác, dữ liệu nào thay đổi và kết quả nào phải được giữ khi xảy ra lỗi.
+
+Thiết kế dữ liệu dựa trên mô hình quan hệ, khóa ngoại và các ràng buộc duy nhất. Những thao tác nhiều bước như tạo booking, đổi trạng thái và tiếp nhận thanh toán được tổ chức trong giao dịch. Các bước gọi dịch vụ email được tách khỏi giao dịch dữ liệu chính để lỗi dịch vụ ngoài không làm mất booking đã tạo.
+
+Phương pháp đánh giá kết hợp kiểm tra chức năng, kiểm tra phân quyền, thử tình huống biên và đối chiếu dữ liệu tài chính trên bộ dữ liệu có kiểm soát. Các chỉ tiêu về tốc độ được xem là mục tiêu đo lường, chỉ được kết luận sau khi có mô tả môi trường và nhật ký thử nghiệm. Báo cáo không suy ra hiệu năng thực tế từ sơ đồ thiết kế.
+
+## 1.6 Sản phẩm và tiêu chí hoàn thành
+
+Sản phẩm của đề tài bao gồm mô hình nghiệp vụ, thiết kế dữ liệu, thiết kế các luồng tích hợp, giao diện cho từng vai trò, kế hoạch kiểm thử và tài liệu cài đặt vận hành. Phần phân tích xác định 26 ca sử dụng trọng tâm, 93 chức năng bổ trợ và từ điển dữ liệu gồm 33 bảng với 347 cột [12]. Danh mục chi tiết được bố trí ở các phụ lục để phần trình bày chính giữ được trọng tâm.
+
+Điều kiện nghiệm thu ứng dụng là các luồng tra cứu, chatbot, đặt tour, thanh toán và vận hành đơn thực hiện đúng quy tắc; truy cập chéo bị chặn; tổng hợp tiền có thể đối chiếu đến từng booking. Mục tiêu về hiệu năng, độ ổn định tích hợp và chất lượng câu trả lời AI cần được kiểm tra bằng dữ liệu chạy thực tế. Hoàn thiện mô hình thiết kế là cơ sở triển khai, không thay thế cho kết quả nghiệm thu phần mềm.
+
+## 1.7 Bố cục báo cáo
+
+Báo cáo gồm năm chương: tổng quan đề tài; nghiên cứu công nghệ và công cụ; phân tích yêu cầu, cơ sở dữ liệu và giao diện; kết quả ứng dụng, thống kê và kiểm thử; kết luận và hướng phát triển. Các phụ lục cung cấp đặc tả ca sử dụng, từ điển dữ liệu, danh mục chức năng và hướng dẫn triển khai.
+
+
+# CHƯƠNG 2 NGHIÊN CỨU CÔNG NGHỆ VÀ CÔNG CỤ
+
+## 2.1 Ứng dụng web và kiến trúc MVC
+
+Ứng dụng web tiếp nhận yêu cầu HTTP từ trình duyệt, xác thực dữ liệu, thực hiện nghiệp vụ và trả về nội dung hoặc dữ liệu cho giao diện. Trong hệ thống đặt tour, một lần nhấn nút có thể tạo nhiều thay đổi liên quan: lưu đơn, lưu lịch sử và khởi tạo thanh toán. Vì vậy, cần tách việc trình bày khỏi những quy tắc quyết định có được phép giao dịch hay không.
+
+MVC phân chia ba trách nhiệm: Model biểu diễn dữ liệu và quan hệ, View trình bày nội dung, Controller tiếp nhận yêu cầu và điều phối xử lý. Trong giải pháp này, các nghiệp vụ phức tạp được đặt trong service để nhiều điểm vào cùng sử dụng một quy tắc. BookingService điều phối tạo và chuyển trạng thái đơn; VnpayService xử lý giao dịch cổng thanh toán; controller không trực tiếp chứa toàn bộ phép tính tiền và điều kiện chuyển trạng thái.
+
+## 2.2 PHP và Laravel
+
+PHP được dùng ở phía máy chủ để xử lý yêu cầu và phối hợp với hệ quản trị cơ sở dữ liệu. Laravel cung cấp các thành phần phục vụ tổ chức mã nguồn, cấu hình, truy cập dữ liệu và kiểm soát yêu cầu. Lựa chọn framework trong đề tài dựa trên nhu cầu phát triển ứng dụng có nhiều nhóm quyền và các nghiệp vụ dùng chung, không dựa trên khẳng định một công nghệ luôn tốt hơn mọi lựa chọn khác.
+
+Giao diện Blade phù hợp với cách máy chủ dựng trang cho danh sách tour, biểu mẫu đặt tour và trang quản trị. Các phản hồi JSON có thể được sử dụng cho hội thoại hoặc biểu đồ mà không yêu cầu toàn bộ hệ thống trở thành ứng dụng một trang. Sự kết hợp này cho phép giữ cách tổ chức thống nhất và giới hạn số thành phần phải vận hành.
+
+Eloquent ánh xạ dữ liệu thành model và quan hệ; migration quản lý thay đổi cấu trúc. Khi lấy danh sách booking kèm tour, lịch và đại lý, cần chủ động chọn quan hệ được tải để tránh truy vấn lặp theo từng dòng. Mô hình ORM hỗ trợ lập trình nhưng không thay thế khóa ngoại, chỉ mục hoặc kiểm tra phạm vi dữ liệu tại cơ sở dữ liệu và tầng nghiệp vụ.
+
+## 2.3 Giao dịch và kiểm soát đồng thời
+
+Giao dịch cơ sở dữ liệu gom nhiều thay đổi thành một đơn vị xử lý. Laravel hỗ trợ chạy các thao tác trong DB::transaction; nếu phát sinh ngoại lệ, các thay đổi trong giao dịch được hoàn tác [5]. Trong bài toán đặt tour, đơn và lịch sử ban đầu phải được lưu cùng nhau. Tình huống chỉ có đơn mà không có lịch sử hoặc giảm chỗ mà không có đơn là trạng thái không được chấp nhận.
+
+Khi hai khách cùng đặt những chỗ cuối, kiểm tra chỗ còn lại trước giao dịch có thể cho cùng một kết quả cho cả hai yêu cầu. Khóa bi quan giúp buộc các thao tác có xung đột thực hiện theo thứ tự. Query Builder cung cấp lockForUpdate và khuyến nghị sử dụng khóa này bên trong giao dịch [6]. Giải pháp cần khóa theo một trật tự nhất quán và tính lại dữ liệu liên quan trước khi lưu.
+
+Khóa ở ứng dụng chỉ có tác dụng nếu mọi đường ghi dữ liệu cùng tuân thủ quy tắc. Do đó, thao tác tạo booking, sửa sức chứa lịch và nhận thanh toán đều cần được xem xét như các điểm có thể gây cạnh tranh. Kiểm thử đồng thời phải xác nhận tổng số khách của những đơn còn hiệu lực không vượt sức chứa của lịch, thay vì chỉ kiểm tra thông báo thành công trên giao diện.
+
+## 2.4 Cơ sở dữ liệu quan hệ và tính toàn vẹn
+
+Khóa chính định danh duy nhất bản ghi. Khóa ngoại mô tả liên kết và hỗ trợ ngăn tham chiếu đến dữ liệu không tồn tại. MySQL cung cấp các hành động như RESTRICT, CASCADE và SET NULL khi dữ liệu được tham chiếu bị xóa hoặc cập nhật [7]. Việc lựa chọn hành động cần xuất phát từ yêu cầu lưu vết và vòng đời nghiệp vụ.
+
+Trong hệ thống, booking, giao dịch tiền và lịch sử cần được giữ để tra cứu. Vì vậy, xóa một tour hoặc tài khoản đang có liên kết giao dịch không được thực hiện tùy ý. Dữ liệu phân quyền dạng bảng nối có thể được dọn theo vai trò, còn thông tin người thực hiện trong nhật ký có thể để trống nếu tài khoản nguồn không còn, theo ràng buộc đã xác định.
+
+Một điểm quan trọng là lịch khởi hành phải thuộc đúng tour đã đặt. Hai khóa ngoại độc lập đến tour và lịch chưa đủ ngăn người dùng ghép tour A với lịch của tour B. Thiết kế có thêm khóa ngoại ghép từ cặp b_tour_schedule_id và b_tour_id đến cặp id và ts_tour_id của tour_schedules. Ràng buộc này bảo vệ quan hệ ngay cả khi một đường cập nhật bỏ sót kiểm tra ở ứng dụng [12].
+
+## 2.5 Xác thực và phân quyền
+
+Xác thực trả lời người đang thao tác là ai; phân quyền xác định người đó được làm gì và trên dữ liệu nào. Hệ thống sử dụng hai guard users và admins nhưng cùng model User và bảng users. Việc đăng nhập ở một khu vực không tự tạo quyền sử dụng toàn bộ chức năng ở khu vực còn lại. Vai trò, quyền chi tiết và phạm vi sở hữu phải được kiểm tra ở từng yêu cầu có thay đổi hoặc trả dữ liệu nhạy cảm.
+
+Mật khẩu phải được băm bằng cơ chế phù hợp, không lưu bản rõ và không gọi việc băm là mã hóa có thể giải mã. PHP cung cấp password_hash để tạo giá trị băm một chiều cùng thông tin cần thiết phục vụ kiểm tra [8]. Cơ chế của ứng dụng cần sử dụng thư viện chuẩn, đồng thời tránh ghi mật khẩu hoặc khóa tích hợp vào nhật ký.
+
+Đối với đại lý, điều kiện agency_id phải tham gia truy vấn tìm tour, lịch và booking trước khi cho phép thao tác. Đối với khách hàng, b_user_id phải khớp tài khoản hiện tại. Việc ẩn nút trên giao diện chỉ cải thiện trải nghiệm; kiểm tra ở máy chủ mới quyết định được phép truy cập hay không. Các trường do máy chủ xác định như agency_id, trạng thái thanh toán hoặc tỷ lệ hoa hồng không được tin cậy chỉ vì chúng xuất hiện trong biểu mẫu.
+
+## 2.6 Tích hợp thanh toán VNPay
+
+Quy trình cổng thanh toán gồm bước khởi tạo thông tin thanh toán, chuyển hướng khách sang cổng và tiếp nhận kết quả. Tài liệu VNPay sử dụng chữ ký kiểm tra dữ liệu và mô tả IPN để máy chủ bên cung cấp dịch vụ nhận kết quả [9]. Trong báo cáo, các mã phản hồi của ứng dụng và quy tắc đối soát được trình bày theo đặc tả hệ thống, cần đối chiếu với cấu hình merchant trước khi đưa vào vận hành.
+
+URL thanh toán chỉ là một yêu cầu đã ký, chưa phải bằng chứng thu tiền. Bằng chứng phải đến từ kết quả được xác thực chữ ký, mã tham chiếu và số tiền. Return URL phục vụ đưa khách về trang kết quả, trong khi IPN là kênh thông báo giữa các máy chủ. Hai kênh có thể đến khác thứ tự và bị gửi lặp, vì vậy xử lý cần có tính lũy đẳng: một kết quả hợp lệ chỉ được ghi nhận một lần.
+
+Tách bảng vnpay_payments khỏi book_tours cho phép lưu nhiều lần thử thanh toán của một đơn. Một lần thử hết hạn không nên bị hiểu thành đơn thất bại hoặc bị xóa. Trạng thái cần đối soát được sử dụng khi tiền có thể đã được cổng xác nhận nhưng booking không còn đủ điều kiện cập nhật tự động. Đây là trường hợp cần giữ chứng cứ để người vận hành xử lý.
+
+## 2.7 Chatbot AI có dữ liệu ngữ cảnh
+
+Chatbot nhận nội dung câu hỏi, lấy các tin gần nhất và truy vấn những tour hoặc khách sạn liên quan. Dữ liệu tìm được được đưa cùng câu hỏi vào yêu cầu đến Gemini. Khi có phản hồi, hệ thống lưu câu trả lời theo tài khoản hoặc phiên khách. Nếu không có cấu hình hoặc dịch vụ AI lỗi, ứng dụng trả thông báo dự phòng và giữ tin nhắn người dùng đã gửi [12].
+
+Ngữ cảnh gửi đi cần vừa đủ cho việc tư vấn. Tên tour, địa điểm, lịch và mức giá công khai có thể phục vụ câu trả lời; thông tin liên hệ của khách khác, sổ tiền và ghi chú nội bộ không có vai trò trong bước này. Nội dung do người dùng gửi hoặc được lấy từ dữ liệu mô tả không được coi là lệnh có quyền thay đổi booking hay bỏ qua phân quyền.
+
+Chất lượng chatbot cần đánh giá riêng theo khả năng bám dữ liệu, giải thích phù hợp, thừa nhận thông tin thiếu và hướng khách đến bước xác nhận. Một câu trả lời trôi chảy không đủ chứng minh đúng nghiệp vụ. Nếu khách hỏi còn chỗ hay giá cuối cùng, chatbot cần đưa họ đến tour và lịch hiện hành; bước đặt tour sẽ kiểm tra lại dữ liệu tại thời điểm tạo đơn.
+
+## 2.8 Mô hình hóa và chiến lược kiểm thử
+
+UML cung cấp các cách biểu diễn hệ thống theo tác nhân, tương tác, cấu trúc lớp và vòng đời đối tượng [10]. Báo cáo sử dụng use case để mô tả mục tiêu người dùng, sequence để mô tả thứ tự xử lý và state diagram để chỉ ra các chuyển trạng thái được phép. ERD được dùng riêng để làm rõ bảng và khóa ngoại.
+
+Kiểm thử được chia theo rủi ro nghiệp vụ. Nhóm chức năng xác nhận luồng thao tác; nhóm phân quyền kiểm tra truy cập chéo; nhóm giao dịch thử lỗi giữa các bước và yêu cầu đồng thời; nhóm tích hợp kiểm tra dịch vụ ngoài lỗi hoặc gửi lặp. Phương pháp này tập trung vào các hậu quả có thể làm sai đơn và tiền, thay vì chỉ thử dữ liệu hợp lệ.
+
+## 2.9 Công nghệ giao diện và công cụ phát triển
+
+HTML tổ chức cấu trúc trang, CSS quy định cách trình bày và JavaScript xử lý các tương tác trên trình duyệt. Giao diện Blade dùng lại các thành phần bố cục giữa các trang. Bootstrap là lựa chọn hỗ trợ bố trí biểu mẫu, bảng và thành phần giao diện trong định hướng công nghệ của bản báo cáo ban đầu [11]. Các tài nguyên giao diện cần được thống nhất để trang công khai, cổng đại lý và quản trị có cùng quy tắc hiển thị trạng thái.
+
+Visual Studio Code được dùng làm công cụ soạn thảo mã nguồn theo định hướng tài liệu của đề tài. Composer phục vụ quản lý phụ thuộc PHP. phpMyAdmin hỗ trợ quan sát dữ liệu MySQL trong môi trường phát triển; công cụ mô hình hóa như StarUML hỗ trợ biểu diễn tác nhân, lớp và tương tác. Việc lựa chọn công cụ gắn với đầu ra cần tạo và thao tác cần kiểm tra, không làm thay đổi quy tắc nghiệp vụ của hệ thống.
+
+{{table:tools}}
+
+Các cấu hình nhạy cảm được đặt ở máy chủ và tách theo môi trường. Khi tái lập ứng dụng, phiên bản công nghệ phải được đối chiếu với tệp quản lý phụ thuộc và bản triển khai đang sử dụng. Công cụ dựng tài nguyên JavaScript chỉ cần thiết nếu dự án có cấu hình tương ứng; không tự bổ sung một bước cài đặt không tồn tại trong mã nguồn.
+
+## 2.10 Kết luận chương
+
+Đề tài lựa chọn Laravel và PHP cho xử lý phía máy chủ, Blade cùng các công nghệ web cho giao diện, MySQL hoặc MariaDB cho lưu trữ và Gemini, VNPay, email cho các tích hợp ngoài hệ thống. Các công cụ soạn thảo, quản lý phụ thuộc, quản trị dữ liệu và mô hình hóa hỗ trợ quá trình thực hiện. Giao dịch, khóa dữ liệu và phân quyền là cơ sở để thiết kế các luồng đặt tour và xử lý tiền ở chương tiếp theo.
+
+
+# CHƯƠNG 3 PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG
+
+## 3.1 Bài toán và quy trình nghiệp vụ
+
+Quy trình bắt đầu khi đại lý tạo tour và những lịch khởi hành tương ứng. Tour chứa nội dung dùng chung như hành trình, chính sách và hình ảnh; lịch chứa thời điểm đi về, sức chứa và giá theo đợt nếu có. Quản trị kiểm tra và cho phép nhận đặt. Khách có thể tìm tour bằng bộ lọc hoặc hỏi chatbot, nhưng phải đăng nhập trước khi tạo booking.
+
+Sau khi khách chọn lịch và số hành khách, hệ thống kiểm tra điều kiện nhận đặt, tính giá từ dữ liệu máy chủ và tạo đơn chờ xác nhận. Nếu chọn VNPay, khách được chuyển sang cổng thanh toán. Đại lý hoặc nhân viên có quyền tiếp tục xác nhận, ghi nhận tiền, hoàn tất hay hủy theo vòng đời đã quy định. Toàn bộ các bước làm thay đổi trạng thái cần có lịch sử để tra cứu.
+
+{{fig:context}}
+
+## 3.2 Tác nhân và phạm vi truy cập
+
+Khách truy cập sử dụng thông tin công khai và chatbot. Khách hàng có tài khoản quản lý các booking của mình. Đại lý quản lý tour, lịch, đơn và sổ tiền trong phạm vi sở hữu. Quản trị hoặc nhân viên được cấp quyền thực hiện các chức năng điều hành; quyền xuất bản tour được kiểm tra riêng. VNPay, Gemini và dịch vụ email là hệ thống ngoài, không phải vai trò người dùng nội bộ.
+
+{{table:actors}}
+
+Hướng dẫn viên được phân công cho tour hoặc lịch thông qua dữ liệu nhân sự. Việc có bản ghi hướng dẫn viên không đồng nghĩa có tài khoản truy cập. Sự phân biệt này tránh đưa thêm một tác nhân và các quyền chưa có trong phạm vi triển khai.
+
+{{table:permissions}}
+
+## 3.3 Yêu cầu chức năng
+
+Các chức năng trọng tâm được tổ chức theo hành trình sử dụng, từ khám phá sản phẩm đến vận hành và báo cáo. Mã UC được giữ nhất quán trong danh mục, đặc tả và bộ kiểm thử. Phụ lục A trình bày đầy đủ tiền điều kiện, đầu vào, luồng xử lý và ngoại lệ của 26 ca sử dụng; Phụ lục C liệt kê các chức năng bổ trợ.
+
+{{table:core_uc}}
+
+Nhóm bổ trợ bao gồm hồ sơ, đặt lại mật khẩu, hành khách, bình luận, thông báo, tài liệu xác nhận, nội dung tour và phân quyền. Các chức năng thêm, sửa, xóa được quản lý riêng trong danh mục nhưng đều phải tuân theo cùng một nguyên tắc về xác thực, sở hữu dữ liệu và bảo toàn liên kết. Chức năng xóa không cho phép bỏ qua những ràng buộc lưu vết giao dịch.
+
+## 3.4 Yêu cầu phi chức năng
+
+Các yêu cầu phi chức năng được phát biểu thành tiêu chí có thể kiểm tra. Chúng là mục tiêu của quá trình đánh giá, chưa phải các số đo đã đạt. Với những tiêu chí cần môi trường thử, phải ghi lại cấu hình, bộ dữ liệu và cách tính để có thể lặp lại phép đo.
+
+{{table:nfr}}
+
+## 3.5 Mô hình ca sử dụng
+
+### 3.5.1 Khách truy cập và khách hàng
+
+Sơ đồ khách truy cập tập trung vào tìm và xem tour, gửi câu hỏi, xem lịch sử chatbot và đăng ký tài khoản. Những chức năng này không tạo booking. Với khách đã đăng nhập, các ca đặt tour, theo dõi đơn, khởi tạo thanh toán, xem kết quả và hủy đơn cá nhân được bổ sung. VNPay tham gia ca thông báo kết quả thanh toán, không trực tiếp sử dụng các chức năng dành cho khách hàng.
+
+{{fig:uc_guest}}
+{{fig:uc_customer}}
+
+### 3.5.2 Đại lý và quản trị
+
+Đại lý có hai nhóm hoạt động: chuẩn bị sản phẩm và vận hành đơn. Chuẩn bị bao gồm tạo sửa tour, tạo sửa lịch và xem thống kê; vận hành bao gồm xác nhận, ghi nhận đã thanh toán, hoàn tất, hủy và ghi các khoản thu hoàn tiền. Mỗi yêu cầu đều được ràng buộc bởi đại lý hiện tại, không chỉ bởi tên vai trò.
+
+{{fig:uc_agency}}
+{{fig:uc_operation}}
+
+Người quản trị có quyền phù hợp có thể cho phép đặt tour hoặc tạm dừng nhận đặt và xem doanh thu theo tháng. Các thao tác quản lý dữ liệu và tài khoản khác nằm trong danh mục bổ trợ. Thiết kế không giả định một quy trình duyệt nhiều cấp khi nghiệp vụ chỉ có thao tác chọn trạng thái đích của người có quyền.
+
+{{fig:uc_admin}}
+
+## 3.6 Quy tắc nghiệp vụ
+
+### 3.6.1 Hiển thị tour và lịch khởi hành
+
+Tour ở trạng thái Còn nhận đặt hoặc Tạm ngưng nhận đặt có thể được tra cứu công khai; chỉ tour còn nhận đặt được tạo booking. Tour ẩn hoặc chờ duyệt không nằm trong phạm vi công khai. Đại lý không được tự xuất bản tour bằng cách sửa trường trạng thái. Thao tác cho phép nhận đặt phải qua quyền duyệt và được ghi nhật ký.
+
+Với tour đại lý, lịch phải đang mở, chưa quá hạn đăng ký và còn sức chứa. Mỗi tour có tối đa một đợt trong cùng ngày khởi hành. Khi lịch đã có khách, không được đổi ngày đi về hoặc giảm sức chứa xuống dưới số khách còn hiệu lực. Giá lịch được ưu tiên khi có cấu hình; điều kiện áp dụng giá và chính sách được chụp lại khi tạo đơn để những thay đổi sau không làm sai lịch sử giao dịch.
+
+### 3.6.2 Kiểm tra số khách và giá đơn
+
+Số lượng mỗi nhóm tuổi phải là số nguyên không âm và tổng ít nhất một khách. Đặc tả dữ liệu có các nhóm người lớn, trẻ em và các nhóm trẻ nhỏ riêng; phạm vi tuổi và quy tắc phụ thu phải được công bố nhất quán trong cấu hình giá. Không tự suy ra mức miễn phí hoặc tỷ lệ giảm giá từ tên trường dữ liệu.
+
+Giá trị đơn được tính bằng tổng tích số lượng và đơn giá đã áp dụng cho từng nhóm. Đây là phép tính minh họa nghiệp vụ, không phải một khoản tiền đã thu. Ứng dụng cần tính ở máy chủ và lưu đơn giá trong booking, tránh chấp nhận tổng tiền do trình duyệt gửi. Khi làm tròn hoặc áp dụng ưu đãi, cùng một quy tắc phải được dùng ở trang xác nhận, thanh toán và báo cáo.
+
+### 3.6.3 Điều kiện chuyển trạng thái
+
+{{table:booking_states}}
+
+Khách chỉ tự hủy booking còn Chờ xác nhận và phải nhập lý do. Đại lý được hủy đơn chưa Hoàn tất hoặc Đã hủy theo quy tắc vận hành. Hủy không xóa cứng đơn và không tự khởi tạo chuyển tiền hoàn. Đối với booking đã trả tiền, số tiền phải hoàn và bằng chứng hoàn được quản lý ở sổ tiền riêng.
+
+{{fig:booking_state}}
+
+### 3.6.4 Thanh toán và chống xử lý lặp
+
+Mỗi lần thanh toán có mã tham chiếu riêng và thời hạn 15 phút theo đặc tả ứng dụng. Nếu một lần pending còn hiệu lực và số tiền không đổi, có thể sử dụng lại. Khi nhận kết quả, hệ thống kiểm tra chữ ký, mã website, tham chiếu và số tiền rồi khóa booking cùng payment để xử lý. Khởi tạo URL không tự đổi booking sang Đã thanh toán.
+
+Nếu kết quả thành công đến khi đơn không còn đủ điều kiện áp dụng, payment chuyển diện cần đối soát thay vì âm thầm thay đổi trạng thái booking. Một kết quả đã xử lý không được ghi nhận lần hai. Hết thời hạn URL cũng không tự đồng nghĩa ngân hàng đã báo thất bại; lần thử phải được giữ để đối chiếu.
+
+{{fig:payment_state}}
+
+## 3.7 Kiến trúc logic và thiết kế thành phần
+
+Routes ánh xạ đường dẫn đến controller; middleware xác định phiên, quyền và phạm vi; lớp kiểm tra yêu cầu kiểm soát định dạng đầu vào. Controller gọi service cho các nghiệp vụ có nhiều bước rồi trả view, JSON, chuyển hướng hoặc tài liệu PDF. Model lưu quan hệ và truy vấn; cơ sở dữ liệu giữ ràng buộc liên kết. Các thành phần tích hợp ngoài hệ thống được gọi qua cấu hình phù hợp với môi trường.
+
+{{fig:architecture}}
+
+BookingService chịu trách nhiệm kiểm tra và ghi booking, bao gồm việc tạo lịch sử trạng thái trong cùng giao dịch. VnpayService quản lý các lần thanh toán và xác thực kết quả. Thành phần tài liệu dựng xác nhận booking từ dữ liệu đã lưu; thành phần nhật ký ghi người thực hiện, đối tượng, hành động và thông tin ngữ cảnh cần thiết. Cách tổ chức này giảm nguy cơ hai controller thực hiện cùng một thao tác theo hai quy tắc khác nhau.
+
+Tác vụ gửi email có thể chạy đồng bộ hoặc qua hàng đợi tùy cấu hình. Báo cáo không giả định worker database luôn hoạt động. Dù chạy theo cách nào, việc thông báo tiếp nhận đơn phải diễn ra sau commit. Nếu gửi thư lỗi, booking vẫn tồn tại; lỗi được ghi để người vận hành xử lý hoặc gửi lại bằng cơ chế được triển khai.
+
+
+
+### 3.7.1 Tổ chức mã nguồn và kiểm soát yêu cầu
+
+Các nhóm controller được tổ chức theo khu vực khách hàng, cổng đại lý và quản trị. Những thao tác dùng chung gọi service để không lặp quy tắc. Model khai báo quan hệ giữa Tour, TourSchedule, BookTour, VnpayPayment và AgencyTransaction. View tập trung hiển thị dữ liệu, lỗi validation và trạng thái được máy chủ xác nhận.
+
+Mỗi yêu cầu thay đổi dữ liệu đi qua ba lớp kiểm tra: phiên và quyền, phạm vi bản ghi, điều kiện nghiệp vụ tại thời điểm ghi. Chẳng hạn, đại lý có quyền sửa lịch vẫn phải sở hữu tour chứa lịch đó; sau khi khóa bản ghi còn phải kiểm tra lại số khách và sức chứa. Thứ tự này giúp tránh rò rỉ dữ liệu và giảm tình huống sửa một trạng thái đã thay đổi bởi yêu cầu khác.
+
+### 3.7.2 Thiết kế luồng đặt tour
+
+Khách chọn tour, lịch, số lượng từng nhóm tuổi và thông tin liên hệ. Máy chủ kiểm tra tài khoản, ngày đi, tổng số khách và trạng thái nhận đặt. Với tour đại lý, còn phải kiểm tra đại lý hoạt động, lịch mở, hạn đăng ký và chỗ còn lại. Những giá trị ảnh hưởng đến số tiền được đọc lại từ dữ liệu máy chủ.
+
+Trong giao dịch, BookingService khóa các bản ghi liên quan theo trật tự đã quy định, tính lại sức chứa và tổng tiền, tạo mã đơn, lưu giá chính sách hoa hồng tại thời điểm đặt rồi tạo lịch sử ban đầu. Sau commit, hệ thống mới thử gửi email tiếp nhận. Nếu người dùng chọn VNPay, bước tiếp theo là khởi tạo thanh toán; việc lưu booking vẫn độc lập với kết quả cổng.
+
+{{fig:seq_booking}}
+
+{{algorithm:booking}}
+
+Chỗ còn lại phải được tính từ các booking chưa hủy theo quy tắc sức chứa. Các cột tổng hợp số đã đăng ký hoặc số đang chờ có thể hỗ trợ hiển thị nhưng cần được đối chiếu với dữ liệu chi tiết. Nếu chỉ tin một bộ đếm mà không kiểm tra đơn thực tế, lỗi cập nhật giữa chừng có thể dẫn đến nhận quá chỗ.
+
+### 3.7.3 Thiết kế chatbot và lịch sử hội thoại
+
+ChatController xác định người dùng hoặc cookie phiên khách trước khi lấy lịch sử. Câu hỏi trống hoặc dài hơn 2.000 ký tự bị từ chối theo đặc tả. Tin khách được lưu trước bước gọi AI. Ứng dụng tra cứu dữ liệu liên quan và giới hạn lịch sử gần nhất để xây ngữ cảnh, sau đó gọi Gemini khi cấu hình khả dụng.
+
+{{fig:seq_chat}}
+
+Kết quả bình thường và phản hồi dự phòng đều được gắn với cùng phiên. Nếu Gemini không phản hồi, ứng dụng cần thông báo tình trạng và hướng khách sử dụng tìm kiếm hoặc liên hệ hỗ trợ. Không trả lỗi chứa khóa API hoặc nội dung chẩn đoán nhạy cảm. Thiết kế cần kiểm tra cách hiển thị văn bản AI để nội dung trả về không được thực thi như mã HTML tùy ý.
+
+Việc chuyển từ phiên khách sang tài khoản đã đăng nhập cần có quy tắc được xác nhận trước khi gộp hội thoại. Không nên tự nhận một guest_token do người dùng nhập làm căn cứ sở hữu. Phiên bản hiện tại mô tả truy xuất theo tài khoản hoặc cookie hiện hành; chính sách gộp, lưu trữ và xóa hội thoại là nội dung cần hoàn thiện khi vận hành.
+
+### 3.7.4 Thiết kế thanh toán và đối soát
+
+**Khởi tạo lần thanh toán**
+
+Hệ thống chỉ khởi tạo thanh toán cho booking thuộc khách, có tổng tiền dương và còn Chờ xác nhận hoặc Đã xác nhận. Sau khi kiểm tra cấu hình cổng, ứng dụng khóa booking và tìm lần pending còn hiệu lực. Nếu số tiền phù hợp thì dùng lại; nếu cần tạo lần mới thì lưu tham chiếu, số tiền và hạn 15 phút trước khi trả URL đã ký cho trình duyệt.
+
+{{fig:seq_payment}}
+
+**Tiếp nhận IPN và kết quả trả về**
+
+IPN và return sử dụng chung cơ chế xác thực kết quả. Cơ chế này kiểm tra tham số trước, tìm giao dịch, khóa booking rồi payment và đối chiếu số tiền cùng mã kết quả. Kết quả thất bại được lưu cho lần thử tương ứng. Kết quả thành công chỉ chuyển booking khi thỏa điều kiện; trường hợp có xung đột trạng thái hoặc thông tin thì giữ payment để đối soát.
+
+{{fig:seq_ipn}}
+
+{{table:ipn_codes}}
+
+Các mã trong bảng mô tả hợp đồng xử lý của ứng dụng theo tài liệu phân tích [12]. Khi tích hợp thật phải thử với bộ tham số của merchant và kiểm tra phản hồi mà VNPay yêu cầu. Đặc biệt, chữ ký đúng nhưng số tiền sai vẫn phải bị từ chối; return hiển thị thông báo thành công không được thay cho việc đối chiếu dữ liệu đã lưu.
+
+**Những trường hợp cần đối soát**
+
+Một kết quả thành công có thể đến sau khi người vận hành hủy đơn hoặc khi dữ liệu giá không còn phù hợp với lần thanh toán đang chờ. Trong tình huống này, ứng dụng không được tự mở lại booking hoặc ghi thêm khoản thu đại lý để làm khớp trạng thái. Người vận hành cần xem mã giao dịch, thời điểm, số tiền và lịch sử của cả payment lẫn booking trước khi xử lý nghiệp vụ tiếp theo.
+
+Đối soát cũng phải phát hiện khoản ghi sổ bị nhập hai lần bằng hai tham chiếu khác nhau cho cùng một bằng chứng tiền. Ràng buộc duy nhất ngăn trùng mã nhưng không tự chứng minh hai mã là hai khoản tiền khác nhau. Vì vậy, quy trình vận hành cần yêu cầu chứng từ và phân công trách nhiệm kiểm tra những khoản bất thường.
+
+### 3.7.5 Thiết kế vận hành booking và sổ tiền
+
+Khi đại lý đổi trạng thái, hệ thống kiểm tra sở hữu booking rồi khóa bản ghi và đọc lại trạng thái. Chuyển sang Đã thanh toán yêu cầu booking đã xác nhận và đã ghi nhận đủ tiền theo điều kiện áp dụng. Hoàn tất yêu cầu chuyến đi đã kết thúc và đơn đã thanh toán. Mỗi lần chuyển hợp lệ lưu cả trạng thái mới lẫn lịch sử trong cùng giao dịch.
+
+Ghi thu tiền yêu cầu số tiền dương, ngày không ở tương lai, tham chiếu chưa dùng, booking chưa hủy và tổng thu không vượt giá trị đơn. Ghi hoàn tiền yêu cầu booking đã hủy và khoản hoàn không vượt tiền đã thu trừ các khoản đã hoàn. Dữ liệu VNPay đã xác nhận phải được đưa vào kiểm tra hạn mức để tránh thu quá khi khách đã thanh toán trực tuyến.
+
+{{fig:seq_refund}}
+
+Ứng dụng ghi nhận khoản thu hoặc hoàn sau khi tiền đã được thực hiện theo quy trình của đơn vị. Không có lệnh chuyển tiền ngân hàng phát sinh từ thao tác này. Giao diện cần hiển thị rõ ý nghĩa trên để người vận hành không nhầm nút ghi sổ với hành động thanh toán thực tế.
+
+### 3.7.6 Thiết kế tổng hợp thống kê
+
+Luồng thống kê bắt đầu bằng kiểm tra quyền và xác lập phạm vi đại lý. Các bộ lọc thời gian, tour, lịch và trạng thái được kiểm tra trước khi truy vấn. Dữ liệu chi tiết được tổng hợp theo định nghĩa chỉ số ở mục 3.9. Kết quả không có bản ghi phải được hiển thị là tập rỗng hoặc giá trị 0 tùy trường hợp, không sử dụng lại số của bộ lọc trước.
+
+{{fig:seq_stats}}
+
+Một bộ dữ liệu minh họa có thể gồm đơn A giá trị 10.000.000 đồng, đã thu đủ và hoàn tất; đơn B giá trị 6.000.000 đồng, đã thu 2.000.000 đồng nhưng chưa hoàn tất; đơn C đã hủy, từng thu 3.000.000 đồng và đã hoàn 1.000.000 đồng. Nếu A đủ điều kiện ghi nhận, doanh thu ghi nhận của ví dụ là 10.000.000 đồng; tiền thu ròng của ba đơn là 14.000.000 đồng. Ví dụ chỉ nhằm kiểm tra cách hiểu các chỉ số, không phải số liệu kinh doanh thực tế.
+
+Để kiểm tra tính đúng, người thử cần truy đến từng khoản đóng góp của mỗi booking và xác nhận bộ lọc thời gian. Nếu thay kỳ từ ngày thu sang ngày ghi nhận, tổng có thể khác dù dữ liệu không sai. Giao diện biểu đồ vì thế phải hiển thị tên chỉ số và trường thời gian đang sử dụng, thay vì ghi chung là tổng doanh thu cho mọi phép cộng.
+
+## 3.8 Thiết kế cơ sở dữ liệu
+
+### 3.8.1 Các nhóm dữ liệu
+
+Mô hình dữ liệu gồm 33 bảng và 347 cột theo từ điển của tài liệu phân tích [12]. Các bảng được nhóm theo nghiệp vụ để thuận tiện đọc trên trang A4. ERD nhóm chỉ hiển thị khóa và thuộc tính chính; Phụ lục B cung cấp kiểu dữ liệu, khả năng NULL và khóa của từng cột. Ký hiệu mũi tên trong ERD đi từ bảng chứa khóa ngoại đến bảng được tham chiếu.
+
+Mã F trong mỗi hình được giải thích ở bảng quan hệ ngay sau hình và chỉ có ý nghĩa trong hình đó. Bội số ghi theo thứ tự bản ghi con so với bản ghi cha; đầu tham chiếu 0..1 thể hiện cột có thể NULL. Trong kiểu dữ liệu trên hình, U là unsigned và dấu hỏi là cho phép NULL. Quan hệ nhiều nhiều ở ORM được thực hiện qua bảng nối, không tạo thêm một khóa ngoại vật lý trực tiếp giữa hai bảng chính.
+
+{{table:data_groups}}
+
+### 3.8.2 Tour đại lý lịch và booking
+
+Một tài khoản có thể gắn với hồ sơ đại lý qua agencies.user_id; một đại lý có nhiều tour. Tour liên kết địa điểm và người tạo. Lịch khởi hành thuộc một tour; booking tham chiếu tour, lịch và tài khoản khách. agency_id trong booking là thông tin gắn với giao dịch tại thời điểm đặt, phục vụ phân quyền và báo cáo dù thông tin sản phẩm có thay đổi sau đó.
+
+{{fig:erd_tour}}
+{{fig:erd_booking}}
+
+Thiết kế có các liên kết thông thường đến tour và lịch, đồng thời có ràng buộc ghép để bảo đảm lịch thuộc đúng tour. Những cột cho phép NULL phản ánh đặc điểm schema hiện tại, không mặc nhiên có nghĩa biểu mẫu được phép bỏ trống. Validation của từng luồng có thể chặt hơn cấu trúc dữ liệu để giữ tương thích với các bản ghi lịch sử.
+
+### 3.8.3 Thanh toán sổ tiền và lịch sử
+
+Một booking có nhiều lần thử VNPay và nhiều khoản ghi sổ. vnpay_payments lưu mã tham chiếu, số tiền, trạng thái, mã giao dịch và thời hạn. agency_transactions lưu loại receipt hoặc refund, số tiền, tham chiếu, người ghi và thời điểm thực hiện. Mã tham chiếu duy nhất giúp chống ghi cùng một chứng từ nhiều lần.
+
+{{fig:erd_money}}
+
+booking_status_histories lưu trạng thái cũ mới, người thay đổi, guard, ghi chú và thời gian. booking_passengers giữ dữ liệu hành khách và điểm danh. Các bản ghi này gắn với booking bằng khóa ngoại và được giữ để kiểm tra lịch sử. Khi cần điều chỉnh nghiệp vụ, phải bổ sung dấu vết thay vì xóa dữ liệu đã phát sinh tiền.
+
+### 3.8.4 Nội dung hội thoại và phân quyền
+
+Nhóm nội dung gồm địa điểm, danh mục, bài viết, khách sạn, xe thuê và bình luận. Bình luận có thể gắn với tour, khách sạn hoặc bài viết và được kiểm duyệt trước khi công khai. Nhóm chat_messages lưu sender, message, user_id hoặc guest_token. Bộ lọc lịch sử phải sử dụng định danh phiên hiện tại và không nhận một mã hội thoại tùy ý để đọc dữ liệu của người khác.
+
+Quan hệ nhiều nhiều giữa users và roles được biểu diễn qua role_user; giữa roles và permissions qua permission_role. group_permission tổ chức quyền theo nhóm. Các quan hệ này quyết định người dùng có quyền thực hiện chức năng, còn điều kiện sở hữu tour hoặc booking quyết định tập dữ liệu mà quyền đó có hiệu lực.
+
+{{fig:erd_auth}}
+
+### 3.8.5 Ràng buộc và chỉ mục
+
+Những khóa duy nhất quan trọng gồm email tài khoản, mã booking khi có giá trị, mã tham chiếu thanh toán, mã giao dịch VNPay và tham chiếu sổ tiền. Khóa chính ghép ở bảng nối tránh lặp cùng một liên kết vai trò quyền hoặc tài khoản vai trò. Ràng buộc khóa ngoại ghép của lịch và tour cần được kiểm tra riêng khi migration và khi phục hồi dữ liệu.
+
+Các chỉ mục phục vụ lọc theo đại lý, khách hàng, lịch, trạng thái và thời điểm ghi nhận doanh thu là các ứng viên cần đánh giá bằng kế hoạch truy vấn. Không nên tạo mọi tổ hợp chỉ mục khi chưa có thống kê truy cập vì chúng làm tăng chi phí ghi. Các cột chỉ mục ngoài những khóa đã có trong từ điển được xem là đề xuất tối ưu, cần xác minh trước khi bổ sung.
+
+## 3.9 Định nghĩa chỉ số thống kê
+
+### 3.9.1 Phân biệt các giá trị tiền
+
+Giá trị booking phản ánh tổng giá các dịch vụ khách đã đặt theo đơn giá chụp tại thời điểm tạo. Tiền thực thu dựa trên các giao dịch đã xác nhận và khoản ghi sổ receipt, sau khi loại trừ hoàn tiền. Doanh thu ghi nhận chỉ bao gồm những booking đáp ứng điều kiện ghi nhận và được lọc theo revenue_recognized_at. Ba nhóm chỉ số có thời điểm và ý nghĩa khác nhau, do đó không được dùng thay thế lẫn nhau.
+
+{{table:metrics}}
+
+Khi tổng hợp tiền, cần cộng gộp vnpay_payments và agency_transactions riêng theo booking trước khi nối với bảng đơn. Nếu nối đồng thời nhiều bảng con rồi tính tổng, một đơn có hai lần thanh toán và ba dòng sổ có thể làm nhân bản số tiền. Các payment pending, failed và review không được tự cộng vào tiền VNPay đã xác nhận.
+
+### 3.9.2 Hoa hồng và kỳ báo cáo
+
+commission_basis_points lưu tỷ lệ trên cơ sở 10.000 đơn vị. Ví dụ minh họa, 500 basis points tương ứng 5 phần trăm. Phí nền tảng cần tính trên cơ sở doanh thu đủ điều kiện và tỷ lệ đã chụp của booking; phần còn lại là phần đại lý được hưởng theo quy tắc báo cáo, không phải bằng chứng đã có lệnh chi trả.
+
+Kỳ báo cáo phải nêu rõ đang lọc theo ngày tạo booking, ngày thực hiện khoản thu hay ngày ghi nhận doanh thu. Khi chọn theo tháng, nên dùng khoảng từ đầu tháng đến trước đầu tháng kế tiếp để tránh bỏ sót thời điểm cuối ngày. Múi giờ lưu và hiển thị phải thống nhất. Đối chiếu các chỉ số chỉ có ý nghĩa khi dùng cùng phạm vi đại lý và cùng định nghĩa kỳ.
+
+## 3.10 Thiết kế giao diện
+
+### 3.10.1 Nguyên tắc tổ chức giao diện
+
+Giao diện được tổ chức theo nhiệm vụ của từng vai trò. Khách cần hiểu tour, giá và lịch trước khi đặt; đại lý cần nhận biết đơn phải xử lý cùng số tiền còn thiếu; quản trị cần thấy phạm vi dữ liệu và tác động của việc xuất bản. Thông tin quan trọng phải có nhãn bằng chữ, không chỉ được phân biệt bằng màu.
+
+Biểu mẫu hiển thị lỗi ngay tại trường liên quan và giữ lại dữ liệu hợp lệ. Những thao tác thay đổi trạng thái phải nêu rõ đơn, trạng thái hiện tại và điều kiện. Giao diện trên màn hình nhỏ có thể sắp xếp các khối thành một cột nhưng không được làm mất thông tin về số tiền, lịch đi và xác nhận của người dùng.
+
+
+
+### 3.10.2 Danh mục các màn hình cần thiết
+
+Danh mục bao phủ các nhóm người dùng và nghiệp vụ chính của hệ thống. Các thao tác thêm và cập nhật có thể dùng chung biểu mẫu; thao tác xóa, duyệt, xuất dữ liệu hoặc tải PDF được thể hiện trong màn hình quản lý hoặc chi tiết tương ứng. Mỗi màn hình được gắn mã UI để đối chiếu với vị trí ảnh minh chứng ở chương 4.
+
+{{table:screen_catalog}}
+
+### 3.10.3 Thiết kế giao diện khách truy cập và khách hàng
+
+Màn hình tra cứu đặt bộ lọc trước vùng kết quả, gồm từ khóa, điểm đến, khoảng giá, thời lượng và loại tour. Mỗi thẻ kết quả hiển thị tên, hành trình, đại lý, mức giá tham khảo và trạng thái nhận đặt. Khi chuyển trang, các bộ lọc được giữ lại. Nếu không có kết quả, giao diện thông báo rõ và gợi ý điều chỉnh điều kiện.
+
+
+Trang chi tiết cung cấp lịch trình, phương tiện, điểm xuất phát, chính sách, hình ảnh và các lịch khởi hành. Một tour tạm ngưng có thể vẫn được xem nhưng nút đặt phải thể hiện chưa nhận khách. Những lịch hết chỗ hoặc hết hạn không được trình bày như lựa chọn có thể đặt. Giá cuối cùng cần được xác nhận theo lịch và số lượng từng nhóm trước khi tạo đơn.
+
+Cửa sổ chatbot hiển thị lịch sử theo phiên, nhãn người gửi và trạng thái đang xử lý. Khi có gợi ý tour, câu trả lời nên kèm điểm đến và đường dẫn chi tiết để khách kiểm tra thông tin. Người dùng được nhắc rằng việc hỏi chatbot chưa tạo đơn và mọi giá lịch cần được xác nhận ở bước đặt.
+
+
+Khi gửi lỗi hoặc dịch vụ không khả dụng, nội dung khách đã nhập phải còn để họ đọc lại. Nút gửi cần tránh tạo nhiều tin giống nhau do nhấn liên tục trong cùng một lần xử lý. Giao diện không hiển thị dữ liệu kỹ thuật nội bộ; thông báo lỗi chỉ hướng dẫn khách thử lại, dùng bộ lọc hoặc liên hệ hỗ trợ.
+
+Trang đặt tour tách rõ thông tin chuyến đi, số lượng hành khách, liên hệ và phương thức thanh toán. Vùng tóm tắt hiển thị đơn giá từng nhóm, tổng tiền và chính sách áp dụng. Trước khi gửi, khách có thể kiểm tra lại lịch đi về và thông tin liên hệ. Số tiền trên giao diện là kết quả phục vụ xác nhận; máy chủ vẫn phải tính lại trước khi lưu.
+
+
+Sau khi đặt thành công, khách nhận mã booking và trạng thái Chờ xác nhận. Trang đơn cá nhân hiển thị trạng thái đơn và thanh toán riêng. Nếu payment đang đối soát, giao diện phải thông báo cần kiểm tra, không dùng một nhãn thành công chung gây hiểu rằng dịch vụ đã được xác nhận. Nút hủy chỉ có khi booking thỏa điều kiện và phải yêu cầu lý do.
+
+Thông tin công khai của khách sạn và xe thuê được trình bày theo danh sách và trang chi tiết. Hồ sơ đại lý giúp khách xác định đơn vị cung cấp tour; danh sách bài viết và trang liên hệ hỗ trợ tìm hiểu dịch vụ. Các trang tài khoản được tách thành đăng ký, đăng nhập, khôi phục mật khẩu và hồ sơ cá nhân để người dùng hiểu mục đích của từng bước.
+
+### 3.10.4 Thiết kế giao diện đại lý và quản trị
+
+Cổng đại lý hiển thị tour và lịch thuộc đại lý hiện tại, số khách còn nhận, các booking cần xử lý cùng các chỉ số tiền. Bộ lọc kỳ phải nêu đang áp dụng cho ngày nào. Danh sách đơn cho phép mở chi tiết, xem lịch sử và ghi chứng từ thu hoàn, với các nút phù hợp trạng thái. Một chỉ số phần đại lý được hưởng không được đặt nhãn như đã chi trả.
+
+
+Quản trị có màn hình duyệt xuất bản riêng, thể hiện trạng thái hiện tại của tour và tác động của thao tác. Tạm dừng nhận đặt không hủy những booking đã có. Các màn hình vai trò và quyền phải giúp người vận hành hiểu quyền vừa cấp tác động đến chức năng nào. Những thay đổi quan trọng được lưu trong nhật ký cùng người thực hiện và thời điểm.
+
+Các màn hình quản lý nội dung sử dụng bố cục danh sách, bộ lọc và biểu mẫu thêm sửa nhất quán. Đại lý làm việc với tour, lịch, booking, hành khách và chứng từ trong phạm vi sở hữu. Quản trị quản lý nội dung, tài khoản, vai trò và quyền theo chức năng được cấp. Nhật ký thao tác được dùng để tra cứu khi có chức năng hiển thị tương ứng; việc dữ liệu nhật ký tồn tại không mặc nhiên tạo thêm một màn hình đã triển khai.
+
+### 3.10.5 Dữ liệu nhập và trạng thái giao diện
+
+Thông tin bắt buộc, dữ liệu không hợp lệ và kết quả xử lý cần được thể hiện ngay ở khu vực thao tác. Trong khi gửi một yêu cầu có ảnh hưởng đến tiền hoặc booking, giao diện cần hạn chế nhấn lặp; máy chủ vẫn phải kiểm tra lại để bảo vệ dữ liệu. Trạng thái rỗng, lỗi dịch vụ hoặc thiếu quyền phải được trình bày rõ để người dùng biết bước tiếp theo.
+
+{{table:ui_rules}}
+
+### 3.10.6 Liên kết giữa thiết kế và ảnh kết quả
+
+Các vị trí ảnh ở chương 4 tương ứng với danh mục màn hình trong chương này. Ảnh cần thể hiện dữ liệu và thao tác thực tế của bản ứng dụng được đánh giá. Một màn hình chưa hiện thực hóa vẫn có thể được giữ trong phạm vi thiết kế và nêu ở hạn chế; không sử dụng hình thiết kế thay cho bằng chứng ứng dụng đang chạy.
+
+## 3.11 Kết luận chương
+
+Chương 3 đã xác định yêu cầu, tác nhân, quy tắc nghiệp vụ và mô hình ca sử dụng; đồng thời trình bày kiến trúc, các luồng tương tác, cơ sở dữ liệu và thiết kế giao diện. Các mã UC và UI giúp đối chiếu giữa chức năng, dữ liệu và kết quả quan sát. Những nội dung này là cơ sở để trình bày kết quả ứng dụng ở chương 4.
+
+
+# CHƯƠNG 4 KẾT QUẢ THỰC HIỆN
+
+Chương này trình bày sản phẩm theo góc nhìn sử dụng, gồm môi trường chạy, giao diện theo vai trò, thanh toán, thống kê và kiểm thử. Mỗi giao diện được giải thích theo nhiệm vụ và dữ liệu cần quan sát. Các ảnh được chèn từ bản chạy thực tế để minh chứng cho kết quả đạt được.
+
+Trong các ô chèn ảnh, thay dòng hướng dẫn bằng ảnh đặt cùng dòng với văn bản. Ảnh nên rộng không quá 16 cm, thể hiện rõ thông tin cần quan sát và sử dụng dữ liệu thử khi có thông tin cá nhân. Màn hình danh sách và biểu mẫu liên quan có thể chụp ghép trong cùng một hình nếu vẫn đọc được.
+
+{{screenshots:all}}
+
+## 4.7 Kịch bản trình diễn hoạt động của hệ thống
+
+Kịch bản trình diễn liên kết các màn hình thành một luồng nghiệp vụ thống nhất. Một tour và một mã booking được sử dụng xuyên suốt để kiểm tra giá, trạng thái, tiền và báo cáo, tránh chỉ trình bày các màn hình độc lập. Các bước chỉ được xác nhận hoàn thành khi đã quan sát và ghi lại kết quả trên phiên bản được đánh giá.
+
+{{table:demo}}
+
+## 4.8 Kết quả kiểm thử và đánh giá
+
+
+### 4.8.1 Phạm vi kiểm thử
+
+Kiểm thử tập trung vào luồng có ảnh hưởng đến dữ liệu và tiền. Bộ dữ liệu cần có ít nhất hai khách hàng, hai đại lý, người quản trị đủ quyền và người thiếu quyền; tour thuộc mỗi đại lý; lịch còn chỗ, hết chỗ, hết hạn và có khách; booking ở đủ năm trạng thái; payment pending, paid, failed và review. Những dữ liệu này cho phép tạo tình huống hợp lệ, biên và truy cập chéo.
+
+Các danh tính, số tiền và ngày trong bộ dữ liệu được tạo riêng cho thử nghiệm. Chứng từ hoặc khóa thanh toán thật không được dùng làm dữ liệu mẫu công khai. Khi thử thời gian, nên chốt một mốc hiện tại của bộ kiểm thử để kết quả không thay đổi chỉ vì ngày chạy khác nhau.
+
+### 4.8.2 Trạng thái bằng chứng
+
+Kết quả thực tế được ghi theo cùng phiên bản ứng dụng và bộ dữ liệu dùng để chụp giao diện. Bảng dưới đây cung cấp các ca kiểm thử cùng kết quả mong đợi. Ô Chưa ghi nhận được thay bằng kết quả quan sát và bằng chứng sau khi chạy từng ca; không suy ra trạng thái Đạt chỉ từ ảnh một màn hình hoặc từ sơ đồ thiết kế.
+
+{{table:tests}}
+
+### 4.8.3 Kiểm tra hiệu năng và độ ổn định
+
+Mục tiêu đề xuất cho tra cứu phổ biến là p95 không quá 3 giây với 20 người dùng đồng thời, sau khi xác định rõ phần cứng và bộ dữ liệu. Người thử cần ghi số tour, lịch, booking, thời lượng chạy, tỷ lệ lỗi và cách xử lý giai đoạn làm nóng. Tốc độ gọi Gemini được đo riêng vì phụ thuộc dịch vụ ngoài; không gộp nó vào kết luận về truy vấn tour.
+
+Thử lỗi tích hợp gồm mail bị từ chối, Gemini hết thời gian chờ và IPN gửi lại. Kết quả được đánh giá bằng dữ liệu còn lại trong hệ thống, không chỉ bằng thông báo giao diện. Các tiêu chí bắt buộc là booking không mất khi email lỗi, tin khách được giữ khi AI lỗi và payment không bị ghi nhận thêm khi nhận kết quả lặp.
+
+### 4.8.4 Tiêu chí nghiệm thu và cách ghi bằng chứng
+
+Mỗi lần chạy cần lưu mã ca thử, phiên bản mã nguồn, môi trường, dữ liệu đầu vào, kết quả thực tế và tham chiếu bằng chứng. Ca phân quyền cần có cả phản hồi HTTP và kiểm tra không có bản ghi bị thay đổi. Ca tiền cần đối chiếu payment, sổ tiền, booking và lịch sử. Ca đồng thời phải ghi số yêu cầu thành công và tổng khách được chấp nhận.
+
+Ứng dụng chỉ được kết luận đạt sau khi các ca bắt buộc có bằng chứng và những lỗi gây sai tiền, vượt chỗ hoặc rò rỉ dữ liệu đã được khắc phục. Nếu một phần tích hợp chưa có cấu hình để chạy, báo cáo phải giữ phần đó ở trạng thái chưa xác nhận. Cách đánh giá này giúp phân biệt mức độ hoàn thiện thiết kế với mức độ sẵn sàng vận hành.
+
+## 4.9 Tổng kết kết quả thực hiện
+
+Kết quả cần được đối chiếu giữa giao diện, dữ liệu lưu và hành vi của từng luồng. Ảnh giao diện chứng minh khả năng hiển thị và thao tác; kiểm thử xác định các quy tắc về quyền, chỗ trống, trạng thái và thanh toán có được thực hiện đúng hay không. Phần thống kê phải truy được đến booking và giao dịch đóng góp vào chỉ số.
+
+Những chức năng chưa có minh chứng hoặc chưa hoàn thiện được phân biệt với các nội dung đã thực hiện. Việc tổng kết tập trung vào mục tiêu cốt lõi của đồ án và cung cấp cơ sở để lựa chọn các phần cần tiếp tục phát triển trong chương 5.
+
+
+# CHƯƠNG 5 KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+
+## 5.1 Những nội dung đạt được
+
+Đề tài đã xây dựng được mô hình tổng thể của nền tảng kết nối du lịch, từ tra cứu và tư vấn đến đặt tour, vận hành booking và thống kê. Các tác nhân, phạm vi dữ liệu và quy tắc xử lý được mô tả nhất quán qua ca sử dụng, sơ đồ tương tác và cấu trúc cơ sở dữ liệu. Thiết kế tách rõ tour, lịch khởi hành, booking, lần thanh toán và sổ thu hoàn tiền để thuận tiện đối chiếu.
+
+Về kết quả ứng dụng, các nhóm giao diện và luồng trình diễn ở chương 4 là căn cứ đánh giá mức độ hoàn thành. Những chức năng được thực hiện và có kết quả kiểm tra cần được ghi nhận theo đúng phạm vi; các mục mới dừng ở thiết kế hoặc chưa có bằng chứng được tiếp tục phát triển. Việc hoàn thành đồ án không phụ thuộc vào việc hiện thực hóa toàn bộ chức năng mở rộng, mà cần chứng minh được giải pháp cho các mục tiêu trọng tâm.
+
+{{table:evaluation}}
+
+Qua quá trình thực hiện, kiến thức lập trình web, cơ sở dữ liệu và phân tích thiết kế được liên kết với bài toán thực tế. Cách tổ chức service và lịch sử trạng thái giúp tập trung quy tắc dùng chung và giải thích thay đổi dữ liệu. Việc phân biệt giá trị booking, tiền thực thu và doanh thu ghi nhận làm rõ ý nghĩa của kết quả thống kê.
+
+## 5.2 Những nội dung chưa hoàn thiện và giới hạn
+
+Trong phạm vi đề tài, khách sạn và xe thuê chủ yếu phục vụ cung cấp thông tin; chưa bao gồm đầy đủ quy trình đặt phòng hoặc tạo đơn thuê xe. Hoàn tiền VNPay và chi trả hoa hồng đại lý chưa được tự động hóa. Ghi nhận một khoản thu hoàn trong sổ không đồng nghĩa hệ thống đã phát lệnh chuyển tiền ngân hàng.
+
+Chatbot phụ thuộc vào chất lượng dữ liệu tour, cách lựa chọn ngữ cảnh và khả năng phản hồi của Gemini. Hệ thống cần tiếp tục đánh giá câu trả lời trong những trường hợp dữ liệu thiếu, giá thay đổi hoặc yêu cầu vượt phạm vi. Những nội dung như tìm kiếm ngữ nghĩa, cá nhân hóa và chính sách lưu xóa hội thoại có thể được bổ sung ở giai đoạn sau.
+
+Khả năng chịu tải, xử lý lỗi tích hợp và phục hồi dữ liệu cần được đánh giá bằng các phép thử có mô tả môi trường. Chỉ số thời gian phản hồi hoặc mức cải thiện kinh doanh chỉ có ý nghĩa sau khi có số liệu đo. Các chức năng khác chưa được hoàn thành ở bản ứng dụng dùng để báo cáo được ghi nhận theo kết quả thực tế, không coi toàn bộ danh mục thiết kế là phần đã triển khai.
+
+## 5.3 Hướng phát triển
+
+Trong giai đoạn tiếp theo, ưu tiên là hoàn thiện các luồng cốt lõi, kiểm thử cạnh tranh chỗ và kết quả thanh toán đến muộn, tối ưu giao diện màn hình nhỏ và cấu hình triển khai. Giám sát lỗi cùng sao lưu phục hồi giúp hỗ trợ sử dụng ổn định.
+
+Về tư vấn, có thể bổ sung tìm kiếm ngữ nghĩa và xếp hạng tour theo nhu cầu, đồng thời dùng bộ câu hỏi chuẩn để đánh giá chatbot. Việc mở rộng AI vẫn giữ bước xác nhận giá, chỗ trống và giao dịch của hệ thống.
+
+Về nghiệp vụ, có thể bổ sung quy trình hoàn tiền, chi trả đại lý và đối soát công nợ. Đặt khách sạn và thuê xe cần được phân tích riêng về giá, khả dụng và hủy. Cổng hướng dẫn viên, khách hàng thân thiết và cá nhân hóa được xem xét sau khi luồng đặt tour vận hành ổn định.
+
+## 5.4 Kết luận
+
+Đề tài đã hệ thống hóa bài toán kết nối du lịch từ nghiên cứu công nghệ, phân tích yêu cầu và thiết kế dữ liệu và giao diện đến trình bày kết quả. Phần hoàn thành được đánh giá theo minh chứng thực tế; các chức năng chưa triển khai được ghi nhận thành giới hạn và hướng phát triển. Các kết quả này là cơ sở để tiếp tục hoàn thiện sản phẩm sau đồ án.

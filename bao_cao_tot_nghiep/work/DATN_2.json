@@ -1,0 +1,31 @@
+{
+  "sections": [
+    {
+      "page_width": "7772400",
+      "page_height": "10058400",
+      "top_margin": "791845",
+      "bottom_margin": "791845",
+      "left_margin": "1080135",
+      "right_margin": "720090",
+      "header_distance": "457200",
+      "footer_distance": "457200"
+    }
+  ],
+  "media": [
+    "word/media/image1.png",
+    "word/media/image2.png",
+    "word/media/image3.png",
+    "word/media/image4.png",
+    "word/media/image5.png",
+    "word/media/image6.png",
+    "word/media/image7.png",
+    "word/media/image8.png",
+    "word/media/image9.png",
+    "word/media/image10.png",
+    "word/media/image11.png",
+    "word/media/image12.png",
+    "word/media/image13.png"
+  ],
+  "paragraphs": 1022,
+  "tables": 23
+}
