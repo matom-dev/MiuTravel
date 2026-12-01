@@ -239,6 +239,17 @@ class Tour extends Model
 
     public function createOrUpdate($request , $id ='')
     {
+        return \Illuminate\Support\Facades\DB::transaction(function () use ($request, $id) {
+            if ($id) {
+                static::whereKey($id)->lockForUpdate()->firstOrFail();
+            }
+
+            return $this->persistTour($request, $id);
+        }, 3);
+    }
+
+    private function persistTour($request, $id = '')
+    {
         $params = $request->except([
             'images',
             'album_images',
@@ -477,6 +488,8 @@ class Tour extends Model
             return;
         }
 
+        $ids = array_filter(array_merge([$request->tour_leader_id], (array) $request->tour_guide_ids));
+        TourGuide::whereIn('id', $ids)->orderBy('id')->lockForUpdate()->get();
         $tour->guideAssignments()->delete();
 
         if ($request->tour_leader_id) {
@@ -495,6 +508,9 @@ class Tour extends Model
                 'tga_guide_id' => $guideId,
                 'tga_role' => 'guide',
             ]);
+        }
+        foreach ($tour->schedules()->whereDoesntHave('guideAssignments')->orderBy('id')->get() as $schedule) {
+            app(\App\Services\GuideSchedulingService::class)->assertAvailable($tour, $schedule);
         }
     }
 

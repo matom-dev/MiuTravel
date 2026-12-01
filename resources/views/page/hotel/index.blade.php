@@ -338,6 +338,11 @@
         grid-template-columns: 280px minmax(0, 1fr);
     }
 
+    .hotel-results-sidebar {
+        position: sticky;
+        top: 112px;
+    }
+
     .hotel-results-main {
         min-width: 0;
     }
@@ -351,8 +356,7 @@
         border: 1px solid #dfe6ed;
         border-radius: 8px;
         overflow: hidden;
-        position: sticky;
-        top: 18px;
+        position: static;
     }
 
     .hotel-filter-panel__header {
@@ -662,6 +666,10 @@
             display: block;
         }
 
+        .hotel-results-sidebar {
+            position: static;
+        }
+
         .hotel-filter-toggle {
             align-items: center;
             background: #fff;
@@ -778,7 +786,7 @@
         </div>
 
         <div class="hotel-results-layout">
-            <div>
+            <div class="hotel-results-sidebar">
                 @include('page.common.hotelFilters')
             </div>
 

@@ -52,11 +52,18 @@ class TourSchedule extends Model
 
     public function getRemainingSeatsAttribute()
     {
-        $reserved = $this->bookTours()->where('b_status', '!=', BookTour::STATUS_CANCELLED)
+        $reserved = $this->getAttributes()['reserved_seats'] ?? $this->bookTours()->reservingSeats()
             ->selectRaw('SUM(COALESCE(b_number_adults, 0) + COALESCE(b_number_children, 0) + COALESCE(b_number_child6, 0) + COALESCE(b_number_child2, 0)) AS seats')
             ->value('seats');
 
         return max(0, (int) $this->ts_number_guests - (int) $reserved);
+    }
+
+    public function scopeWithReservedSeats($query)
+    {
+        return $query->addSelect(['reserved_seats' => BookTour::reservingSeats()
+            ->whereColumn('b_tour_schedule_id', 'tour_schedules.id')
+            ->selectRaw('COALESCE(SUM(COALESCE(b_number_adults,0) + COALESCE(b_number_children,0) + COALESCE(b_number_child6,0) + COALESCE(b_number_child2,0)),0)')]);
     }
 
     public function guideAssignments()

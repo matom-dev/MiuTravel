@@ -1,6 +1,9 @@
 <article id="customer-booking-detail" class="cb-detail" data-booking-url="{{ route('my.tour.show', $book->id) }}">
     <div class="cb-detail-heading"><div><span class="cb-eyebrow">{{ $book->display_code }}</span><h2>{{ $book->tour ? public_content($book->tour->t_title) : __('Thông tin tour đang cập nhật') }}</h2><span class="cb-meta">{{ __('Ngày/giờ đặt:') }} {{ $book->created_at?->format('d/m/Y H:i') ?: '—' }}</span></div>@include('page.auth.partials.booking_status')</div>
     <div class="cb-detail-message" role="status" hidden></div>
+    @if($book->hold_expires_at && in_array((int)$book->b_status, [1, 2], true))
+        <p class="cb-detail-hint" role="status">{{ $book->hold_expired ? __('Đơn đã hết thời hạn giữ chỗ. Vui lòng đặt lại hoặc liên hệ tư vấn nếu đã chuyển tiền.') : __('Giữ chỗ đến :time. Vui lòng hoàn tất thanh toán trước thời điểm này.', ['time' => $book->hold_expires_at->format('d/m/Y H:i')]) }}</p>
+    @endif
     <div class="cb-trip-facts">
         <div><span>{{ __('Ngày khởi hành') }}</span><strong>{{ $book->b_start_date?->format('d/m/Y') ?: '—' }}</strong></div>
         <div><span>{{ __('Ngày về') }}</span><strong>{{ $book->b_end_date?->format('d/m/Y') ?: '—' }}</strong></div>
@@ -31,7 +34,7 @@
     @if($book->b_cancel_reason)<div class="cb-detail-note cb-detail-note--cancel"><strong>{{ __('Lý do hủy:') }}</strong><p translate="no">{{ $book->b_cancel_reason }}</p></div>@endif
     <div class="cb-detail-actions">
         <a href="{{ route('my.tour.confirmation', $book->id) }}" class="cb-button cb-button--quiet"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> {{ __('Tải phiếu xác nhận') }}</a>
-        @if(in_array((int)$book->b_status, [\App\Models\BookTour::STATUS_PENDING, \App\Models\BookTour::STATUS_CONFIRMED], true))<a class="cb-button cb-button--primary" href="{{ route('vnpay.checkout', $book->id) }}"><i class="fa fa-credit-card" aria-hidden="true"></i> {{ __('Thanh toán online') }}</a>@endif
+        @if(!$book->hold_expired && in_array((int)$book->b_status, [\App\Models\BookTour::STATUS_PENDING, \App\Models\BookTour::STATUS_CONFIRMED], true))<a class="cb-button cb-button--primary" href="{{ route('vnpay.checkout', $book->id) }}"><i class="fa fa-credit-card" aria-hidden="true"></i> {{ __('Thanh toán online') }}</a>@endif
     </div>
     @if((int)$book->b_status === \App\Models\BookTour::STATUS_PENDING)
     <details class="cb-disclosure cb-disclosure--cancel" @if($errors->has('cancel_reason')) open @endif><summary>{{ __('Hủy đơn đặt tour') }}<i class="fa fa-angle-down" aria-hidden="true"></i></summary><div class="cb-disclosure-body">

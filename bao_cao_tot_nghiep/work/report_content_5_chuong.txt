@@ -56,7 +56,7 @@ Phương pháp đánh giá kết hợp kiểm tra chức năng, kiểm tra phân
 
 ## 1.6 Sản phẩm và tiêu chí hoàn thành
 
-Sản phẩm của đề tài bao gồm mô hình nghiệp vụ, thiết kế dữ liệu, thiết kế các luồng tích hợp, giao diện cho từng vai trò, kế hoạch kiểm thử và tài liệu cài đặt vận hành. Phần phân tích xác định 26 ca sử dụng trọng tâm, 93 chức năng bổ trợ và từ điển dữ liệu gồm 33 bảng với 347 cột [12]. Danh mục chi tiết được bố trí ở các phụ lục để phần trình bày chính giữ được trọng tâm.
+Sản phẩm của đề tài bao gồm mô hình nghiệp vụ, thiết kế dữ liệu, thiết kế các luồng tích hợp, giao diện cho từng vai trò, kế hoạch kiểm thử và tài liệu cài đặt vận hành. Phần phân tích xác định 26 ca sử dụng trọng tâm, 93 chức năng bổ trợ và từ điển dữ liệu gồm 33 bảng với 347 cột cơ sở và bốn cột bổ sung cho giữ chỗ cùng ngữ cảnh hội thoại [12]. Danh mục chi tiết được bố trí ở các phụ lục để phần trình bày chính giữ được trọng tâm.
 
 Điều kiện nghiệm thu ứng dụng là các luồng tra cứu, chatbot, đặt tour, thanh toán và vận hành đơn thực hiện đúng quy tắc; truy cập chéo bị chặn; tổng hợp tiền có thể đối chiếu đến từng booking. Mục tiêu về hiệu năng, độ ổn định tích hợp và chất lượng câu trả lời AI cần được kiểm tra bằng dữ liệu chạy thực tế. Hoàn thiện mô hình thiết kế là cơ sở triển khai, không thay thế cho kết quả nghiệm thu phần mềm.
 
@@ -254,11 +254,11 @@ Trong giao dịch, BookingService khóa các bản ghi liên quan theo trật t�
 
 {{algorithm:booking}}
 
-Chỗ còn lại phải được tính từ các booking chưa hủy theo quy tắc sức chứa. Các cột tổng hợp số đã đăng ký hoặc số đang chờ có thể hỗ trợ hiển thị nhưng cần được đối chiếu với dữ liệu chi tiết. Nếu chỉ tin một bộ đếm mà không kiểm tra đơn thực tế, lỗi cập nhật giữa chừng có thể dẫn đến nhận quá chỗ.
+Chỗ còn lại được tính từ các booking còn hiệu lực giữ chỗ. Đơn đã hủy hoặc đã quá hạn mà chưa có tiền không chiếm chỗ, kể cả khi tác vụ nền chưa cập nhật trạng thái. Đơn đã thanh toán, hoàn tất, có khoản thu hoặc thuộc dữ liệu cũ chưa có hạn vẫn được bảo vệ. Cùng một quy tắc được dùng cho trang tour, tư vấn và bước tạo đơn.
 
 ### 3.7.3 Thiết kế chatbot và lịch sử hội thoại
 
-ChatController xác định người dùng hoặc cookie phiên khách trước khi lấy lịch sử. Câu hỏi trống hoặc dài hơn 2.000 ký tự bị từ chối theo đặc tả. Tin khách được lưu trước bước gọi AI. Ứng dụng tra cứu dữ liệu liên quan và giới hạn lịch sử gần nhất để xây ngữ cảnh, sau đó gọi Gemini khi cấu hình khả dụng.
+ChatbotController xác định tài khoản khách hàng hoặc cookie khách trước khi lấy lịch sử. Tin trống hoặc dài hơn 2.000 ký tự bị từ chối. TravelIntentService chuẩn hóa nhu cầu chọn tour và lưu ngữ cảnh riêng trong chat_messages.travel_context. Khi thông tin đủ rõ, TourRecommendationService lọc đợt khởi hành, tính giá và xếp hạng bằng dữ liệu hệ thống. Câu hỏi du lịch tổng quát tiếp tục được cung cấp ngữ cảnh để Gemini trả lời; việc lựa chọn lịch và xác nhận giá không phụ thuộc nội dung mô hình sinh ra.
 
 {{fig:seq_chat}}
 
@@ -270,13 +270,13 @@ Việc chuyển từ phiên khách sang tài khoản đã đăng nhập cần c�
 
 **Khởi tạo lần thanh toán**
 
-Hệ thống chỉ khởi tạo thanh toán cho booking thuộc khách, có tổng tiền dương và còn Chờ xác nhận hoặc Đã xác nhận. Sau khi kiểm tra cấu hình cổng, ứng dụng khóa booking và tìm lần pending còn hiệu lực. Nếu số tiền phù hợp thì dùng lại; nếu cần tạo lần mới thì lưu tham chiếu, số tiền và hạn 15 phút trước khi trả URL đã ký cho trình duyệt.
+Hệ thống khởi tạo thanh toán cho booking thuộc khách, có tổng tiền dương, chưa thanh toán và còn hạn giữ chỗ. Sau khi kiểm tra cấu hình, ứng dụng khóa theo thứ tự tour, booking rồi payment. Yêu cầu đang còn hiệu lực được dùng lại; việc bấm lại không gia hạn giữ chỗ. Hạn thanh toán online tối đa 15 phút và không vượt hạn giữ chỗ. Đơn đã có khoản thu trực tiếp được nhân viên xử lý phần còn lại để tránh thu hai lần.
 
 {{fig:seq_payment}}
 
 **Tiếp nhận IPN và kết quả trả về**
 
-IPN và return sử dụng chung cơ chế xác thực kết quả. Cơ chế này kiểm tra tham số trước, tìm giao dịch, khóa booking rồi payment và đối chiếu số tiền cùng mã kết quả. Kết quả thất bại được lưu cho lần thử tương ứng. Kết quả thành công chỉ chuyển booking khi thỏa điều kiện; trường hợp có xung đột trạng thái hoặc thông tin thì giữ payment để đối soát.
+IPN và return dùng chung cơ chế xác thực kết quả: kiểm tra chữ ký và tham số, tìm giao dịch, khóa tour rồi booking và payment, đối chiếu số tiền cùng trạng thái. Kết quả gửi lại không thêm tiền hoặc lịch sử. Thành công đến sau khi giữ chỗ hết hạn hoặc booking đã hủy được lưu vào review để đối soát; hệ thống không tự khôi phục chỗ đã giải phóng.
 
 {{fig:seq_ipn}}
 
@@ -310,11 +310,32 @@ Một bộ dữ liệu minh họa có thể gồm đơn A giá trị 10.000.000 
 
 Để kiểm tra tính đúng, người thử cần truy đến từng khoản đóng góp của mỗi booking và xác nhận bộ lọc thời gian. Nếu thay kỳ từ ngày thu sang ngày ghi nhận, tổng có thể khác dù dữ liệu không sai. Giao diện biểu đồ vì thế phải hiển thị tên chỉ số và trường thời gian đang sử dụng, thay vì ghi chung là tổng doanh thu cho mọi phép cộng.
 
+
+### 3.7.7 Lựa chọn tour theo ràng buộc
+
+Nhu cầu được chuẩn hóa thành điểm đến, ngày hoặc khoảng ngày, thời lượng, số khách theo nhóm tuổi, ngân sách và sở thích. Ngân sách chưa rõ tính cho cả nhóm hay từng người và trẻ em chưa có tuổi sẽ làm hệ thống hỏi lại. Câu tiếp nối cập nhật nhu cầu riêng của hội thoại. Bộ phân tích hỗ trợ các mẫu tiếng Việt có dấu và không dấu, ngày cụ thể, tuần sau và tháng sau; cách diễn đạt ngoài quy tắc cần được làm rõ.
+
+TourRecommendationService kiểm tra điều kiện bắt buộc trước khi xếp hạng: tour và đại lý hoạt động, lịch còn mở, hạn đăng ký hợp lệ, đủ chỗ, đúng ngày và thời lượng, tổng tiền không vượt ngân sách. TourPricingService dùng giá đợt khởi hành, giá dự phòng sau giảm của tour và đơn giá nguyên cho từng nhóm tuổi. Trẻ dưới 2 tuổi dùng 25% giá trẻ em; từ 2 đến dưới 6 tuổi dùng 50%; từ 6 đến hết 12 tuổi dùng giá trẻ em; trên 12 tuổi dùng giá người lớn. Mọi khách đều chiếm một chỗ.
+
+Điểm lựa chọn gồm 60 điểm khi khớp sở thích, tối đa 25 điểm theo tỷ lệ ngân sách còn dư và 15 chia cho một cộng số ngày tới khởi hành. Nếu không nêu ngân sách, thành phần ngân sách bằng 0. Khi bằng điểm, ưu tiên tổng tiền thấp rồi mã đợt nhỏ hơn. Đây là tiêu chí thử nghiệm công khai, chưa được học từ hành vi khách hàng. Tối đa ba lựa chọn kèm lý do, lịch và tổng tiền được chuyển sang biểu mẫu; bước tạo booking kiểm tra lại toàn bộ dữ liệu.
+
+### 3.7.8 Giữ chỗ có thời hạn và xử lý kết quả muộn
+
+Đơn online mới có thời hạn giữ chỗ 15 phút, đơn thanh toán sau 24 giờ. Xác nhận một đơn thanh toán sau còn hạn bắt đầu lại thời hạn 24 giờ; xác nhận đơn online không kéo dài hạn 15 phút. Đơn cũ có hold_expires_at rỗng tiếp tục được đối soát thủ công. Ghi nhận khoản thu trực tiếp bỏ thời hạn tự hủy để nhân viên xử lý, còn đơn đã thanh toán hoặc hoàn tất luôn được bảo vệ.
+
+Tác vụ bookings:expire-holds được đăng ký chạy mỗi phút. Tác vụ khóa lại tour và booking, kiểm tra thời hạn, trạng thái cùng khoản tiền, sau đó hủy đơn quá hạn chưa có tiền và lưu hold_expired_at, lý do cùng lịch sử. Chạy lặp không thêm lịch sử. Phép tính chỗ loại đơn hết hạn ngay cả khi tác vụ chưa chạy. Kết quả thanh toán sau khi chỗ được giải phóng vào review; hệ thống không tự phục hồi đơn.
+
+### 3.7.9 Phân công hướng dẫn viên theo khoảng ngày
+
+GuideSchedulingService kiểm tra vai trò, trạng thái và khoảng ngày của nhân sự. Hai lịch giao nhau khi ngày đi của lịch này không sau ngày về của lịch kia và ngược lại. Do dữ liệu quản lý theo ngày, hai chuyến chung một ngày được coi là trùng. Việc tạm ẩn lịch bán không giải phóng nhân sự.
+
+Phân công riêng của đợt được ưu tiên; đợt chưa có phân công riêng kế thừa nhân sự chung của tour. Kiểm tra áp dụng khi tạo hoặc đổi lịch, đổi nhân sự riêng và đổi nhân sự mặc định. Nhân sự được khóa theo mã tăng dần, phép đọc kiểm tra xung đột có khóa và thay đổi được ghi cùng giao dịch. Khi lỗi, giao dịch hoàn tác và biểu mẫu nêu nhân sự cùng khoảng ngày bị trùng mà không tiết lộ tour hoặc hành khách của đại lý khác.
+
 ## 3.8 Thiết kế cơ sở dữ liệu
 
 ### 3.8.1 Các nhóm dữ liệu
 
-Mô hình dữ liệu gồm 33 bảng và 347 cột theo từ điển của tài liệu phân tích [12]. Các bảng được nhóm theo nghiệp vụ để thuận tiện đọc trên trang A4. ERD nhóm chỉ hiển thị khóa và thuộc tính chính; Phụ lục B cung cấp kiểu dữ liệu, khả năng NULL và khóa của từng cột. Ký hiệu mũi tên trong ERD đi từ bảng chứa khóa ngoại đến bảng được tham chiếu.
+Mô hình dữ liệu gồm 33 bảng và 347 cột cơ sở và bốn cột bổ sung cho giữ chỗ cùng ngữ cảnh hội thoại theo từ điển của tài liệu phân tích [12]. Các bảng được nhóm theo nghiệp vụ để thuận tiện đọc trên trang A4. ERD nhóm chỉ hiển thị khóa và thuộc tính chính; Phụ lục B cung cấp kiểu dữ liệu, khả năng NULL và khóa của từng cột. Ký hiệu mũi tên trong ERD đi từ bảng chứa khóa ngoại đến bảng được tham chiếu.
 
 Mã F trong mỗi hình được giải thích ở bảng quan hệ ngay sau hình và chỉ có ý nghĩa trong hình đó. Bội số ghi theo thứ tự bản ghi con so với bản ghi cha; đầu tham chiếu 0..1 thể hiện cột có thể NULL. Trong kiểu dữ liệu trên hình, U là unsigned và dấu hỏi là cho phép NULL. Quan hệ nhiều nhiều ở ORM được thực hiện qua bảng nối, không tạo thêm một khóa ngoại vật lý trực tiếp giữa hai bảng chính.
 
@@ -451,13 +472,15 @@ Các danh tính, số tiền và ngày trong bộ dữ liệu được tạo ri�
 
 ### 4.8.2 Trạng thái bằng chứng
 
-Kết quả thực tế được ghi theo cùng phiên bản ứng dụng và bộ dữ liệu dùng để chụp giao diện. Bảng dưới đây cung cấp các ca kiểm thử cùng kết quả mong đợi. Ô Chưa ghi nhận được thay bằng kết quả quan sát và bằng chứng sau khi chạy từng ca; không suy ra trạng thái Đạt chỉ từ ảnh một màn hình hoặc từ sơ đồ thiết kế.
+Bộ kiểm thử tự động của phiên bản hoàn thiện đã chạy đạt 233 ca với 2096 phép xác nhận trên PHP 8.5.2 và SQLite trong bộ nhớ. Bộ 45 tình huống tư vấn gán nhãn, thử đồng thời trên MariaDB 10.4.28 và kiểm tra trình duyệt cung cấp bằng chứng bổ sung. Các mã E1 đến E4 lần lượt chỉ hồ sơ PHPUnit, bộ câu hỏi, thử InnoDB và ảnh trình duyệt trong kho mã. Trạng thái ở bảng dưới được ghi theo đúng phạm vi bằng chứng; kiểm thử dịch vụ giả lập không thay thế giao dịch thật.
 
 {{table:tests}}
 
+Phiên bản hoàn thiện đã chạy 233 ca tự động, 2096 phép xác nhận. Hồ sơ chi tiết ở docs/evidence; cần dùng script update_thesis_report.py để xuất bản có kết quả và ảnh mới.
+
 ### 4.8.3 Kiểm tra hiệu năng và độ ổn định
 
-Mục tiêu đề xuất cho tra cứu phổ biến là p95 không quá 3 giây với 20 người dùng đồng thời, sau khi xác định rõ phần cứng và bộ dữ liệu. Người thử cần ghi số tour, lịch, booking, thời lượng chạy, tỷ lệ lỗi và cách xử lý giai đoạn làm nóng. Tốc độ gọi Gemini được đo riêng vì phụ thuộc dịch vụ ngoài; không gộp nó vào kết luận về truy vấn tour.
+Thử tải bộ chọn tour trên MariaDB 10.4.28 dùng 26 tour, 26 lịch và 6 booking; máy MacBookAir9,1 có 8 luồng CPU, RAM 8 GB và PHP 8.5.2. Hai mươi tiến trình chạy đồng thời, mỗi tiến trình làm nóng một lần rồi đo năm lần, tạo 100 mẫu. p95 đo được là 165.599 ms. Phép đo chỉ gồm truy xuất và xếp hạng trong service, chưa gồm HTTP, dựng giao diện, Gemini và độ trễ mạng; kết quả này không chứng minh thời gian phản hồi toàn website.
 
 Thử lỗi tích hợp gồm mail bị từ chối, Gemini hết thời gian chờ và IPN gửi lại. Kết quả được đánh giá bằng dữ liệu còn lại trong hệ thống, không chỉ bằng thông báo giao diện. Các tiêu chí bắt buộc là booking không mất khi email lỗi, tin khách được giữ khi AI lỗi và payment không bị ghi nhận thêm khi nhận kết quả lặp.
 
@@ -490,15 +513,15 @@ Qua quá trình thực hiện, kiến thức lập trình web, cơ sở dữ li�
 
 Trong phạm vi đề tài, khách sạn và xe thuê chủ yếu phục vụ cung cấp thông tin; chưa bao gồm đầy đủ quy trình đặt phòng hoặc tạo đơn thuê xe. Hoàn tiền VNPay và chi trả hoa hồng đại lý chưa được tự động hóa. Ghi nhận một khoản thu hoàn trong sổ không đồng nghĩa hệ thống đã phát lệnh chuyển tiền ngân hàng.
 
-Chatbot phụ thuộc vào chất lượng dữ liệu tour, cách lựa chọn ngữ cảnh và khả năng phản hồi của Gemini. Hệ thống cần tiếp tục đánh giá câu trả lời trong những trường hợp dữ liệu thiếu, giá thay đổi hoặc yêu cầu vượt phạm vi. Những nội dung như tìm kiếm ngữ nghĩa, cá nhân hóa và chính sách lưu xóa hội thoại có thể được bổ sung ở giai đoạn sau.
+Luồng chọn tour đã có chuẩn hóa nhu cầu bằng quy tắc tiếng Việt, lọc điều kiện và xếp hạng có giải thích. Kết quả đánh giá hiện giới hạn ở bộ 45 tình huống và catalog thử 13 tour. Những câu diễn đạt ngoài quy tắc, ngôn ngữ khác và chất lượng trả lời mở của Gemini cần được đánh giá riêng. Tìm kiếm ngữ nghĩa, học trọng số từ hành vi và chính sách lưu xóa hội thoại là hướng phát triển tiếp theo.
 
 Khả năng chịu tải, xử lý lỗi tích hợp và phục hồi dữ liệu cần được đánh giá bằng các phép thử có mô tả môi trường. Chỉ số thời gian phản hồi hoặc mức cải thiện kinh doanh chỉ có ý nghĩa sau khi có số liệu đo. Các chức năng khác chưa được hoàn thành ở bản ứng dụng dùng để báo cáo được ghi nhận theo kết quả thực tế, không coi toàn bộ danh mục thiết kế là phần đã triển khai.
 
 ## 5.3 Hướng phát triển
 
-Trong giai đoạn tiếp theo, ưu tiên là hoàn thiện các luồng cốt lõi, kiểm thử cạnh tranh chỗ và kết quả thanh toán đến muộn, tối ưu giao diện màn hình nhỏ và cấu hình triển khai. Giám sát lỗi cùng sao lưu phục hồi giúp hỗ trợ sử dụng ổn định.
+Phiên bản hoàn thiện đã bổ sung hết hạn giữ chỗ, kiểm tra cạnh tranh chỗ, xử lý callback muộn và kiểm tra trùng hướng dẫn viên. Giai đoạn tiếp theo cần xác nhận cấu hình merchant và giao dịch sandbox, chạy scheduler cùng queue trên môi trường triển khai, mở rộng dữ liệu thử và theo dõi lỗi khi sử dụng thực tế.
 
-Về tư vấn, có thể bổ sung tìm kiếm ngữ nghĩa và xếp hạng tour theo nhu cầu, đồng thời dùng bộ câu hỏi chuẩn để đánh giá chatbot. Việc mở rộng AI vẫn giữ bước xác nhận giá, chỗ trống và giao dịch của hệ thống.
+Về tư vấn, có thể bổ sung tìm kiếm ngữ nghĩa, mở rộng bộ câu hỏi độc lập và hiệu chỉnh trọng số xếp hạng từ đánh giá của người dùng. Thử nghiệm với mô hình ngôn ngữ cần đo riêng độ đúng nội dung, tỷ lệ phải hỏi lại, thời gian và chi phí. Giá, chỗ và giao dịch vẫn được xác nhận bằng quy tắc nghiệp vụ.
 
 Về nghiệp vụ, có thể bổ sung quy trình hoàn tiền, chi trả đại lý và đối soát công nợ. Đặt khách sạn và thuê xe cần được phân tích riêng về giá, khả dụng và hủy. Cổng hướng dẫn viên, khách hàng thân thiết và cá nhân hóa được xem xét sau khi luồng đặt tour vận hành ổn định.
 

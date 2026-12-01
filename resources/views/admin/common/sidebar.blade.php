@@ -52,6 +52,7 @@
         $groups = ['agency' => ['label' => 'Không gian đại lý', 'icon' => 'store', 'items' => [
             array_merge($item('Hồ sơ đại lý', 'agency.profile.show', 'id-card', []), ['visible' => true]),
             array_merge($item('Thống kê & tài chính', 'agency.dashboard', 'chart-line', []), ['visible' => true]),
+            array_merge($item('Phân tích tour tương tự', 'agency.research.index', 'lightbulb', [], ['agency.research.*']), ['visible' => true]),
             array_merge($item('Tour & khởi hành', 'agency.tours.index', 'route', [], ['agency.tours.*', 'agency.tour.*']), ['visible' => true]),
             array_merge($item('Đăng ký & hành khách', 'agency.bookings.index', 'clipboard-list', [], ['agency.bookings.*']), ['visible' => true]),
         ]]] + $groups;

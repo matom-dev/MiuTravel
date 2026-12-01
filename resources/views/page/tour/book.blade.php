@@ -73,6 +73,7 @@
 .counter-input::-webkit-outer-spin-button, .counter-input::-webkit-inner-spin-button { -webkit-appearance: none; }
 .guest-note { font-size: 12.5px; color: var(--text-muted); margin-top: 5px; line-height: 1.35; }
 .date-business-note { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.booking-hold-note { font-size: 13px; line-height: 1.6; color: #526075; margin: 12px 0; }
 .date-business-item { display: flex; align-items: flex-start; gap: 9px; padding: 11px 12px; border: 1px solid #e8ecf0; border-radius: 8px; background: #f8fafc; color: var(--text-dark); font-size: 13px; line-height: 1.45; }
 .date-business-item i { color: var(--primary); margin-top: 3px; width: 14px; flex-shrink: 0; }
 .date-business-item small { display: block; color: var(--text-muted); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0; margin-bottom: 2px; }
@@ -137,10 +138,11 @@
 </section>
 
 @php
-    $adultPrice = $tour->t_price_adults - ($tour->t_price_adults * $tour->t_sale / 100);
-    $childPrice = $tour->t_price_children - ($tour->t_price_children * $tour->t_sale / 100);
-    $child6Price = $childPrice * 50 / 100;
-    $child2Price = $childPrice * 25 / 100;
+    $basePrices = app(\App\Services\TourPricingService::class)->prices($tour, new \App\Models\TourSchedule);
+    $adultPrice = $basePrices['b_price_adults'];
+    $childPrice = $basePrices['b_price_children'];
+    $child6Price = $basePrices['b_price_child6'];
+    $child2Price = $basePrices['b_price_child2'];
     $durationDays = $tour->effective_duration_days;
     $durationText = localized_duration($tour);
 @endphp
@@ -242,7 +244,7 @@
                                 <label for="b_number_adults">{{ __('Người lớn') }} <sup>*</sup></label>
                                 <div class="counter-wrap">
                                     <button type="button" class="counter-btn" onclick="changeCount('b_number_adults',-1)">−</button>
-                                    <input type="number" name="b_number_adults" id="b_number_adults" class="counter-input" value="{{ old('b_number_adults', 1) }}" min="1" required>
+                                    <input type="number" name="b_number_adults" id="b_number_adults" class="counter-input" value="{{ old('b_number_adults', $suggestedCounts['b_number_adults'] ?? 1) }}" min="0" required>
                                     <button type="button" class="counter-btn" onclick="changeCount('b_number_adults',1)">+</button>
                                 </div>
                                 <div class="guest-note">{{ __('Trên 12 tuổi') }}</div>
@@ -251,7 +253,7 @@
                                 <label for="b_number_children">{{ __('Trẻ em') }} <sup>*</sup></label>
                                 <div class="counter-wrap">
                                     <button type="button" class="counter-btn" onclick="changeCount('b_number_children',-1)">−</button>
-                                    <input type="number" name="b_number_children" id="b_number_children" class="counter-input" value="{{ old('b_number_children', 0) }}" min="0" required>
+                                    <input type="number" name="b_number_children" id="b_number_children" class="counter-input" value="{{ old('b_number_children', $suggestedCounts['b_number_children'] ?? 0) }}" min="0" required>
                                     <button type="button" class="counter-btn" onclick="changeCount('b_number_children',1)">+</button>
                                 </div>
                                 <div class="guest-note">{{ __('6 – 12 tuổi') }}</div>
@@ -260,16 +262,16 @@
                                 <label for="b_number_child6">{{ __('Trẻ nhỏ') }} <sup>*</sup></label>
                                 <div class="counter-wrap">
                                     <button type="button" class="counter-btn" onclick="changeCount('b_number_child6',-1)">−</button>
-                                    <input type="number" name="b_number_child6" id="b_number_child6" class="counter-input" value="{{ old('b_number_child6', 0) }}" min="0" required>
+                                    <input type="number" name="b_number_child6" id="b_number_child6" class="counter-input" value="{{ old('b_number_child6', $suggestedCounts['b_number_child6'] ?? 0) }}" min="0" required>
                                     <button type="button" class="counter-btn" onclick="changeCount('b_number_child6',1)">+</button>
                                 </div>
-                                <div class="guest-note">{{ __('2 – 6 tuổi') }}</div>
+                                <div class="guest-note">{{ __('Từ 2 đến dưới 6 tuổi') }}</div>
                             </div>
                             <div class="field-group">
                                 <label for="b_number_child2">{{ __('Sơ sinh') }} <sup>*</sup></label>
                                 <div class="counter-wrap">
                                     <button type="button" class="counter-btn" onclick="changeCount('b_number_child2',-1)">−</button>
-                                    <input type="number" name="b_number_child2" id="b_number_child2" class="counter-input" value="{{ old('b_number_child2', 0) }}" min="0" required>
+                                    <input type="number" name="b_number_child2" id="b_number_child2" class="counter-input" value="{{ old('b_number_child2', $suggestedCounts['b_number_child2'] ?? 0) }}" min="0" required>
                                     <button type="button" class="counter-btn" onclick="changeCount('b_number_child2',1)">+</button>
                                 </div>
                                 <div class="guest-note">{{ __('Dưới 2 tuổi') }}</div>
@@ -286,6 +288,7 @@
 
                         <div class="booking-action-summary" aria-live="polite" aria-atomic="true"><div><small>{{ __('Tổng tiền') }}</small><strong id="booking-action-total">—</strong></div><span id="booking-action-guests"></span></div>
                         <p id="booking-capacity-error" class="field-error" role="alert" hidden></p>
+                        <p class="booking-hold-note">{{ __('Đặt online giữ chỗ 15 phút. Thanh toán trực tiếp cần được xử lý trong 24 giờ. Hết hạn, chỗ sẽ được giải phóng.') }}</p>
                         <input type="hidden" name="payment_method" id="bookingPaymentMethod" value="later">
                         <button type="submit" class="btn-book" name="payment_method" value="later" data-payment="later">
                             <i class="fa fa-check-square-o"></i> {{ __('Đặt tour · Thanh toán sau') }}

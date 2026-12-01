@@ -1,0 +1,437 @@
+{
+    "database": "10.4.28-MariaDB",
+    "engine": "InnoDB",
+    "php": "8.5.2",
+    "architecture": "x86_64",
+    "scenario_clock": "2026-11-30 09:00:00 Asia\/Ho_Chi_Minh",
+    "tour_count": 26,
+    "schedule_count": 26,
+    "booking_count": 6,
+    "booking_race": {
+        "workers": 20,
+        "capacity": 1,
+        "accepted": 1,
+        "results": [
+            {
+                "status": "rejected",
+                "reason": "Đợt khởi hành không đủ chỗ.",
+                "elapsed_ms": 327.882
+            },
+            {
+                "status": "rejected",
+                "reason": "Đợt khởi hành không đủ chỗ.",
+                "elapsed_ms": 252.588
+            },
+            {
+                "status": "rejected",
+                "reason": "Đợt khởi hành không đủ chỗ.",
+                "elapsed_ms": 323.706
+            },
+            {
+                "status": "rejected",
+                "reason": "Đợt khởi hành không đủ chỗ.",
+                "elapsed_ms": 354.883
+            },
+            {
+                "status": "rejected",
+                "reason": "Đợt khởi hành không đủ chỗ.",
+                "elapsed_ms": 451.852
+            },
+            {
+                "status": "rejected",
+                "reason": "Đợt khởi hành không đủ chỗ.",
+                "elapsed_ms": 406.034
+            },
+            {
+                "status": "rejected",
+                "reason": "Đợt khởi hành không đủ chỗ.",
+                "elapsed_ms": 348.581
+            },
+            {
+                "status": "rejected",
+                "reason": "Đợt khởi hành không đủ chỗ.",
+                "elapsed_ms": 301.585
+            },
+            {
+                "status": "rejected",
+                "reason": "Đợt khởi hành không đủ chỗ.",
+                "elapsed_ms": 391.696
+            },
+            {
+                "status": "rejected",
+                "reason": "Đợt khởi hành không đủ chỗ.",
+                "elapsed_ms": 277.368
+            },
+            {
+                "status": "rejected",
+                "reason": "Đợt khởi hành không đủ chỗ.",
+                "elapsed_ms": 412.639
+            },
+            {
+                "status": "rejected",
+                "reason": "Đợt khởi hành không đủ chỗ.",
+                "elapsed_ms": 250.748
+            },
+            {
+                "status": "accepted",
+                "booking_id": 5,
+                "elapsed_ms": 213.339
+            },
+            {
+                "status": "rejected",
+                "reason": "Đợt khởi hành không đủ chỗ.",
+                "elapsed_ms": 470.713
+            },
+            {
+                "status": "rejected",
+                "reason": "Đợt khởi hành không đủ chỗ.",
+                "elapsed_ms": 423.836
+            },
+            {
+                "status": "rejected",
+                "reason": "Đợt khởi hành không đủ chỗ.",
+                "elapsed_ms": 371.599
+            },
+            {
+                "status": "rejected",
+                "reason": "Đợt khởi hành không đủ chỗ.",
+                "elapsed_ms": 448.426
+            },
+            {
+                "status": "rejected",
+                "reason": "Đợt khởi hành không đủ chỗ.",
+                "elapsed_ms": 237.641
+            },
+            {
+                "status": "rejected",
+                "reason": "Đợt khởi hành không đủ chỗ.",
+                "elapsed_ms": 289.637
+            },
+            {
+                "status": "rejected",
+                "reason": "Đợt khởi hành không đủ chỗ.",
+                "elapsed_ms": 301.064
+            }
+        ]
+    },
+    "guide_race": {
+        "workers": 2,
+        "accepted": 1,
+        "results": [
+            {
+                "status": "rejected",
+                "reason": "Nhân sự HDV thử đồng thời đã có phân công trùng trong khoảng 2026-12-10 đến 2026-12-12. Vui lòng chọn nhân sự hoặc ngày khác.",
+                "elapsed_ms": 107.949
+            },
+            {
+                "status": "accepted",
+                "elapsed_ms": 75.175
+            }
+        ]
+    },
+    "duplicate_callbacks": {
+        "workers": 10,
+        "applied": 1,
+        "paid_history_entries": 1,
+        "results": [
+            {
+                "RspCode": "02",
+                "Message": "Order already confirmed",
+                "elapsed_ms": 134.596
+            },
+            {
+                "RspCode": "02",
+                "Message": "Order already confirmed",
+                "elapsed_ms": 111.464
+            },
+            {
+                "RspCode": "02",
+                "Message": "Order already confirmed",
+                "elapsed_ms": 118.408
+            },
+            {
+                "RspCode": "02",
+                "Message": "Order already confirmed",
+                "elapsed_ms": 122.047
+            },
+            {
+                "RspCode": "02",
+                "Message": "Order already confirmed",
+                "elapsed_ms": 126.359
+            },
+            {
+                "RspCode": "02",
+                "Message": "Order already confirmed",
+                "elapsed_ms": 110.504
+            },
+            {
+                "RspCode": "02",
+                "Message": "Order already confirmed",
+                "elapsed_ms": 130.435
+            },
+            {
+                "RspCode": "02",
+                "Message": "Order already confirmed",
+                "elapsed_ms": 136.747
+            },
+            {
+                "RspCode": "00",
+                "Message": "Confirm Success",
+                "elapsed_ms": 108.668
+            },
+            {
+                "RspCode": "02",
+                "Message": "Order already confirmed",
+                "elapsed_ms": 115.462
+            }
+        ]
+    },
+    "expiry_callback_race": {
+        "safe": true,
+        "booking_status": 5,
+        "payment_status": "review",
+        "results": [
+            {
+                "expired": 1,
+                "elapsed_ms": 74.753
+            },
+            {
+                "RspCode": "00",
+                "Message": "Confirm Success",
+                "elapsed_ms": 88.276
+            }
+        ]
+    },
+    "retrieval_load": {
+        "concurrency": 20,
+        "warmups": 20,
+        "requests": 100,
+        "p95_ms": 165.599,
+        "p50_ms": 90.154,
+        "scope": "In-process selector and DB only; excludes HTTP rendering, Gemini and network.",
+        "results": [
+            {
+                "status": "accepted",
+                "timings_ms": [
+                    90.78811,
+                    39.770914,
+                    188.626471,
+                    75.338998,
+                    95.324565
+                ],
+                "elapsed_ms": 877.048
+            },
+            {
+                "status": "accepted",
+                "timings_ms": [
+                    58.821158,
+                    154.78902,
+                    39.99486,
+                    128.384943,
+                    92.47787
+                ],
+                "elapsed_ms": 929.876
+            },
+            {
+                "status": "accepted",
+                "timings_ms": [
+                    58.673125,
+                    142.251923,
+                    122.31499,
+                    93.680164,
+                    66.839375
+                ],
+                "elapsed_ms": 941.668
+            },
+            {
+                "status": "accepted",
+                "timings_ms": [
+                    164.651101,
+                    79.995363,
+                    165.599364,
+                    78.344241,
+                    95.027724
+                ],
+                "elapsed_ms": 848.028
+            },
+            {
+                "status": "accepted",
+                "timings_ms": [
+                    107.09137,
+                    150.435447,
+                    93.330504,
+                    78.113364,
+                    83.875438
+                ],
+                "elapsed_ms": 910.384
+            },
+            {
+                "status": "accepted",
+                "timings_ms": [
+                    89.320988,
+                    58.85457,
+                    184.667413,
+                    66.746618,
+                    92.208218
+                ],
+                "elapsed_ms": 867.67
+            },
+            {
+                "status": "accepted",
+                "timings_ms": [
+                    55.864427,
+                    164.529682,
+                    92.789998,
+                    82.174652,
+                    110.395982
+                ],
+                "elapsed_ms": 959.781
+            },
+            {
+                "status": "accepted",
+                "timings_ms": [
+                    87.916467,
+                    57.331993,
+                    197.452999,
+                    72.531663,
+                    90.411923
+                ],
+                "elapsed_ms": 878.374
+            },
+            {
+                "status": "accepted",
+                "timings_ms": [
+                    110.956664,
+                    147.250863,
+                    97.941981,
+                    80.128678,
+                    66.42104
+                ],
+                "elapsed_ms": 885.652
+            },
+            {
+                "status": "accepted",
+                "timings_ms": [
+                    85.401638,
+                    46.197241,
+                    184.16617,
+                    76.881179,
+                    91.484748
+                ],
+                "elapsed_ms": 877.997
+            },
+            {
+                "status": "accepted",
+                "timings_ms": [
+                    79.208048,
+                    159.350823,
+                    41.668588,
+                    114.888748,
+                    86.581655
+                ],
+                "elapsed_ms": 908.487
+            },
+            {
+                "status": "accepted",
+                "timings_ms": [
+                    81.925035,
+                    153.462312,
+                    92.363095,
+                    83.591375,
+                    88.951473
+                ],
+                "elapsed_ms": 905.307
+            },
+            {
+                "status": "accepted",
+                "timings_ms": [
+                    90.467514,
+                    145.153537,
+                    92.119527,
+                    75.330158,
+                    78.603946
+                ],
+                "elapsed_ms": 897.445
+            },
+            {
+                "status": "accepted",
+                "timings_ms": [
+                    67.625468,
+                    81.642217,
+                    148.206963,
+                    94.763463,
+                    81.988337
+                ],
+                "elapsed_ms": 828.816
+            },
+            {
+                "status": "accepted",
+                "timings_ms": [
+                    69.235441,
+                    71.880246,
+                    55.151592,
+                    194.536426,
+                    72.79466
+                ],
+                "elapsed_ms": 793.206
+            },
+            {
+                "status": "accepted",
+                "timings_ms": [
+                    72.32255,
+                    155.20172,
+                    86.473576,
+                    80.046925,
+                    86.229323
+                ],
+                "elapsed_ms": 905.841
+            },
+            {
+                "status": "accepted",
+                "timings_ms": [
+                    101.050199,
+                    158.958542,
+                    39.574933,
+                    135.741143,
+                    82.945609
+                ],
+                "elapsed_ms": 930.547
+            },
+            {
+                "status": "accepted",
+                "timings_ms": [
+                    88.648316,
+                    158.899356,
+                    84.171982,
+                    90.154156,
+                    80.856025
+                ],
+                "elapsed_ms": 924.122
+            },
+            {
+                "status": "accepted",
+                "timings_ms": [
+                    156.554909,
+                    150.081281,
+                    60.569317,
+                    105.348934,
+                    92.616347
+                ],
+                "elapsed_ms": 903.88
+            },
+            {
+                "status": "accepted",
+                "timings_ms": [
+                    98.535452,
+                    154.011431,
+                    101.791412,
+                    83.861443,
+                    66.295779
+                ],
+                "elapsed_ms": 891.284
+            }
+        ]
+    },
+    "passed": true,
+    "errors": []
+}

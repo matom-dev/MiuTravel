@@ -141,7 +141,7 @@ class PortalController extends Controller
         $agency = $r->attributes->get('agency');
         $tours = $this->tours($r)->with(['schedules.guideAssignments.guide', 'staffGuides'])->latest()->get();
         $ownGuides = TourGuide::active()->where('tg_user_id', $agency->user_id)->get();
-        $occupancy = $this->bookings($r)->where('b_status', '!=', BookTour::STATUS_CANCELLED)
+        $occupancy = $this->bookings($r)->reservingSeats()
             ->get()->groupBy('b_tour_schedule_id')->map(fn ($items) => $items->sum('total_guests'));
 
         return view('admin.agency.tours', compact('agency', 'tours', 'occupancy', 'ownGuides'));
@@ -229,6 +229,16 @@ class PortalController extends Controller
 
     public function createTourForm(Request $r)
     {
+        $draft = $r->session()->get('agency_tour_research_draft');
+        $token = $r->query('research_draft');
+        if (is_array($draft) && is_string($token)
+            && ($draft['agency_id'] ?? null) === $r->attributes->get('agency')->id
+            && hash_equals($draft['token'] ?? '', $token)) {
+            $r->session()->forget('agency_tour_research_draft');
+            $r->session()->now('_old_input', $draft['fields']);
+            $r->session()->now('tour_research_prefilled', true);
+        }
+
         return $this->showTourForm($r, null);
     }
 
@@ -363,7 +373,9 @@ class PortalController extends Controller
             'update_assignments' => 'sometimes|boolean',
         ]);
         DB::transaction(function () use ($r, $tour, $scheduleId, $data, $staff) {
-            $schedule = app(\App\Services\TourScheduleService::class)->save($tour, $data, $scheduleId);
+            // Tour lock precedes guide locks in every scheduling entry point.
+            Tour::whereKey($tour->id)->lockForUpdate()->firstOrFail();
+            $assignments = null;
             if ($r->boolean('update_assignments')) {
                 $assignments = [];
                 foreach (['guide' => 'guide_ids', 'leader' => 'leader_ids'] as $role => $field) {
@@ -372,16 +384,15 @@ class PortalController extends Controller
                             ->whereIn('tg_role', [$role, 'both'])
                             ->where(fn ($q) => $q->where('tg_user_id', $r->attributes->get('agency')->user_id)
                                 ->orWhereIn('id', $tour->staffGuides()->select('tour_guides.id')))
-                            ->lockForUpdate()->first();
+                            ->first();
                         if (! $guide) {
                             $this->fail('Nhân sự không thuộc đại lý/tour hoặc không phù hợp vai trò.');
                         }
                         $assignments[] = ['tour_guide_id' => $guide->id, 'role' => $role];
                     }
                 }
-                $schedule->guideAssignments()->delete();
-                $schedule->guideAssignments()->createMany($assignments);
             }
+            app(\App\Services\TourScheduleService::class)->save($tour, $data, $scheduleId, $assignments);
         });
 
         return back()->with('success', 'Đã lưu đợt khởi hành.');
@@ -425,6 +436,7 @@ class PortalController extends Controller
         $booking = $this->bookings($r)->findOrFail($id);
         $data = $r->validate(['type' => 'required|in:receipt,refund', 'amount' => 'required|integer|min:1|max:2000000000', 'reference' => 'required|string|max:255|unique:agency_transactions,reference', 'note' => 'required|string|max:2000', 'occurred_at' => 'required|date|before_or_equal:now']);
         DB::transaction(function () use ($booking, $data) {
+            Tour::whereKey($booking->b_tour_id)->lockForUpdate()->firstOrFail();
             $booking = BookTour::whereKey($booking->id)->lockForUpdate()->firstOrFail();
             $entries = AgencyTransaction::where('book_tour_id', $booking->id)->get();
             $paid = $entries->where('type', 'receipt')->sum('amount') + VnpayPayment::where('book_tour_id', $booking->id)->where('status', 'paid')->sum('amount');
@@ -432,10 +444,13 @@ class PortalController extends Controller
             if ($data['type'] === 'refund' && ((int) $booking->b_status !== 5 || $data['amount'] > $paid - $refunded)) {
                 $this->fail('Chỉ hoàn tiền cho đăng ký đã hủy, không vượt tiền còn có thể hoàn.');
             }
-            if ($data['type'] === 'receipt' && ((int) $booking->b_status === 5 || $paid + $data['amount'] > $booking->total_price)) {
+            if ($data['type'] === 'receipt' && ($booking->hold_expired || (int) $booking->b_status === 5 || $paid + $data['amount'] > $booking->total_price)) {
                 $this->fail('Không thể thu cho đăng ký đã hủy hoặc vượt giá trị đăng ký.');
             }
             AgencyTransaction::create($data + ['book_tour_id' => $booking->id, 'recorded_by' => auth('admins')->id()]);
+            if ($data['type'] === 'receipt') {
+                $booking->forceFill(['hold_expires_at' => null])->save();
+            }
         });
 
         return back()->with('success', 'Đã ghi sổ giao dịch. Đây là ghi nhận, không chuyển tiền qua ngân hàng.');

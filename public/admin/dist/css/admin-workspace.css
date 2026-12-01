@@ -84,8 +84,9 @@ a.admin-record-title:hover { color:#4361ee; text-decoration:none; }
 .admin-tour-table th:nth-child(2) { width:20%; }
 .admin-tour-table th:nth-child(3) { width:16%; }
 .admin-tour-table th:last-child { width:170px; }
-.admin-booking-table th:first-child { width:21%; }
-.admin-booking-table th:nth-child(2) { width:32%; }
+.admin-booking-table th:first-child { width:60px; }
+.admin-booking-table th:nth-child(2) { width:21%; }
+.admin-booking-table th:nth-child(3) { width:32%; }
 .admin-booking-table th:last-child { width:135px; }
 .content-wrapper .admin-list-image { width:62px !important; height:46px !important; min-width:62px; padding:2px !important; }
 .admin-list-footer { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:12px 16px !important; color:#8b96a6; font-size:11px; }

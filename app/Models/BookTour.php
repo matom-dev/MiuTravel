@@ -42,6 +42,8 @@ class BookTour extends Model
     protected $fillable = ['b_code', 'b_tour_id', 'b_tour_schedule_id', 'b_user_id', 'b_assigned_staff_id', 'b_name', 'b_email', 'b_phone', 'b_address', 'b_start_date', 'b_end_date', 'b_note', 'b_cancel_reason', 'b_internal_note', 'b_number_adults', 'b_number_children','b_price_adults','b_price_children','b_number_child6','b_number_child2','b_price_child6','b_price_child2','b_status'];
 
     protected $casts = [
+        'hold_expires_at' => 'datetime',
+        'hold_expired_at' => 'datetime',
         'b_start_date' => 'datetime',
         'b_end_date' => 'datetime',
         'revenue_recognized_at' => 'datetime',
@@ -51,6 +53,22 @@ class BookTour extends Model
     public function vnpayPayments()
     {
         return $this->hasMany(VnpayPayment::class, 'book_tour_id')->latest('id');
+    }
+
+    public function scopeReservingSeats($query)
+    {
+        return $query->where('b_status', '!=', self::STATUS_CANCELLED)->where(function ($query) {
+            $query->whereNotIn('b_status', [self::STATUS_PENDING, self::STATUS_CONFIRMED])
+                ->orWhereNull('hold_expires_at')->orWhere('hold_expires_at', '>', now())
+                ->orWhereHas('transactions', fn ($q) => $q->where('type', 'receipt'))
+                ->orWhereHas('vnpayPayments', fn ($q) => $q->where('status', 'paid'));
+        });
+    }
+
+    public function getHoldExpiredAttribute(): bool
+    {
+        return in_array((int) $this->b_status, [self::STATUS_PENDING, self::STATUS_CONFIRMED], true)
+            && $this->hold_expires_at && $this->hold_expires_at->lte(now());
     }
 
     public function tour()

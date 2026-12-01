@@ -1,4 +1,3 @@
-.hotel-filter-panel { top: 112px; }
 .hotel-filter-panel #hotel-filter-form { display: flex; flex-direction: column; max-height: calc(100dvh - 130px); }
 .hotel-filter-panel__header { flex-shrink: 0; border-bottom: 1px solid #edf0f5; }
 .hotel-filter-scroll { overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; scrollbar-color: #b6c2d2 #f4f6fa; min-height: 0; }
@@ -53,7 +52,7 @@
 .activation-card input { border: 1px solid #d8e1e9; border-radius: 9px; padding: 11px 13px; width: 100%; }
 .activation-card small { display: block; margin-top: 8px; color: #7a8994; font-size: 11px; }
 .activation-card button { width: 100%; padding: 13px; border: 0; background: #173e51; color: #fff; border-radius: 10px; margin-top: 25px; font-size: 13px; font-weight: 600; cursor: pointer; }
-@media(max-width:991px) { .hotel-filter-panel { top:auto; } .hotel-filter-panel #hotel-filter-form { max-height: min(70dvh,650px); } }
+@media(max-width:991px) { .hotel-filter-panel #hotel-filter-form { max-height: min(70dvh,650px); } }
 @media(max-width:640px) {
     .departure-card { grid-template-columns: 58px minmax(0,1fr); gap: 13px; padding: 15px; }
     .departure-card__date { min-height: 74px; }

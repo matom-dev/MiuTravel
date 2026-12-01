@@ -420,6 +420,8 @@ class BookingServiceTest extends TestCase
 
     public function test_admin_can_assign_booking_owner_internal_note_and_filter_operations(): void
     {
+        $this->travelTo(\Carbon\Carbon::parse('2026-09-01 09:00:00'));
+
         $admin = User::factory()->create();
         $this->grantPermissions($admin, ['xem-dat-tour', 'xuat-dat-tour', 'cap-nhat-trang-thai-dat-tour']);
         $this->attachRole($admin, 'quan-ly-van-hanh', 'Quản lý vận hành');

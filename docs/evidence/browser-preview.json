@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "structured recommendation cards",
+    "follow-up group quote 6000000 VND",
+    "age clarification",
+    "mobile chat has no horizontal overflow",
+    "login preserves selected departure and 3 adults",
+    "overlapping guide assignment rejected"
+  ],
+  "passed": true,
+  "javascript_errors": [],
+  "screenshots": [
+    "chat-recommendations.png",
+    "chat-followup.png",
+    "chat-mobile.png",
+    "chat-clarification.png",
+    "booking-prefill.png",
+    "guide-conflict.png"
+  ]
+}

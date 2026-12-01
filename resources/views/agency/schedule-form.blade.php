@@ -10,6 +10,7 @@
     </div>
     <p class="text-muted small">Ngày về tự tính theo thời lượng {{ $tour->duration_text }} khi chọn ngày đi.</p>
     <input type="hidden" name="update_assignments" value="1">
+    @error('guide_ids')<div class="alert alert-danger mt-3" role="alert">{{ $message }}</div>@enderror
     @php $availableGuides = $tour->staffGuides->merge($ownGuides ?? collect())->unique('id')->where('tg_status', 1); @endphp
     <div class="agency-fields mt-3">
         @foreach(['guide'=>'Hướng dẫn viên', 'leader'=>'Trưởng đoàn'] as $role=>$label)

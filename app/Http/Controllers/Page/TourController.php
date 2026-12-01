@@ -177,6 +177,7 @@ class TourController extends Controller
         }
 
         if (!Auth::guard('users')->check()) {
+            $request->session()->put('url.intended', url()->full());
             return redirect()->guest(route('page.user.account'))
                 ->with('info', __('Vui lòng đăng nhập để tiếp tục đặt tour. Bạn sẽ được quay lại tour và đợt khởi hành đã chọn.'));
         }
@@ -188,8 +189,15 @@ class TourController extends Controller
             substr($departure->ts_start_date, 0, 10) === $requestedDate && $departure->remaining_seats > 0
         );
         $selectedStartDate = $selectedDeparture ? substr($selectedDeparture->ts_start_date, 0, 10) : '';
+        $suggestedCounts = [];
+        foreach (\App\Services\TourPricingService::GUEST_FIELDS as $field) {
+            $value = filter_var($request->query($field), FILTER_VALIDATE_INT);
+            if ($value !== false && $value !== null && $value >= 0 && $value <= 10000) {
+                $suggestedCounts[$field] = $value;
+            }
+        }
 
-        return view('page.tour.book', compact('tour', 'user', 'departures', 'selectedStartDate'));
+        return view('page.tour.book', compact('tour', 'user', 'departures', 'selectedStartDate', 'suggestedCounts'));
     }
 
     public function postBookTour(BookTourRequest $request, $id)
@@ -207,7 +215,7 @@ class TourController extends Controller
         }
 
         try {
-            $params = $request->except(['_token', 'payment_method']);
+            $params = $request->validated();
             $user = Auth::guard('users')->user();
             $bookingData = $this->bookingService->createForTour((int) $id, $user, $params);
 

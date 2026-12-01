@@ -1955,7 +1955,8 @@
                 {{ __('Tour có lịch khởi hành cố định') }}
             </div>
             <h1>{{ __('Chọn lịch khởi hành, sẵn sàng khám phá') }}</h1>
-            <p>{{ __('Khám phá tour yêu thích với ngày đi, ngày về đã ấn định. Chọn đợt khởi hành còn chỗ và cùng Miu Travel bắt đầu chuyến đi.') }}</p>
+            <p>{{ __('Khám phá tour yêu thích với ngày đi, ngày về đã ấn định. Chọn đợt khởi hành còn chỗ và cùng Miu Travel bắt đầu chuyến đi.') }}
+            </p>
             <div class="hero-cta-group">
                 <a href="{{ route('tour') }}" class="btn-hero-primary">
                     <i class="fa fa-calendar-check-o"></i>
@@ -2041,9 +2042,9 @@
             @endif
 
             <div class="destination-showcase__copy ftco-animate">
-                <h2 class="destination-showcase__title">{{ __('Chuyên các Tour Quảng Trị') }}</h2>
+                <h2 class="destination-showcase__title">{{ __('Chuyên các Tour Miền Trung') }}</h2>
                 <p class="destination-showcase__desc">
-                    {{ __('Không ngừng đa dạng hóa trải nghiệm du lịch Quảng Trị, Miu Travel đồng hành cùng quý khách bằng sự tận tâm, để mỗi hành trình là một cơ hội khám phá nét đẹp riêng của vùng đất và lưu giữ những kỷ niệm đáng nhớ.') }}
+                    {{ __('Không ngừng đa dạng hóa trải nghiệm du lịch Miền Trung, Miu Travel đồng hành cùng quý khách bằng sự tận tâm, để mỗi hành trình là một cơ hội khám phá nét đẹp riêng của vùng đất và lưu giữ những kỷ niệm đáng nhớ.') }}
                 </p>
                 <p class="destination-showcase__desc">
                     {{ __('Luôn luôn sáng tạo, luôn luôn đổi mới, phục vụ những sản phẩm mà quý khách mong muốn đã trở thành tâm nguyện, cũng như phương châm của chúng tôi.') }}
@@ -2112,7 +2113,9 @@
             <div class="col-12 col-md-8 heading-section text-center ftco-animate">
                 <span class="home-section-kicker">{{ __('Tour nổi bật') }}</span>
                 <h2 class="home-section-title mb-2">{{ __('Tour hấp dẫn, lịch khởi hành rõ ràng') }}</h2>
-                <p style="color:#6b7280;font-size:15px;">{{ __('Xem lịch trình, chọn đợt khởi hành còn chỗ với ngày đi, ngày về và giá đã công bố.') }}</p>
+                <p style="color:#6b7280;font-size:15px;">
+                    {{ __('Xem lịch trình, chọn đợt khởi hành còn chỗ với ngày đi, ngày về và giá đã công bố.') }}
+                </p>
             </div>
         </div>
 
@@ -2181,7 +2184,9 @@
             <div class="col-12 col-md-8 heading-section text-center ftco-animate">
                 <span class="home-section-kicker">{{ __('Dịch vụ') }}</span>
                 <h2 class="home-section-title mb-2">{{ __('Một hành trình, bốn nhu cầu chính') }}</h2>
-                <p style="color:#6b7280;font-size:15px;">{{ __('Miu Travel tách rõ từng nhóm dịch vụ để khách dễ chọn tour, nơi nghỉ, phương tiện và kinh nghiệm trước chuyến đi.') }}</p>
+                <p style="color:#6b7280;font-size:15px;">
+                    {{ __('Miu Travel tách rõ từng nhóm dịch vụ để khách dễ chọn tour, nơi nghỉ, phương tiện và kinh nghiệm trước chuyến đi.') }}
+                </p>
             </div>
         </div>
 
@@ -2263,7 +2268,8 @@
                         </button>
                         <button type="button" class="home-about-feature"
                             data-feature-image="{{ asset('page/images/about_2.jpg') }}"
-                            data-feature-alt="{{ __('Hướng dẫn viên địa phương đồng hành cùng du khách') }}" aria-pressed="false">
+                            data-feature-alt="{{ __('Hướng dẫn viên địa phương đồng hành cùng du khách') }}"
+                            aria-pressed="false">
                             <div class="home-about-feature__icon"
                                 style="background:linear-gradient(135deg,#4776e6,#8e54e9);">
                                 <i class="fa fa-user-circle-o"></i>
@@ -2276,14 +2282,16 @@
                         </button>
                         <button type="button" class="home-about-feature"
                             data-feature-image="{{ asset('page/images/about_3.jpg') }}"
-                            data-feature-alt="{{ __('Lịch trình du lịch Quảng Bình được sắp xếp hợp lý') }}" aria-pressed="false">
+                            data-feature-alt="{{ __('Lịch trình du lịch Quảng Bình được sắp xếp hợp lý') }}"
+                            aria-pressed="false">
                             <div class="home-about-feature__icon"
                                 style="background:linear-gradient(135deg,#11998e,#38ef7d);">
                                 <i class="fa fa-tag"></i>
                             </div>
                             <div>
                                 <h5>{{ __('Lịch trình hợp lý, chi phí rõ ràng') }}</h5>
-                                <p>{{ __('Tư vấn tour phù hợp ngân sách, minh bạch chi phí và có nhiều ưu đãi theo mùa.') }}</p>
+                                <p>{{ __('Tư vấn tour phù hợp ngân sách, minh bạch chi phí và có nhiều ưu đãi theo mùa.') }}
+                                </p>
                             </div>
                         </button>
                         <button type="button" class="home-about-feature"
@@ -2842,7 +2850,8 @@
                     {{ __('Tour khởi hành cố định') }}
                 </div>
                 <h2>{{ __('Chọn tour và đợt khởi hành phù hợp') }}</h2>
-                <p>{{ __('Bạn chỉ cần chọn hành trình phù hợp, chọn đợt khởi hành và Miu Travel sẽ liên hệ xác nhận lại lịch trình trước khi chốt booking.') }}</p>
+                <p>{{ __('Bạn chỉ cần chọn hành trình phù hợp, chọn đợt khởi hành và Miu Travel sẽ liên hệ xác nhận lại lịch trình trước khi chốt booking.') }}
+                </p>
                 <div class="cta-modern__highlights" aria-label="{{ __('Lợi ích đặt tour khởi hành cố định') }}">
                     <div class="cta-modern__highlight">
                         <i class="fa fa-calendar-check-o"></i>
@@ -2910,7 +2919,9 @@
                                         {{ __(':count khách', ['count' => $guestCount]) }}
                                     </option>
                                 @endfor
-                                <option value="11" {{ request('guests') == 11 ? 'selected' : '' }}>{{ __('Trên 10 khách') }}</option>
+                                <option value="11" {{ request('guests') == 11 ? 'selected' : '' }}>
+                                    {{ __('Trên 10 khách') }}
+                                </option>
                             </select>
                         </div>
                     </div>

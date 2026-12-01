@@ -13,7 +13,10 @@ class ChatMessage extends Model
         'guest_token',
         'sender',
         'message',
+        'travel_context',
     ];
+
+    protected $casts = ['travel_context' => 'array'];
 
     public function user()
     {

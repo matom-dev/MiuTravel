@@ -31,15 +31,15 @@
     <div class="card admin-list-card">
         <div class="card-header"><h2 class="card-title">{{ number_format($bookTours->total()) }} đơn đặt <span class="admin-card-caption">trong danh sách</span></h2><span class="admin-card-caption">Chi tiết thanh toán và vận hành nằm trong từng đơn</span></div>
         <div class="table-responsive admin-table-wrap"><table class="table admin-record-table admin-booking-table">
-            <thead><tr><th scope="col">Đơn đặt / Khách hàng</th><th scope="col">Tour / Khởi hành</th><th scope="col">Tổng tiền</th><th scope="col">Trạng thái</th><th scope="col" class="text-right">Thao tác</th></tr></thead>
+            <thead><tr><th scope="col" class="text-center">STT</th><th scope="col">Đơn đặt / Khách hàng</th><th scope="col">Tour / Khởi hành</th><th scope="col">Tổng tiền</th><th scope="col">Trạng thái</th><th scope="col" class="text-right">Thao tác</th></tr></thead>
             <tbody>@forelse($bookTours as $book)
-                <tr><td><a data-admin-drawer data-drawer-title="Chi tiết đặt tour" class="admin-record-code" href="{{ route('book.tour.show', ['id'=>$book->id]+request()->query()) }}">{{ $book->display_code }}</a><span class="admin-record-meta">{{ $book->b_name }}</span></td>
+                <tr><td class="text-center">{{ $bookTours->firstItem() + $loop->index }}</td><td><a data-admin-drawer data-drawer-title="Chi tiết đặt tour" class="admin-record-code" href="{{ route('book.tour.show', ['id'=>$book->id]+request()->query()) }}">{{ $book->display_code }}</a><span class="admin-record-meta">{{ $book->b_name }}</span></td>
                     <td><span class="admin-record-title">{{ $book->tour?->t_title ?: 'Tour không còn tồn tại' }}</span><span class="admin-record-meta"><i class="far fa-calendar" aria-hidden="true"></i> {{ $book->b_start_date?->format('d/m/Y') ?: 'Chưa có ngày' }} · {{ $book->total_guests }} khách</span></td>
                     <td><strong class="admin-record-price">{{ number_format($book->total_price,0,',','.') }} ₫</strong><span class="admin-record-meta">{{ $book->assignedStaff?->name ?: 'Chưa phân công' }}</span></td>
                     <td><span class="badge {{ str_replace('btn-','badge-',$classStatus[$book->b_status] ?? 'btn-secondary') }}">{{ $status[$book->b_status] ?? 'Không rõ' }}</span></td>
                     <td><div class="admin-record-actions"><a data-admin-drawer data-drawer-title="Chi tiết đặt tour" class="btn btn-sm btn-outline-primary" href="{{ route('book.tour.show', ['id'=>$book->id]+request()->query()) }}">Xem chi tiết <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div></td>
                 </tr>
-            @empty<tr><td colspan="5"><div class="admin-empty-state"><i class="far fa-clipboard" aria-hidden="true"></i><strong>Chưa có đơn đặt tour nào.</strong><p>Thử đổi từ khóa hoặc xóa bớt điều kiện lọc.</p><a href="{{ route('book.tour.index') }}" class="btn btn-sm btn-outline-primary">Xóa bộ lọc</a></div></td></tr>@endforelse</tbody>
+            @empty<tr><td colspan="6"><div class="admin-empty-state"><i class="far fa-clipboard" aria-hidden="true"></i><strong>Chưa có đơn đặt tour nào.</strong><p>Thử đổi từ khóa hoặc xóa bớt điều kiện lọc.</p><a href="{{ route('book.tour.index') }}" class="btn btn-sm btn-outline-primary">Xóa bộ lọc</a></div></td></tr>@endforelse</tbody>
         </table></div>
         <div class="card-footer admin-list-footer"><span>{{ $bookTours->firstItem() ?? 0 }}–{{ $bookTours->lastItem() ?? 0 }} / {{ number_format($bookTours->total()) }} đơn</span>{{ $bookTours->links() }}</div>
     </div>

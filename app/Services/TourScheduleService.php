@@ -23,9 +23,9 @@ class TourScheduleService
     }
 
     // Caller may extend this transaction to update guide assignments atomically.
-    public function save(Tour $tour, array $data, ?int $scheduleId = null): TourSchedule
+    public function save(Tour $tour, array $data, ?int $scheduleId = null, ?array $assignments = null): TourSchedule
     {
-        return DB::transaction(function () use ($tour, $data, $scheduleId) {
+        return DB::transaction(function () use ($tour, $data, $scheduleId, $assignments) {
             Tour::whereKey($tour->id)->lockForUpdate()->firstOrFail();
             $schedule = $scheduleId
                 ? $tour->schedules()->whereKey($scheduleId)->lockForUpdate()->firstOrFail()
@@ -35,7 +35,7 @@ class TourScheduleService
                 ->when($scheduleId, fn ($q) => $q->where('id', '!=', $scheduleId))->exists()) {
                 $fail('Mỗi tour chỉ có một đợt khởi hành trong cùng ngày.');
             }
-            $reserved = $schedule->exists ? $schedule->bookTours()->where('b_status', '!=', 5)->get()->sum('total_guests') : 0;
+            $reserved = $schedule->exists ? $schedule->bookTours()->reservingSeats()->get()->sum('total_guests') : 0;
             if ($data['ts_number_guests'] < $reserved) {
                 $fail('Sức chứa không được nhỏ hơn số chỗ đã đặt.');
             }
@@ -50,8 +50,13 @@ class TourScheduleService
             }
             $data['registration_deadline'] = $data['registration_deadline'] ?? $data['ts_start_date'];
             $schedule->forceFill($data + ['ts_tour_id' => $tour->id])->save();
+            app(GuideSchedulingService::class)->assertAvailable($tour, $schedule, $assignments);
+            if ($assignments !== null) {
+                $schedule->guideAssignments()->delete();
+                $schedule->guideAssignments()->createMany($assignments);
+            }
 
             return $schedule;
-        });
+        }, 3);
     }
 }

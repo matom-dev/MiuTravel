@@ -1,0 +1,2827 @@
+{
+    "scenario_clock": "2026-11-30T09:00:00+07:00",
+    "php": "8.5.2",
+    "database": "sqlite",
+    "cases": 45,
+    "passed": 45,
+    "constraint_violations": 0,
+    "retrieval_p95_ms": 9.088,
+    "selector_precision_top3": 1,
+    "keyword_precision_top3": 0.515625,
+    "scope": "Rule-based Vietnamese intent parsing and retrieval; excludes Gemini generation and network time.",
+    "rows": [
+        {
+            "id": "Q01",
+            "messages": [
+                "Hai người lớn đi Huế 3 ngày, tổng ngân sách 6 triệu"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                1,
+                3,
+                12
+            ],
+            "results": [
+                {
+                    "tour_id": 1,
+                    "schedule_id": 1,
+                    "title": "[Demo] Huế hue_value",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 4000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 9.697,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/1\/demo-hue-hue-value.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 3,
+                    "schedule_id": 3,
+                    "title": "[Demo] Huế hue_later",
+                    "start_date": "2026-12-20",
+                    "end_date": "2026-12-22",
+                    "duration_days": 3,
+                    "total": 5000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 4.881,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/3\/demo-hue-hue-later.html?b_start_date=2026-12-20&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 12,
+                    "schedule_id": 12,
+                    "title": "[Demo] Huế hue_eco",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 5600000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 3.0303,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/12\/demo-hue-hue-eco.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 10.323,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 2
+        },
+        {
+            "id": "Q02",
+            "messages": [
+                "2 người đi Huế 3 ngày, tổng 4 triệu"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 4000000,
+                "budget_scope": "total"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                1
+            ],
+            "results": [
+                {
+                    "tour_id": 1,
+                    "schedule_id": 1,
+                    "title": "[Demo] Huế hue_value",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 4000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 1.3636,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/1\/demo-hue-hue-value.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 7.792,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 1
+        },
+        {
+            "id": "Q03",
+            "messages": [
+                "2 người đi Huế 3 ngày, tổng 3 triệu"
+            ],
+            "expected_status": "empty",
+            "actual_status": "empty",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 3000000,
+                "budget_scope": "total"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [],
+            "results": [],
+            "constraint_violations": 0,
+            "retrieval_ms": 6.047,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 0
+        },
+        {
+            "id": "Q04",
+            "messages": [
+                "2 người đi Huế 2 ngày, tổng 3 triệu"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 2,
+                "budget": 3000000,
+                "budget_scope": "total"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                4
+            ],
+            "results": [
+                {
+                    "tour_id": 4,
+                    "schedule_id": 4,
+                    "title": "[Demo] Huế hue_short",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-11",
+                    "duration_days": 2,
+                    "total": 2000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 9.697,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/4\/demo-hue-hue-short.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 7.919,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 0
+        },
+        {
+            "id": "Q05",
+            "messages": [
+                "2 người lớn đi Huế 3 ngày, 3 triệu mỗi người"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "duration_days": 3,
+                "budget": 3000000,
+                "budget_scope": "per_person"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                1,
+                3,
+                12
+            ],
+            "results": [
+                {
+                    "tour_id": 1,
+                    "schedule_id": 1,
+                    "title": "[Demo] Huế hue_value",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 4000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 9.697,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/1\/demo-hue-hue-value.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 3,
+                    "schedule_id": 3,
+                    "title": "[Demo] Huế hue_later",
+                    "start_date": "2026-12-20",
+                    "end_date": "2026-12-22",
+                    "duration_days": 3,
+                    "total": 5000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 4.881,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/3\/demo-hue-hue-later.html?b_start_date=2026-12-20&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 12,
+                    "schedule_id": 12,
+                    "title": "[Demo] Huế hue_eco",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 5600000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 3.0303,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/12\/demo-hue-hue-eco.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 6.556,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 2
+        },
+        {
+            "id": "Q06",
+            "messages": [
+                "2 người lớn Huế 3 ngày ngân sách 6 triệu"
+            ],
+            "expected_status": "clarify",
+            "actual_status": "clarify",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "duration_days": 3,
+                "budget": 6000000
+            },
+            "missing": [
+                "Ngân sách này là tổng cả nhóm hay cho mỗi người?"
+            ],
+            "passed": true,
+            "allowed_tour_ids": [],
+            "results": [],
+            "constraint_violations": 0,
+            "retrieval_ms": 0.466,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 0
+        },
+        {
+            "id": "Q07",
+            "messages": [
+                "Huế 3 ngày tổng 6 triệu"
+            ],
+            "expected_status": "clarify",
+            "actual_status": "clarify",
+            "criteria": {
+                "destination": "Huế",
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total"
+            },
+            "missing": [
+                "Nhóm có bao nhiêu người lớn và trẻ em?"
+            ],
+            "passed": true,
+            "allowed_tour_ids": [],
+            "results": [],
+            "constraint_violations": 0,
+            "retrieval_ms": 0.348,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 0
+        },
+        {
+            "id": "Q08",
+            "messages": [
+                "2 người lớn 3 ngày tổng 6 triệu"
+            ],
+            "expected_status": "clarify",
+            "actual_status": "clarify",
+            "criteria": {
+                "b_number_adults": 2,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total"
+            },
+            "missing": [
+                "Bạn muốn đến đâu?"
+            ],
+            "passed": true,
+            "allowed_tour_ids": [],
+            "results": [],
+            "constraint_violations": 0,
+            "retrieval_ms": 0.336,
+            "baseline_top3": [],
+            "baseline_valid_count": 0
+        },
+        {
+            "id": "Q09",
+            "messages": [
+                "2 người lớn đi Huế 3 ngày và 1 trẻ em, tổng 6 triệu"
+            ],
+            "expected_status": "clarify",
+            "actual_status": "clarify",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "unclassified_children": 1,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total"
+            },
+            "missing": [
+                "Bạn cho biết số lượng và tuổi của từng bé, ví dụ “1 bé 5 tuổi, 1 bé 8 tuổi”, để Miu tính đúng giá nhé."
+            ],
+            "passed": true,
+            "allowed_tour_ids": [],
+            "results": [],
+            "constraint_violations": 0,
+            "retrieval_ms": 0.373,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 0
+        },
+        {
+            "id": "Q10",
+            "messages": [
+                "2 người lớn Huế 3 ngày 1 bé 5 tuổi, tổng 6 triệu"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 1,
+                "b_number_child2": 0,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                1,
+                3
+            ],
+            "results": [
+                {
+                    "tour_id": 1,
+                    "schedule_id": 1,
+                    "title": "[Demo] Huế hue_value",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 4500000,
+                    "guests": 3,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 1,
+                        "b_number_child2": 0
+                    },
+                    "score": 7.6136,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 3 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/1\/demo-hue-hue-value.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=1&b_number_child2=0"
+                },
+                {
+                    "tour_id": 3,
+                    "schedule_id": 3,
+                    "title": "[Demo] Huế hue_later",
+                    "start_date": "2026-12-20",
+                    "end_date": "2026-12-22",
+                    "duration_days": 3,
+                    "total": 5600000,
+                    "guests": 3,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 1,
+                        "b_number_child2": 0
+                    },
+                    "score": 2.381,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 3 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/3\/demo-hue-hue-later.html?b_start_date=2026-12-20&b_number_adults=2&b_number_children=0&b_number_child6=1&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 6.899,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 2
+        },
+        {
+            "id": "Q11",
+            "messages": [
+                "2 người lớn Huế 3 ngày 1 bé 8 tuổi, tổng 6 triệu"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 1,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                1
+            ],
+            "results": [
+                {
+                    "tour_id": 1,
+                    "schedule_id": 1,
+                    "title": "[Demo] Huế hue_value",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 5000000,
+                    "guests": 3,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 1,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 5.5303,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 3 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/1\/demo-hue-hue-value.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=1&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 7.467,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 1
+        },
+        {
+            "id": "Q12",
+            "messages": [
+                "2 người lớn Huế 3 ngày 1 bé 1 tuổi, tổng 6 triệu"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 1,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                1,
+                3,
+                12
+            ],
+            "results": [
+                {
+                    "tour_id": 1,
+                    "schedule_id": 1,
+                    "title": "[Demo] Huế hue_value",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 4250000,
+                    "guests": 3,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 1
+                    },
+                    "score": 8.6553,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 3 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/1\/demo-hue-hue-value.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=1"
+                },
+                {
+                    "tour_id": 3,
+                    "schedule_id": 3,
+                    "title": "[Demo] Huế hue_later",
+                    "start_date": "2026-12-20",
+                    "end_date": "2026-12-22",
+                    "duration_days": 3,
+                    "total": 5300000,
+                    "guests": 3,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 1
+                    },
+                    "score": 3.631,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 3 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/3\/demo-hue-hue-later.html?b_start_date=2026-12-20&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=1"
+                },
+                {
+                    "tour_id": 12,
+                    "schedule_id": 12,
+                    "title": "[Demo] Huế hue_eco",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 5900000,
+                    "guests": 3,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 1
+                    },
+                    "score": 1.7803,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 3 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/12\/demo-hue-hue-eco.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=1"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 7.024,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 2
+        },
+        {
+            "id": "Q13",
+            "messages": [
+                "2 người lớn Huế 3 ngày 1 bé 5 tuổi và 1 bé 8 tuổi, tổng 6 triệu"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 1,
+                "b_number_child6": 1,
+                "b_number_child2": 0,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                1
+            ],
+            "results": [
+                {
+                    "tour_id": 1,
+                    "schedule_id": 1,
+                    "title": "[Demo] Huế hue_value",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 5500000,
+                    "guests": 4,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 1,
+                        "b_number_child6": 1,
+                        "b_number_child2": 0
+                    },
+                    "score": 3.447,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 4 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/1\/demo-hue-hue-value.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=1&b_number_child6=1&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 7.577,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 1
+        },
+        {
+            "id": "Q14",
+            "messages": [
+                "30 người đi Huế 3 ngày tổng 100 triệu"
+            ],
+            "expected_status": "empty",
+            "actual_status": "empty",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 30,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 30,
+                "duration_days": 3,
+                "budget": 100000000,
+                "budget_scope": "total"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [],
+            "results": [],
+            "constraint_violations": 0,
+            "retrieval_ms": 5.505,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 0
+        },
+        {
+            "id": "Q15",
+            "messages": [
+                "2 người Huế 3 ngày tổng 8 triệu ngày 10\/12\/2026"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 8000000,
+                "budget_scope": "total",
+                "date_from": "2026-12-10",
+                "date_to": "2026-12-10"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                1,
+                2,
+                12
+            ],
+            "results": [
+                {
+                    "tour_id": 1,
+                    "schedule_id": 1,
+                    "title": "[Demo] Huế hue_value",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 4000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 13.8636,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/1\/demo-hue-hue-value.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 12,
+                    "schedule_id": 12,
+                    "title": "[Demo] Huế hue_eco",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 5600000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 8.8636,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/12\/demo-hue-hue-eco.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 2,
+                    "schedule_id": 2,
+                    "title": "[Demo] Huế hue_premium",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 7000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 4.4886,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/2\/demo-hue-hue-premium.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 9.088,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 2
+        },
+        {
+            "id": "Q16",
+            "messages": [
+                "2 người Huế 3 ngày tổng 6 triệu ngày 20\/12\/2026"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total",
+                "date_from": "2026-12-20",
+                "date_to": "2026-12-20"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                3
+            ],
+            "results": [
+                {
+                    "tour_id": 3,
+                    "schedule_id": 3,
+                    "title": "[Demo] Huế hue_later",
+                    "start_date": "2026-12-20",
+                    "end_date": "2026-12-22",
+                    "duration_days": 3,
+                    "total": 5000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 4.881,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/3\/demo-hue-hue-later.html?b_start_date=2026-12-20&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 5.007,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 1
+        },
+        {
+            "id": "Q17",
+            "messages": [
+                "2 người Huế 3 ngày tổng 6 triệu ngày 11\/12\/2026"
+            ],
+            "expected_status": "empty",
+            "actual_status": "empty",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total",
+                "date_from": "2026-12-11",
+                "date_to": "2026-12-11"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [],
+            "results": [],
+            "constraint_violations": 0,
+            "retrieval_ms": 3.519,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 0
+        },
+        {
+            "id": "Q18",
+            "messages": [
+                "2 người Huế 3 ngày tổng 6 triệu từ 10\/12\/2026 đến 20\/12\/2026"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total",
+                "date_from": "2026-12-10",
+                "date_to": "2026-12-20"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                1,
+                3,
+                12
+            ],
+            "results": [
+                {
+                    "tour_id": 1,
+                    "schedule_id": 1,
+                    "title": "[Demo] Huế hue_value",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 4000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 9.697,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/1\/demo-hue-hue-value.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 3,
+                    "schedule_id": 3,
+                    "title": "[Demo] Huế hue_later",
+                    "start_date": "2026-12-20",
+                    "end_date": "2026-12-22",
+                    "duration_days": 3,
+                    "total": 5000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 4.881,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/3\/demo-hue-hue-later.html?b_start_date=2026-12-20&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 12,
+                    "schedule_id": 12,
+                    "title": "[Demo] Huế hue_eco",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 5600000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 3.0303,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/12\/demo-hue-hue-eco.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 7.81,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 2
+        },
+        {
+            "id": "Q19",
+            "messages": [
+                "2 người Huế 3 ngày tổng 6 triệu ngày 31\/02\/2027"
+            ],
+            "expected_status": "clarify",
+            "actual_status": "clarify",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total",
+                "date_error": true
+            },
+            "missing": [
+                "Bạn nhập lại ngày đi hợp lệ trong tương lai theo dạng ngày\/tháng\/năm nhé."
+            ],
+            "passed": true,
+            "allowed_tour_ids": [],
+            "results": [],
+            "constraint_violations": 0,
+            "retrieval_ms": 0.451,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 0
+        },
+        {
+            "id": "Q20",
+            "messages": [
+                "2 người Huế 3 ngày tổng 6 triệu ngày 10\/11\/2026"
+            ],
+            "expected_status": "clarify",
+            "actual_status": "clarify",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total",
+                "date_error": true
+            },
+            "missing": [
+                "Bạn nhập lại ngày đi hợp lệ trong tương lai theo dạng ngày\/tháng\/năm nhé."
+            ],
+            "passed": true,
+            "allowed_tour_ids": [],
+            "results": [],
+            "constraint_violations": 0,
+            "retrieval_ms": 0.484,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 0
+        },
+        {
+            "id": "Q21",
+            "messages": [
+                "2 người Huế 3 ngày tổng 6 triệu từ 20\/12\/2026 đến 10\/12\/2026"
+            ],
+            "expected_status": "clarify",
+            "actual_status": "clarify",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total",
+                "date_from": "2026-12-20",
+                "date_to": "2026-12-10",
+                "date_error": true
+            },
+            "missing": [
+                "Bạn nhập lại ngày đi hợp lệ trong tương lai theo dạng ngày\/tháng\/năm nhé."
+            ],
+            "passed": true,
+            "allowed_tour_ids": [],
+            "results": [],
+            "constraint_violations": 0,
+            "retrieval_ms": 0.695,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 0
+        },
+        {
+            "id": "Q22",
+            "messages": [
+                "2 người Huế 3 ngày tổng 6 triệu ngày 2026-12-10"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total",
+                "date_from": "2026-12-10",
+                "date_to": "2026-12-10"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                1,
+                12
+            ],
+            "results": [
+                {
+                    "tour_id": 1,
+                    "schedule_id": 1,
+                    "title": "[Demo] Huế hue_value",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 4000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 9.697,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/1\/demo-hue-hue-value.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 12,
+                    "schedule_id": 12,
+                    "title": "[Demo] Huế hue_eco",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 5600000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 3.0303,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/12\/demo-hue-hue-eco.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 7.087,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 1
+        },
+        {
+            "id": "Q23",
+            "messages": [
+                "2 người Đà Nẵng 3 ngày tổng 4 triệu"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Đà Nẵng",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 4000000,
+                "budget_scope": "total"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                10
+            ],
+            "results": [
+                {
+                    "tour_id": 10,
+                    "schedule_id": 10,
+                    "title": "[Demo] Đà Nẵng danang",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 3600000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 3.8636,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/10\/demo-da-nang-danang.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 5.275,
+            "baseline_top3": [
+                10
+            ],
+            "baseline_valid_count": 1
+        },
+        {
+            "id": "Q24",
+            "messages": [
+                "2 người Phong Nha 2 ngày tổng 3 triệu"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Phong Nha",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 2,
+                "budget": 3000000,
+                "budget_scope": "total"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                11
+            ],
+            "results": [
+                {
+                    "tour_id": 11,
+                    "schedule_id": 11,
+                    "title": "[Demo] Phong Nha phongnha",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-11",
+                    "duration_days": 2,
+                    "total": 3000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 1.3636,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/11\/demo-phong-nha-phongnha.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 5.365,
+            "baseline_top3": [
+                11
+            ],
+            "baseline_valid_count": 1
+        },
+        {
+            "id": "Q25",
+            "messages": [
+                "2 người Phong Nha 3 ngày tổng 6 triệu"
+            ],
+            "expected_status": "empty",
+            "actual_status": "empty",
+            "criteria": {
+                "destination": "Phong Nha",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [],
+            "results": [],
+            "constraint_violations": 0,
+            "retrieval_ms": 5.873,
+            "baseline_top3": [
+                11
+            ],
+            "baseline_valid_count": 0
+        },
+        {
+            "id": "Q26",
+            "messages": [
+                "2 người Huế 3 ngày tổng 6 triệu thích sinh thái"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total",
+                "preference": "sinh thai"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                1,
+                3,
+                12
+            ],
+            "results": [
+                {
+                    "tour_id": 12,
+                    "schedule_id": 12,
+                    "title": "[Demo] Huế hue_eco",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 5600000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 63.0303,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Phù hợp sở thích sinh thai",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/12\/demo-hue-hue-eco.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 1,
+                    "schedule_id": 1,
+                    "title": "[Demo] Huế hue_value",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 4000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 9.697,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/1\/demo-hue-hue-value.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 3,
+                    "schedule_id": 3,
+                    "title": "[Demo] Huế hue_later",
+                    "start_date": "2026-12-20",
+                    "end_date": "2026-12-22",
+                    "duration_days": 3,
+                    "total": 5000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 4.881,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/3\/demo-hue-hue-later.html?b_start_date=2026-12-20&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 7.551,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 2
+        },
+        {
+            "id": "Q27",
+            "messages": [
+                "2 người Huế 3 ngày tổng 4 triệu thích sinh thái"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 4000000,
+                "budget_scope": "total",
+                "preference": "sinh thai"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                1
+            ],
+            "results": [
+                {
+                    "tour_id": 1,
+                    "schedule_id": 1,
+                    "title": "[Demo] Huế hue_value",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 4000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 1.3636,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/1\/demo-hue-hue-value.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 6.251,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 1
+        },
+        {
+            "id": "Q28",
+            "messages": [
+                "2 nguoi Hue 3 ngay tong 6 trieu"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                1,
+                3,
+                12
+            ],
+            "results": [
+                {
+                    "tour_id": 1,
+                    "schedule_id": 1,
+                    "title": "[Demo] Huế hue_value",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 4000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 9.697,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/1\/demo-hue-hue-value.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 3,
+                    "schedule_id": 3,
+                    "title": "[Demo] Huế hue_later",
+                    "start_date": "2026-12-20",
+                    "end_date": "2026-12-22",
+                    "duration_days": 3,
+                    "total": 5000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 4.881,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/3\/demo-hue-hue-later.html?b_start_date=2026-12-20&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 12,
+                    "schedule_id": 12,
+                    "title": "[Demo] Huế hue_eco",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 5600000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 3.0303,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/12\/demo-hue-hue-eco.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 7.254,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 2
+        },
+        {
+            "id": "Q29",
+            "messages": [
+                "3 người Huế 3 ngày tổng 6 triệu"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 3,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 3,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                1
+            ],
+            "results": [
+                {
+                    "tour_id": 1,
+                    "schedule_id": 1,
+                    "title": "[Demo] Huế hue_value",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 6000000,
+                    "guests": 3,
+                    "counts": {
+                        "b_number_adults": 3,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 1.3636,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 3 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/1\/demo-hue-hue-value.html?b_start_date=2026-12-10&b_number_adults=3&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 6.247,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 1
+        },
+        {
+            "id": "Q30",
+            "messages": [
+                "0 người Huế 3 ngày tổng 6 triệu"
+            ],
+            "expected_status": "clarify",
+            "actual_status": "clarify",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 0,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 0,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total"
+            },
+            "missing": [
+                "Số khách cần từ 1 đến 10.000 người."
+            ],
+            "passed": true,
+            "allowed_tour_ids": [],
+            "results": [],
+            "constraint_violations": 0,
+            "retrieval_ms": 0.307,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 0
+        },
+        {
+            "id": "Q31",
+            "messages": [
+                "2 người Huế 0 ngày tổng 6 triệu"
+            ],
+            "expected_status": "clarify",
+            "actual_status": "clarify",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 0,
+                "budget": 6000000,
+                "budget_scope": "total"
+            },
+            "missing": [
+                "Thời lượng cần từ 1 đến 60 ngày."
+            ],
+            "passed": true,
+            "allowed_tour_ids": [],
+            "results": [],
+            "constraint_violations": 0,
+            "retrieval_ms": 0.278,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 0
+        },
+        {
+            "id": "Q32",
+            "messages": [
+                "2 người Huế 90 ngày tổng 6 triệu"
+            ],
+            "expected_status": "clarify",
+            "actual_status": "clarify",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 90,
+                "budget": 6000000,
+                "budget_scope": "total"
+            },
+            "missing": [
+                "Thời lượng cần từ 1 đến 60 ngày."
+            ],
+            "passed": true,
+            "allowed_tour_ids": [],
+            "results": [],
+            "constraint_violations": 0,
+            "retrieval_ms": 0.425,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 0
+        },
+        {
+            "id": "Q33",
+            "messages": [
+                "2 người Huế 3 ngày tổng 6 triệu",
+                "đổi thành 3 người"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 3,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 3,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                1
+            ],
+            "results": [
+                {
+                    "tour_id": 1,
+                    "schedule_id": 1,
+                    "title": "[Demo] Huế hue_value",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 6000000,
+                    "guests": 3,
+                    "counts": {
+                        "b_number_adults": 3,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 1.3636,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 3 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/1\/demo-hue-hue-value.html?b_start_date=2026-12-10&b_number_adults=3&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 7.743,
+            "baseline_top3": [],
+            "baseline_valid_count": 0
+        },
+        {
+            "id": "Q34",
+            "messages": [
+                "2 người Huế 3 ngày tổng 3 triệu",
+                "tăng lên 6 triệu"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                1,
+                3,
+                12
+            ],
+            "results": [
+                {
+                    "tour_id": 1,
+                    "schedule_id": 1,
+                    "title": "[Demo] Huế hue_value",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 4000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 9.697,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/1\/demo-hue-hue-value.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 3,
+                    "schedule_id": 3,
+                    "title": "[Demo] Huế hue_later",
+                    "start_date": "2026-12-20",
+                    "end_date": "2026-12-22",
+                    "duration_days": 3,
+                    "total": 5000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 4.881,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/3\/demo-hue-hue-later.html?b_start_date=2026-12-20&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 12,
+                    "schedule_id": 12,
+                    "title": "[Demo] Huế hue_eco",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 5600000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 3.0303,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/12\/demo-hue-hue-eco.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 9.429,
+            "baseline_top3": [],
+            "baseline_valid_count": 0
+        },
+        {
+            "id": "Q35",
+            "messages": [
+                "2 người Huế 3 ngày 6 triệu",
+                "tổng cả nhóm"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                1,
+                3,
+                12
+            ],
+            "results": [
+                {
+                    "tour_id": 1,
+                    "schedule_id": 1,
+                    "title": "[Demo] Huế hue_value",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 4000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 9.697,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/1\/demo-hue-hue-value.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 3,
+                    "schedule_id": 3,
+                    "title": "[Demo] Huế hue_later",
+                    "start_date": "2026-12-20",
+                    "end_date": "2026-12-22",
+                    "duration_days": 3,
+                    "total": 5000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 4.881,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/3\/demo-hue-hue-later.html?b_start_date=2026-12-20&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 12,
+                    "schedule_id": 12,
+                    "title": "[Demo] Huế hue_eco",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 5600000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 3.0303,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/12\/demo-hue-hue-eco.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 7.982,
+            "baseline_top3": [],
+            "baseline_valid_count": 0
+        },
+        {
+            "id": "Q36",
+            "messages": [
+                "2 người lớn Huế 3 ngày và 1 bé, tổng 6 triệu",
+                "bé 5 tuổi"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total",
+                "b_number_children": 0,
+                "b_number_child6": 1,
+                "b_number_child2": 0
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                1,
+                3
+            ],
+            "results": [
+                {
+                    "tour_id": 1,
+                    "schedule_id": 1,
+                    "title": "[Demo] Huế hue_value",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 4500000,
+                    "guests": 3,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 1,
+                        "b_number_child2": 0
+                    },
+                    "score": 7.6136,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 3 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/1\/demo-hue-hue-value.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=1&b_number_child2=0"
+                },
+                {
+                    "tour_id": 3,
+                    "schedule_id": 3,
+                    "title": "[Demo] Huế hue_later",
+                    "start_date": "2026-12-20",
+                    "end_date": "2026-12-22",
+                    "duration_days": 3,
+                    "total": 5600000,
+                    "guests": 3,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 1,
+                        "b_number_child2": 0
+                    },
+                    "score": 2.381,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 3 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/3\/demo-hue-hue-later.html?b_start_date=2026-12-20&b_number_adults=2&b_number_children=0&b_number_child6=1&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 8.76,
+            "baseline_top3": [],
+            "baseline_valid_count": 0
+        },
+        {
+            "id": "Q37",
+            "messages": [
+                "2 người Huế 3 ngày tổng 6 triệu",
+                "đổi sang Đà Nẵng"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Đà Nẵng",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                10
+            ],
+            "results": [
+                {
+                    "tour_id": 10,
+                    "schedule_id": 10,
+                    "title": "[Demo] Đà Nẵng danang",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 3600000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 11.3636,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/10\/demo-da-nang-danang.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 5.606,
+            "baseline_top3": [
+                10
+            ],
+            "baseline_valid_count": 1
+        },
+        {
+            "id": "Q38",
+            "messages": [
+                "2 người Huế 3 ngày tổng 6 triệu",
+                "bắt đầu lại 2 người Phong Nha 2 ngày tổng 3 triệu"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Phong Nha",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 2,
+                "budget": 3000000,
+                "budget_scope": "total"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                11
+            ],
+            "results": [
+                {
+                    "tour_id": 11,
+                    "schedule_id": 11,
+                    "title": "[Demo] Phong Nha phongnha",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-11",
+                    "duration_days": 2,
+                    "total": 3000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 1.3636,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/11\/demo-phong-nha-phongnha.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 6.955,
+            "baseline_top3": [
+                11
+            ],
+            "baseline_valid_count": 1
+        },
+        {
+            "id": "Q39",
+            "messages": [
+                "2 người Huế 3 ngày tổng 6 triệu tuần sau"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total",
+                "date_from": "2026-12-07",
+                "date_to": "2026-12-13"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                1,
+                12
+            ],
+            "results": [
+                {
+                    "tour_id": 1,
+                    "schedule_id": 1,
+                    "title": "[Demo] Huế hue_value",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 4000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 9.697,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/1\/demo-hue-hue-value.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 12,
+                    "schedule_id": 12,
+                    "title": "[Demo] Huế hue_eco",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 5600000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 3.0303,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/12\/demo-hue-hue-eco.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 8.363,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 1
+        },
+        {
+            "id": "Q40",
+            "messages": [
+                "2 người Huế 3 ngày tổng 6 triệu tháng sau"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total",
+                "date_from": "2026-12-01",
+                "date_to": "2026-12-31"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                1,
+                3,
+                12
+            ],
+            "results": [
+                {
+                    "tour_id": 1,
+                    "schedule_id": 1,
+                    "title": "[Demo] Huế hue_value",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 4000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 9.697,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/1\/demo-hue-hue-value.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 3,
+                    "schedule_id": 3,
+                    "title": "[Demo] Huế hue_later",
+                    "start_date": "2026-12-20",
+                    "end_date": "2026-12-22",
+                    "duration_days": 3,
+                    "total": 5000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 4.881,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/3\/demo-hue-hue-later.html?b_start_date=2026-12-20&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 12,
+                    "schedule_id": 12,
+                    "title": "[Demo] Huế hue_eco",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 5600000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 3.0303,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/12\/demo-hue-hue-eco.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 7.779,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 2
+        },
+        {
+            "id": "Q41",
+            "messages": [
+                "2 người Huế 3 ngày tổng 6 triệu ngày 10\/12"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total",
+                "date_from": "2026-12-10",
+                "date_to": "2026-12-10"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                1,
+                12
+            ],
+            "results": [
+                {
+                    "tour_id": 1,
+                    "schedule_id": 1,
+                    "title": "[Demo] Huế hue_value",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 4000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 9.697,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/1\/demo-hue-hue-value.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 12,
+                    "schedule_id": 12,
+                    "title": "[Demo] Huế hue_eco",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 5600000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 3.0303,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/12\/demo-hue-hue-eco.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 7.443,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 1
+        },
+        {
+            "id": "Q42",
+            "messages": [
+                "2 người Huế 3 ngày tổng 3,5 triệu"
+            ],
+            "expected_status": "empty",
+            "actual_status": "empty",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 3500000,
+                "budget_scope": "total"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [],
+            "results": [],
+            "constraint_violations": 0,
+            "retrieval_ms": 5.727,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 0
+        },
+        {
+            "id": "Q43",
+            "messages": [
+                "2 người Huế 3 ngày tổng 3500k"
+            ],
+            "expected_status": "empty",
+            "actual_status": "empty",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 3500000,
+                "budget_scope": "total"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [],
+            "results": [],
+            "constraint_violations": 0,
+            "retrieval_ms": 6.895,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 0
+        },
+        {
+            "id": "Q44",
+            "messages": [
+                "2 người Huế 3 ngày tổng 6tr"
+            ],
+            "expected_status": "results",
+            "actual_status": "results",
+            "criteria": {
+                "destination": "Huế",
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total"
+            },
+            "missing": [],
+            "passed": true,
+            "allowed_tour_ids": [
+                1,
+                3,
+                12
+            ],
+            "results": [
+                {
+                    "tour_id": 1,
+                    "schedule_id": 1,
+                    "title": "[Demo] Huế hue_value",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 4000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 9.697,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/1\/demo-hue-hue-value.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 3,
+                    "schedule_id": 3,
+                    "title": "[Demo] Huế hue_later",
+                    "start_date": "2026-12-20",
+                    "end_date": "2026-12-22",
+                    "duration_days": 3,
+                    "total": 5000000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 4.881,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/3\/demo-hue-hue-later.html?b_start_date=2026-12-20&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                },
+                {
+                    "tour_id": 12,
+                    "schedule_id": 12,
+                    "title": "[Demo] Huế hue_eco",
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-12",
+                    "duration_days": 3,
+                    "total": 5600000,
+                    "guests": 2,
+                    "counts": {
+                        "b_number_adults": 2,
+                        "b_number_children": 0,
+                        "b_number_child6": 0,
+                        "b_number_child2": 0
+                    },
+                    "score": 3.0303,
+                    "reasons": [
+                        "Đúng điểm đến",
+                        "Còn đủ 2 chỗ",
+                        "Giá theo đợt khởi hành",
+                        "Trong ngân sách đã nêu"
+                    ],
+                    "booking_url": "http:\/\/localhost\/book-tour\/12\/demo-hue-hue-eco.html?b_start_date=2026-12-10&b_number_adults=2&b_number_children=0&b_number_child6=0&b_number_child2=0"
+                }
+            ],
+            "constraint_violations": 0,
+            "retrieval_ms": 7.485,
+            "baseline_top3": [
+                1,
+                2,
+                3
+            ],
+            "baseline_valid_count": 2
+        },
+        {
+            "id": "Q45",
+            "messages": [
+                "2 người Huế 3 ngày tổng 6 triệu",
+                "đổi sang Sao Hỏa"
+            ],
+            "expected_status": "clarify",
+            "actual_status": "clarify",
+            "criteria": {
+                "b_number_adults": 2,
+                "b_number_children": 0,
+                "b_number_child6": 0,
+                "b_number_child2": 0,
+                "party_total": 2,
+                "duration_days": 3,
+                "budget": 6000000,
+                "budget_scope": "total"
+            },
+            "missing": [
+                "Bạn muốn đến đâu?"
+            ],
+            "passed": true,
+            "allowed_tour_ids": [],
+            "results": [],
+            "constraint_violations": 0,
+            "retrieval_ms": 0.551,
+            "baseline_top3": [],
+            "baseline_valid_count": 0
+        }
+    ]
+}

@@ -13,6 +13,9 @@ class VnpayController extends Controller
     public function checkout(int $id, VnpayService $vnpay)
     {
         $book = BookTour::where('b_user_id', auth('users')->id())->findOrFail($id);
+        if ($book->hold_expired) {
+            return redirect()->route('my.tour')->with('error', __('Đơn đã hết thời hạn giữ chỗ. Vui lòng đặt lại.'));
+        }
         if (!in_array((int) $book->b_status, [BookTour::STATUS_PENDING, BookTour::STATUS_CONFIRMED], true)) {
             return redirect()->route('my.tour')->with('error', __('Đơn đã thanh toán, hoàn tất hoặc đã hủy.'));
         }

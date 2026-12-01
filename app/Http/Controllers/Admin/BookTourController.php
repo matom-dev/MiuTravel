@@ -186,6 +186,8 @@ class BookTourController extends Controller
 
     private function filteredBookings(Request $request)
     {
+        $this->bookingService->completeEndedTours();
+
         $bookTours = BookTour::with(['tour', 'user', 'schedule', 'assignedStaff', 'vnpayPayments']);
         $admin = auth('admins')->user();
         $canManageAllBookings = $this->canManageAllBookings($admin);

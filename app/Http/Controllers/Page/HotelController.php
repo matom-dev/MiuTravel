@@ -11,7 +11,7 @@ use Illuminate\Validation\Rule;
 
 class HotelController extends Controller
 {
-    private const HOTEL_PER_PAGE = 15;
+    private const HOTEL_PER_PAGE = 9;
 
     //
     public function index(Request $request)

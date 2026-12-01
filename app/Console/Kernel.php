@@ -24,7 +24,8 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        // $schedule->command('inspire')->hourly();
+        $schedule->command('bookings:complete-ended-tours')->everyMinute()->withoutOverlapping();
+        $schedule->command('bookings:expire-holds')->everyMinute()->withoutOverlapping();
     }
 
     /**

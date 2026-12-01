@@ -6,7 +6,7 @@
     $selectedSuitableFor = old('h_suitable_for', isset($hotel) ? ($hotel->h_suitable_for ?? []) : []);
 @endphp
 <div class="container-fluid admin-form-page">
-    <form role="form" action="" method="post" enctype="multipart/form-data">
+    <form id="hotel-form" role="form" action="" method="post" enctype="multipart/form-data">
         @csrf
         <div class="row">
             <div class="col-md-9">
@@ -61,8 +61,12 @@
 
                         <div class="row mb-4">
                             <div class="col-md-7 mb-3 mb-md-0">
-                                <div class="form-group mb-0">
+                                <div class="form-group mb-0" data-hotel-checkbox-group>
                                     <label class="control-label font-weight-bold text-muted d-block">Tiện nghi đã xác minh</label>
+                                    <div class="custom-control custom-checkbox mb-3">
+                                        <input type="checkbox" class="custom-control-input" id="select-all-amenities" data-hotel-select-all aria-label="Chọn tất cả tiện nghi đã xác minh">
+                                        <label class="custom-control-label font-weight-bold text-primary" for="select-all-amenities">Chọn tất cả</label>
+                                    </div>
                                     <div class="row">
                                         @foreach(\App\Models\Hotel::AMENITIES as $key => $label)
                                             <div class="col-sm-6 mb-2">
@@ -78,8 +82,12 @@
                                 </div>
                             </div>
                             <div class="col-md-5">
-                                <div class="form-group mb-0">
+                                <div class="form-group mb-0" data-hotel-checkbox-group>
                                     <label class="control-label font-weight-bold text-muted d-block">Phù hợp với nhóm khách</label>
+                                    <div class="custom-control custom-checkbox mb-3">
+                                        <input type="checkbox" class="custom-control-input" id="select-all-suitable" data-hotel-select-all aria-label="Chọn tất cả nhóm khách phù hợp">
+                                        <label class="custom-control-label font-weight-bold text-primary" for="select-all-suitable">Chọn tất cả</label>
+                                    </div>
                                     @foreach(\App\Models\Hotel::SUITABLE_FOR as $key => $label)
                                         <div class="custom-control custom-checkbox mb-2">
                                             <input type="checkbox" class="custom-control-input" id="suitable-{{ $key }}"
@@ -94,8 +102,12 @@
 
                         <div class="row mb-4">
                             <div class="col-md-4 mb-3 mb-md-0">
-                                <div class="form-group mb-0">
+                                <div class="form-group mb-0" data-hotel-checkbox-group>
                                     <label class="control-label font-weight-bold text-muted d-block">Tiện nghi phòng</label>
+                                    <div class="custom-control custom-checkbox mb-3">
+                                        <input type="checkbox" class="custom-control-input" id="select-all-room-facilities" data-hotel-select-all aria-label="Chọn tất cả tiện nghi phòng">
+                                        <label class="custom-control-label font-weight-bold text-primary" for="select-all-room-facilities">Chọn tất cả</label>
+                                    </div>
                                     @foreach(\App\Models\Hotel::ROOM_FACILITIES as $key => $label)
                                         <div class="custom-control custom-checkbox mb-2">
                                             <input type="checkbox" class="custom-control-input" id="room-facility-{{ $key }}"
@@ -107,8 +119,12 @@
                                 </div>
                             </div>
                             <div class="col-md-4 mb-3 mb-md-0">
-                                <div class="form-group mb-0">
+                                <div class="form-group mb-0" data-hotel-checkbox-group>
                                     <label class="control-label font-weight-bold text-muted d-block">Chính sách lưu trú</label>
+                                    <div class="custom-control custom-checkbox mb-3">
+                                        <input type="checkbox" class="custom-control-input" id="select-all-property-policies" data-hotel-select-all aria-label="Chọn tất cả chính sách lưu trú">
+                                        <label class="custom-control-label font-weight-bold text-primary" for="select-all-property-policies">Chọn tất cả</label>
+                                    </div>
                                     @foreach(\App\Models\Hotel::PROPERTY_POLICIES as $key => $label)
                                         <div class="custom-control custom-checkbox mb-2">
                                             <input type="checkbox" class="custom-control-input" id="property-policy-{{ $key }}"
@@ -120,8 +136,12 @@
                                 </div>
                             </div>
                             <div class="col-md-4">
-                                <div class="form-group mb-0">
+                                <div class="form-group mb-0" data-hotel-checkbox-group>
                                     <label class="control-label font-weight-bold text-muted d-block">Bữa ăn & dịch vụ</label>
+                                    <div class="custom-control custom-checkbox mb-3">
+                                        <input type="checkbox" class="custom-control-input" id="select-all-meal-plans" data-hotel-select-all aria-label="Chọn tất cả bữa ăn và dịch vụ">
+                                        <label class="custom-control-label font-weight-bold text-primary" for="select-all-meal-plans">Chọn tất cả</label>
+                                    </div>
                                     @foreach(\App\Models\Hotel::MEAL_PLANS as $key => $label)
                                         <div class="custom-control custom-checkbox mb-2">
                                             <input type="checkbox" class="custom-control-input" id="meal-plan-{{ $key }}"
@@ -280,6 +300,42 @@
     </form>
 
     <script>
+        (function () {
+            var form = document.getElementById('hotel-form');
+            var groups = form.querySelectorAll('[data-hotel-checkbox-group]');
+
+            function syncGroup(group) {
+                var selectAll = group.querySelector('[data-hotel-select-all]');
+                var options = group.querySelectorAll('input[type="checkbox"]:not([data-hotel-select-all])');
+                var checkedCount = Array.from(options).filter(function (option) {
+                    return option.checked;
+                }).length;
+
+                selectAll.checked = options.length > 0 && checkedCount === options.length;
+                selectAll.indeterminate = checkedCount > 0 && checkedCount < options.length;
+            }
+
+            groups.forEach(function (group) {
+                group.addEventListener('change', function (event) {
+                    if (event.target.matches('[data-hotel-select-all]')) {
+                        group.querySelectorAll('input[type="checkbox"]:not([data-hotel-select-all])').forEach(function (option) {
+                            option.checked = event.target.checked;
+                        });
+                    }
+
+                    syncGroup(group);
+                });
+
+                syncGroup(group);
+            });
+
+            form.addEventListener('reset', function () {
+                window.setTimeout(function () {
+                    groups.forEach(syncGroup);
+                }, 0);
+            });
+        })();
+
         document.getElementById('album_images_hotel').addEventListener('change', function(e) {
             var preview = document.getElementById('new-hotel-album-preview');
             preview.innerHTML = '';

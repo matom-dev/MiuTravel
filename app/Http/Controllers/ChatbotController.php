@@ -6,6 +6,8 @@ use App\Models\ChatMessage;
 use App\Models\Hotel;
 use App\Models\Tour;
 use App\Services\ChatbotResponsePresenter;
+use App\Services\TravelIntentService;
+use App\Services\TourRecommendationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
@@ -22,7 +24,7 @@ class ChatbotController extends Controller
 
     public function fetchMessages(Request $request)
     {
-        $userId = Auth::id();
+        $userId = Auth::guard('users')->id() ?: Auth::guard('web')->id();
         $token = $request->cookie('chat_token');
         $messages = ChatMessage::query();
         if ($userId) {
@@ -42,7 +44,7 @@ class ChatbotController extends Controller
             'message' => 'required|string|max:2000',
             'request_id' => 'nullable|uuid',
         ]);
-        $userId = Auth::id();
+        $userId = Auth::guard('users')->id() ?: Auth::guard('web')->id();
         $text = trim($data['message']);
         $scope = $userId ? 'user:'.$userId : 'guest:'.$request->session()->getId();
         $key = 'chat:request:'.hash('sha256', $scope.':'.($data['request_id'] ?? Str::uuid()));
@@ -73,6 +75,26 @@ class ChatbotController extends Controller
                 return $this->reply($user, $bot);
             }
 
+            $previous = ChatMessage::where('sender', 'user')->where('id', '<', $user->id)
+                ->where(function ($q) use ($user) {
+                    $user->user_id ? $q->where('user_id', $user->user_id)
+                        : $q->whereNull('user_id')->where('guest_token', $user->guest_token);
+                })->orderByDesc('id')->first()?->travel_context ?? [];
+            $intent = app(TravelIntentService::class)->extract($text, $user->travel_context ?? $previous);
+            $user->travel_context = $intent;
+            $user->save();
+            if ($intent['active']) {
+                $selector = app(TourRecommendationService::class);
+                $results = $intent['missing'] ? [] : $selector->search($intent['criteria']);
+                $bot = ChatMessage::create([
+                    'user_id' => $user->user_id, 'guest_token' => $user->guest_token,
+                    'sender' => 'bot', 'message' => $selector->reply($intent, $results), 'travel_context' => $intent,
+                ]);
+                $state['bot_id'] = $bot->id;
+                Cache::put($key, $state, now()->addHours(6));
+
+                return $this->reply($user, $bot);
+            }
             [$tours, $hotels] = $this->findSuggestions($text);
             try {
                 $reply = $this->generateReply($text, $user, $tours, $hotels);

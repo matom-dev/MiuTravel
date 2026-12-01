@@ -18,6 +18,7 @@
         <nav class="agency-nav" aria-label="Điều hướng đại lý">
             <a class="{{ request()->routeIs('agency.profile.show') ? 'active' : '' }}" href="{{ route('agency.profile.show') }}">Hồ sơ đại lý</a>
             <a class="{{ request()->routeIs('agency.dashboard') ? 'active' : '' }}" href="{{ route('agency.dashboard') }}">Thống kê & tài chính</a>
+            <a class="{{ request()->routeIs('agency.research.*') ? 'active' : '' }}" href="{{ route('agency.research.index') }}">Phân tích tour tương tự</a>
             <a class="{{ request()->routeIs('agency.tours.*') || request()->routeIs('agency.tour.form.*') ? 'active' : '' }}" href="{{ route('agency.tours.index') }}">Tour & khởi hành</a>
             <a class="{{ request()->routeIs('agency.bookings.*') ? 'active' : '' }}" href="{{ route('agency.bookings.index') }}">Đăng ký & hành khách</a>
         </nav>

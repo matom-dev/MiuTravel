@@ -226,11 +226,11 @@ class HotelDirectoryTest extends TestCase
             ->assertDontSee('hotel-card__availability', false);
     }
 
-    public function test_hotel_directory_displays_fifteen_hotels_per_page(): void
+    public function test_hotel_directory_displays_nine_hotels_per_page(): void
     {
         $location = $this->createLocation('Quang Binh');
 
-        foreach (range(1, 16) as $number) {
+        foreach (range(1, 13) as $number) {
             $this->createHotel($location, ['h_name' => 'Khach san '.$number]);
         }
 
@@ -240,15 +240,17 @@ class HotelDirectoryTest extends TestCase
         $response
             ->assertOk()
             ->assertSee('class="block-27', false);
-        $this->assertSame(15, $hotels->count());
-        $this->assertSame(15, $hotels->perPage());
-        $this->assertSame(16, $hotels->total());
+        $this->assertSame(9, $hotels->count());
+        $this->assertSame(9, $hotels->perPage());
+        $this->assertSame(13, $hotels->total());
+        $this->assertSame(2, $hotels->lastPage());
 
         $secondPage = $this->get(route('hotel', ['page' => 2]));
         $secondPageHotels = $secondPage->viewData('hotels');
 
         $secondPage->assertOk();
-        $this->assertCount(1, $secondPageHotels);
+        $this->assertCount(4, $secondPageHotels);
+        $this->assertEmpty($hotels->pluck('id')->intersect($secondPageHotels->pluck('id')));
     }
 
     public function test_admin_hotel_form_has_no_price_and_requires_phone_for_visible_hotels(): void

@@ -24,10 +24,7 @@ class BookingService
                 throw new \DomainException('Tour không tồn tại hoặc không còn nhận đặt chỗ');
             }
 
-            $adultPrice = $this->discountedPrice($tour->t_price_adults, $tour->t_sale);
-            $childPrice = $this->discountedPrice($tour->t_price_children, $tour->t_sale);
             $startDate = Carbon::parse($data['b_start_date'])->startOfDay();
-            $endDate = $this->expectedEndDate($startDate, $tour);
 
             $agency = null;
             if ($tour->agency_id) {
@@ -42,24 +39,15 @@ class BookingService
                 throw new \DomainException('Ngày đã chọn không có đợt khởi hành còn nhận khách.');
             }
             if ($tour->booktour()->whereNull('b_tour_schedule_id')
-                ->where('b_status', '!=', BookTour::STATUS_CANCELLED)
+                ->reservingSeats()
                 ->whereDate('b_start_date', $startDate)->exists()) {
                 throw new \DomainException('Đợt khởi hành đang đối soát đơn cũ. Vui lòng liên hệ tư vấn.');
             }
-            $guests = 0;
-            foreach (['b_number_adults', 'b_number_children', 'b_number_child6', 'b_number_child2'] as $key) {
-                $count = filter_var($data[$key] ?? 0, FILTER_VALIDATE_INT);
-                if ($count === false || $count < 0) {
-                    throw new \DomainException('Số lượng khách không hợp lệ.');
-                }
-                $data[$key] = $count;
-                $guests += $count;
-            }
-            if ($guests < 1 || $guests > $schedule->remaining_seats) {
+            $quote = app(TourPricingService::class)->quote($tour, $schedule, $data);
+            $data = array_merge($data, $quote['counts']);
+            if ($quote['guests'] > $schedule->remaining_seats) {
                 throw new \DomainException('Đợt khởi hành không đủ chỗ.');
             }
-            $adultPrice = $schedule->adult_price ?? $adultPrice;
-            $childPrice = $schedule->child_price ?? $childPrice;
             $startDate = Carbon::parse($schedule->ts_start_date)->startOfDay();
             $endDate = Carbon::parse($schedule->ts_end_date)->endOfDay();
 
@@ -73,13 +61,12 @@ class BookingService
                 'b_status' => BookTour::STATUS_PENDING,
                 'b_start_date' => $startDate->format('Y-m-d H:i:s'),
                 'b_end_date' => $endDate->format('Y-m-d H:i:s'),
-                'b_price_adults' => $adultPrice,
-                'b_price_children' => $childPrice,
-                'b_price_child6' => $childPrice * 50 / 100,
-                'b_price_child2' => $childPrice * 25 / 100,
-            ]));
+            ], $quote['prices']));
 
             $book->policy_snapshot = $tour->cancellation_policy;
+            $book->payment_method = ($data['payment_method'] ?? 'later') === 'vnpay' ? 'vnpay' : 'later';
+            $book->hold_expires_at = now()->addMinutes(config($book->payment_method === 'vnpay'
+                ? 'booking.online_hold_minutes' : 'booking.offline_hold_minutes'));
             $book->commission_basis_points = $agency ? \App\Models\PlatformFeeSetting::currentBasisPoints() : 0;
             $book->b_code = BookTour::makeCode((int) $book->id, $book->created_at);
             $book->save();
@@ -112,6 +99,8 @@ class BookingService
     public function changeStatus(BookTour $booking, int $newStatus, ?string $note = null, ?User $actor = null, ?string $guard = null): array
     {
         return DB::transaction(function () use ($booking, $newStatus, $note, $actor, $guard) {
+            // All capacity/payment mutations lock tour -> booking -> payment.
+            Tour::whereKey($booking->b_tour_id)->lockForUpdate()->firstOrFail();
             $bookTour = BookTour::where('id', $booking->id)->lockForUpdate()->first();
 
             if (! $bookTour) {
@@ -119,6 +108,13 @@ class BookingService
             }
 
             $currentStatus = (int) $bookTour->b_status;
+            $automaticCompletion = $guard === 'system' && $newStatus === BookTour::STATUS_COMPLETED;
+            if ($automaticCompletion && ! $this->canAutomaticallyComplete($bookTour)) {
+                throw new \DomainException('Đơn không còn đủ điều kiện tự động hoàn tất.');
+            }
+            if (! $automaticCompletion && $bookTour->hold_expired && $newStatus !== BookTour::STATUS_CANCELLED) {
+                throw new \DomainException('Đơn đã hết thời hạn giữ chỗ. Vui lòng tạo đơn mới hoặc liên hệ đối soát.');
+            }
 
             if ($newStatus === $currentStatus) {
                 throw new \DomainException('Đơn đang ở trạng thái này rồi');
@@ -128,12 +124,12 @@ class BookingService
                 && $currentStatus === BookTour::STATUS_PENDING
                 && $newStatus === BookTour::STATUS_PAID;
 
-            if (! $onlinePayment && ! in_array($newStatus, BookTour::ALLOWED_TRANSITIONS[$currentStatus] ?? [], true)) {
+            if (! $automaticCompletion && ! $onlinePayment && ! in_array($newStatus, BookTour::ALLOWED_TRANSITIONS[$currentStatus] ?? [], true)) {
                 throw new \DomainException('Thao tác chuyển trạng thái không hợp lệ');
             }
 
             $agencyTour = $bookTour->agency_id;
-            if ($agencyTour && in_array($newStatus, [BookTour::STATUS_PAID, BookTour::STATUS_COMPLETED], true) && $guard !== 'vnpay') {
+            if ($agencyTour && ! $automaticCompletion && in_array($newStatus, [BookTour::STATUS_PAID, BookTour::STATUS_COMPLETED], true) && $guard !== 'vnpay') {
                 $ledger = AgencyTransaction::where('book_tour_id', $bookTour->id)->get();
                 $paid = $ledger->where('type', 'receipt')->sum('amount') - $ledger->where('type', 'refund')->sum('amount')
                     + VnpayPayment::where('book_tour_id', $bookTour->id)->where('status', 'paid')->sum('amount');
@@ -149,6 +145,12 @@ class BookingService
             }
             $note = trim((string) $note);
             $bookTour->b_status = $newStatus;
+            if (in_array($newStatus, [BookTour::STATUS_PAID, BookTour::STATUS_COMPLETED], true)) {
+                $bookTour->hold_expires_at = null;
+            }
+            if ($newStatus === BookTour::STATUS_CONFIRMED && $bookTour->hold_expires_at && $bookTour->payment_method !== 'vnpay') {
+                $bookTour->hold_expires_at = now()->addMinutes(config('booking.offline_hold_minutes'));
+            }
             if ($newStatus === BookTour::STATUS_CANCELLED && $note !== '') {
                 $bookTour->b_cancel_reason = $note;
             }
@@ -163,7 +165,7 @@ class BookingService
                 $bookTour,
                 $currentStatus,
                 $newStatus,
-                $actor ?: auth('admins')->user(),
+                $guard === 'system' ? null : ($actor ?: auth('admins')->user()),
                 $guard ?: (auth('admins')->check() ? 'admins' : null),
                 $note !== '' ? $note : 'Cập nhật trạng thái booking'
             );
@@ -201,9 +203,71 @@ class BookingService
         });
     }
 
-    private function discountedPrice($price, $sale)
+    public function completeEndedTours(): int
     {
-        return (int) $price - ((int) $price * (int) $sale / 100);
+        $completed = 0;
+        BookTour::whereIn('b_status', [BookTour::STATUS_PENDING, BookTour::STATUS_CONFIRMED, BookTour::STATUS_PAID])
+            ->whereNotNull('b_start_date')
+            ->whereColumn('b_start_date', '<=', 'b_end_date')
+            ->where('b_end_date', '<', today())
+            ->chunkById(100, function ($bookings) use (&$completed) {
+                foreach ($bookings as $candidate) {
+                    $changed = DB::transaction(function () use ($candidate) {
+                        // Recheck under the same lock order as payments and cancellations.
+                        Tour::whereKey($candidate->b_tour_id)->lockForUpdate()->firstOrFail();
+                        $booking = BookTour::whereKey($candidate->id)->lockForUpdate()->firstOrFail();
+                        if (! $this->canAutomaticallyComplete($booking)) {
+                            return false;
+                        }
+
+                        $this->changeStatus($booking, BookTour::STATUS_COMPLETED,
+                            'Tự động hoàn tất vì đã qua ngày về của tour', null, 'system');
+
+                        return true;
+                    }, 3);
+                    $completed += (int) $changed;
+                }
+            });
+
+        return $completed;
+    }
+
+    private function canAutomaticallyComplete(BookTour $booking): bool
+    {
+        // Dates represent whole travel days; legacy rows may store midnight.
+        return in_array((int) $booking->b_status, [BookTour::STATUS_PENDING, BookTour::STATUS_CONFIRMED, BookTour::STATUS_PAID], true)
+            && $booking->b_start_date && $booking->b_end_date
+            && $booking->b_start_date->lte($booking->b_end_date)
+            && $booking->b_end_date->lt(today());
+    }
+
+    public function expireHolds(): int
+    {
+        $expired = 0;
+        BookTour::whereIn('b_status', [BookTour::STATUS_PENDING, BookTour::STATUS_CONFIRMED])
+            ->where('hold_expires_at', '<=', now())->orderBy('id')->chunkById(100, function ($bookings) use (&$expired) {
+                foreach ($bookings as $candidate) {
+                    DB::transaction(function () use ($candidate, &$expired) {
+                        Tour::whereKey($candidate->b_tour_id)->lockForUpdate()->firstOrFail();
+                        $booking = BookTour::whereKey($candidate->id)->lockForUpdate()->firstOrFail();
+                        if (! $booking->hold_expired) {
+                            return;
+                        }
+                        if ($booking->transactions()->where('type', 'receipt')->exists()
+                            || $booking->vnpayPayments()->where('status', 'paid')->exists()) {
+                            $booking->hold_expires_at = null;
+                            $booking->save();
+                            return;
+                        }
+                        $booking->hold_expired_at = now();
+                        $booking->save();
+                        $this->changeStatus($booking, BookTour::STATUS_CANCELLED, 'Tự động hủy do hết thời hạn giữ chỗ', null, 'system');
+                        $expired++;
+                    }, 3);
+                }
+            });
+
+        return $expired;
     }
 
     private function recordStatusHistory(

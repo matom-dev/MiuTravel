@@ -16,19 +16,31 @@ class ChatbotResponsePresenter
 {
     public function presentMany(Collection $messages): array
     {
+        $messages = $messages->map(function ($message) {
+            $message = clone $message;
+            $intent = $message->travel_context;
+            if ($message->sender === 'bot' && ($intent['active'] ?? false)) {
+                $selector = app(TourRecommendationService::class);
+                $results = $intent['missing'] ? [] : $selector->search($intent['criteria']);
+                $message->message = $selector->reply($intent, $results);
+                $message->setRelation('recommendations', collect($results));
+            }
+
+            return $message;
+        });
         $references = $messages->where('sender', 'bot')->flatMap(fn ($message) => $this->references($message->message));
         $tourIds = $references->whereIn('type', ['tour', 'legacy'])->pluck('id')->unique();
         $hotelIds = $references->whereIn('type', ['hotel', 'legacy'])->pluck('id')->unique();
 
         $tours = Tour::visibleToCustomers()->whereIn('id', $tourIds)->with([
             'activeSchedules' => fn ($query) => $query->availableForBooking()->with([
-                'bookTours' => fn ($query) => $query->where('b_status', '!=', BookTour::STATUS_CANCELLED),
+                'bookTours' => fn ($query) => $query->reservingSeats(),
             ]),
         ])->get()->keyBy('id');
         $hotels = Hotel::where('h_status', Hotel::STATUS_VISIBLE)->whereIn('id', $hotelIds)->get()->keyBy('id');
         app(PublicContentTranslator::class)->warm([$tours, $hotels]);
         $blockedDates = BookTour::whereIn('b_tour_id', $tourIds)->whereNull('b_tour_schedule_id')
-            ->where('b_status', '!=', BookTour::STATUS_CANCELLED)->get(['b_tour_id', 'b_start_date'])
+            ->reservingSeats()->get(['b_tour_id', 'b_start_date'])
             ->mapWithKeys(fn ($booking) => [$booking->b_tour_id.':'.substr($booking->b_start_date, 0, 10) => true]);
 
         return $messages->map(function (ChatMessage $message) use ($tours, $hotels, $blockedDates) {
@@ -55,6 +67,20 @@ class ChatbotResponsePresenter
                 }
             }
 
+            if ($message->relationLoaded('recommendations')) {
+                $cards = $message->recommendations->map(function ($r) use ($tours) {
+                    $tour = $tours->get($r['tour_id']);
+
+                    return [
+                        'type' => 'tour', 'title' => public_content($r['title']),
+                        'image_url' => $this->imageUrl($tour?->t_image), 'url' => $r['booking_url'],
+                        'subtitle' => $r['duration_days'].' ngày · '.$r['guests'].' khách',
+                        'price_label' => 'Tổng '.number_format($r['total'], 0, ',', '.').' đ / cả nhóm',
+                        'note' => $r['start_date'].' → '.$r['end_date'],
+                        'schedule_id' => $r['schedule_id'], 'quote_total' => $r['total'], 'reasons' => $r['reasons'],
+                    ];
+                })->all();
+            }
             $result['message'] = $this->displayText($message->message);
             $result['message_html'] = $this->html($result['message']);
             $result['cards'] = array_slice(array_values($cards), 0, 4);
@@ -119,14 +145,10 @@ class ChatbotResponsePresenter
     private function tourCard(Tour $tour, Collection $blockedDates): array
     {
         $departures = $tour->activeSchedules->filter(function ($departure) use ($tour, $blockedDates) {
-            $reserved = $departure->bookTours->sum(fn ($booking) => (int) $booking->b_number_adults
-                + (int) $booking->b_number_children + (int) $booking->b_number_child6 + (int) $booking->b_number_child2);
-
-            return $tour->is_bookable && $reserved < $departure->ts_number_guests
+            return $tour->is_bookable && $departure->remaining_seats > 0
                 && ! $blockedDates->has($tour->id.':'.substr($departure->ts_start_date, 0, 10));
         });
-        $basePrice = $tour->t_price_adults * (100 - (int) $tour->t_sale) / 100;
-        $minimum = $departures->min(fn ($departure) => $departure->adult_price ?? $basePrice);
+        $minimum = $departures->min(fn ($departure) => app(TourPricingService::class)->prices($tour, $departure)['b_price_adults']);
 
         return [
             'type' => 'tour', 'title' => public_content($tour->t_title),

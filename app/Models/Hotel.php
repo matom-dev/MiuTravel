@@ -26,8 +26,8 @@ class Hotel extends Model
         'hotel' => 'Khách sạn',
         'resort' => 'Resort',
         'homestay' => 'Homestay',
-        'guest_house' => 'Nhà khách',
-        'hostel' => 'Nhà nghỉ',
+        'guest_house' => 'Villa',
+        'hostel' => 'Hotel',
         'villa' => 'Biệt thự',
         'apartment' => 'Căn hộ',
     ];
@@ -127,7 +127,7 @@ class Hotel extends Model
         $phone = trim((string) $this->h_phone);
         $prefix = substr($phone, 0, 1) === '+' ? '+' : '';
 
-        return $prefix.preg_replace('/\D+/', '', $phone);
+        return $prefix . preg_replace('/\D+/', '', $phone);
     }
 
     public function getStatusLabelAttribute()
@@ -168,17 +168,17 @@ class Hotel extends Model
         return [];
     }
 
-    public function location ()
+    public function location()
     {
         return $this->belongsTo(Location::class, 'h_location_id', 'id');
     }
 
-    public function user ()
+    public function user()
     {
         return $this->belongsTo(User::class, 'h_user_id', 'id');
     }
 
-    public function createOrUpdate($request , $id ='')
+    public function createOrUpdate($request, $id = '')
     {
         $params = $request->except(['images', 'album_images', 'h_description', '_token', 'submit']);
         $sanitizedContent = app(RichTextSanitizer::class)->clean((string) $request->input('h_content', ''));

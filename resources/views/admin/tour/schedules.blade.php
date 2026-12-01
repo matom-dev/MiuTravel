@@ -29,6 +29,6 @@
             </form>
         </details>
     @endforeach
-    <p class="text-muted small">Mỗi hành khách chiếm một chỗ. Đơn hủy sẽ trả lại chỗ cho đợt khởi hành.</p>
+    <p class="text-muted small">Mỗi hành khách chiếm một chỗ. Đơn hủy hoặc hết thời hạn giữ chỗ sẽ trả lại chỗ cho đợt khởi hành.</p>
 </section>
 @once<script src="{{ asset('admin/dist/js/agency-departure-dates.js') }}" defer></script>@endonce

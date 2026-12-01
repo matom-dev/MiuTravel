@@ -1,7 +1,7 @@
 @extends('admin.agency.layout')
 @section('agency-heading', 'Tour & khởi hành')
 @section('agency-description', 'Tạo, chỉnh sửa tour và quản lý các đợt khởi hành của đại lý.')
-@section('agency-action')<a data-admin-drawer data-drawer-title="Thêm mới" class="btn btn-light font-weight-bold" href="{{ route('agency.tour.form.create') }}"><i class="fas fa-plus mr-1"></i> Tạo tour mới</a>@endsection
+@section('agency-action')<div class="d-flex flex-wrap" style="gap:8px"><a class="btn btn-outline-light" href="{{ route('agency.research.index') }}">Phân tích tour tương tự</a><a data-admin-drawer data-drawer-title="Thêm mới" class="btn btn-light font-weight-bold" href="{{ route('agency.tour.form.create') }}"><i class="fas fa-plus mr-1"></i> Tạo tour mới</a></div>@endsection
 @section('style-css')
 @parent
 <style>

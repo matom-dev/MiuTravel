@@ -16,3 +16,6 @@ yarn-error.log
 /.idea
 /.vscode
 .DS_Store
+/bao_cao_tot_nghiep/work/render-travel*/
+/bao_cao_tot_nghiep/work/qa-travel/
+/bao_cao_tot_nghiep/work/layout-compact/

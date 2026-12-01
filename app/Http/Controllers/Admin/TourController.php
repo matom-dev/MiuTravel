@@ -167,7 +167,7 @@ class TourController extends Controller
             ->withCount(['activeSchedules', 'guideAssignments'])->findOrFail($id);
         $guestExpression = 'COALESCE(b_number_adults,0) + COALESCE(b_number_children,0) + COALESCE(b_number_child6,0) + COALESCE(b_number_child2,0)';
         $guestCounts = BookTour::where('b_tour_id', $tour->id)
-            ->where('b_status', '!=', BookTour::STATUS_CANCELLED)
+            ->reservingSeats()
             ->select('b_status')->selectRaw('SUM('.$guestExpression.') as guests_count')
             ->groupBy('b_status')->pluck('guests_count', 'b_status');
         $pendingGuests = (int) ($guestCounts[BookTour::STATUS_PENDING] ?? 0);
@@ -228,6 +228,9 @@ class TourController extends Controller
             ], $request);
             \DB::commit();
             return redirect()->route('tour.update', $tour->id)->with('success', 'Đã lưu tour. Vui lòng bổ sung hoặc kiểm tra đợt khởi hành.');
+        } catch (\Illuminate\Validation\ValidationException $exception) {
+            \DB::rollBack();
+            return back()->withErrors($exception->errors())->withInput();
         } catch (\Exception $exception) {
             \DB::rollBack();
             report($exception);
@@ -276,6 +279,9 @@ class TourController extends Controller
             ], $request);
             \DB::commit();
             return redirect()->back()->with('success', 'Lưu dữ liệu thành công');
+        } catch (\Illuminate\Validation\ValidationException $exception) {
+            \DB::rollBack();
+            return back()->withErrors($exception->errors())->withInput();
         } catch (\Exception $exception) {
             \DB::rollBack();
             report($exception);
