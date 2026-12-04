@@ -105,10 +105,10 @@
 </style>
 <div class="container-fluid admin-form-page tour-wizard">
     @php
-        $adminUser = Auth::guard('admins')->user();
+        $adminUser = \App\Support\PortalContext::user();
         $isAgencyForm = $isAgencyForm ?? false;
         $canPublishTour = ! $isAgencyForm && $adminUser && $adminUser->can(['full-quyen-quan-ly', 'duyet-xuat-ban-tour']);
-        $canCreateTourStaff = $adminUser && $adminUser->can(['full-quyen-quan-ly', 'quan-ly-nhan-su-tour']);
+        $canCreateTourStaff = ! $isAgencyForm && $adminUser && $adminUser->can(['full-quyen-quan-ly', 'quan-ly-nhan-su-tour']);
         $tourStatusValue = old('t_status', isset($tour->t_status) ? $tour->t_status : ($isAgencyForm ? \App\Models\Tour::STATUS_HIDDEN : \App\Models\Tour::STATUS_PENDING_REVIEW));
     @endphp
 
@@ -675,8 +675,9 @@
                             </div>
                             <div class="col-sm-12 col-md-4">
                                 <div class="form-group mb-0">
-                                    <label for="t_sale" class="control-label font-weight-bold text-muted">Khuyến mãi (%)</label>
+                                    <label for="t_sale" class="control-label font-weight-bold text-muted">Mức giảm dự kiến (%)</label>
                                     <input type="number" max="100" class="form-control px-3 py-2" placeholder="0" id="t_sale" name="t_sale" min="0" value="{{ old('t_sale',isset($tour) ? $tour->t_sale : '') }}" style="border-radius: 5px;">
+                                    <small class="text-muted">Mức tham khảo để lập kế hoạch. Mã và mức giảm thực tế được thiết lập riêng trong từng đợt khởi hành.</small>
                                     @if($errors->has('t_sale'))
                                         <span class="text-danger small mt-1 d-block"><i class="fas fa-exclamation-circle mr-1"></i>{{ $errors->first('t_sale') }}</span>
                                     @endif

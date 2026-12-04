@@ -9,6 +9,8 @@ use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Http\Request;
 
 class LoginController extends Controller
 {
@@ -46,7 +48,7 @@ class LoginController extends Controller
     public function login()
     {
         if (Auth::guard('admins')->check()) {
-            return redirect()->route(Auth::guard('admins')->user()->can('quan-ly-dai-ly') ? 'agency.dashboard' : 'admin.home');
+            return redirect()->route('admin.home');
         }
 
         return view('admin.auth.login');
@@ -68,27 +70,23 @@ class LoginController extends Controller
             return redirect()->back()->with('danger', 'Thông tin tài khoản không tồn tại');
         }
 
-        if (Auth::guard('admins')->attempt(['email' => $email, 'password' => $password])) {
-            $admin = Auth::guard('admins')->user();
-
-            if (! $admin->can(['truy-cap-he-thong', 'full-quyen-quan-ly'])) {
-                Auth::guard('admins')->logout();
-                $request->session()->invalidate();
-                $request->session()->regenerateToken();
-
+        if (Hash::check($password, $user->password)) {
+            if (!\App\Support\PortalContext::allowsUser($user, 'admins')) {
                 return redirect()->route('admin.login')->with('danger', 'Tài khoản không có quyền truy cập trang quản trị.');
             }
+            Auth::guard('admins')->login($user);
 
-            return redirect()->route($admin->can('quan-ly-dai-ly') && ! $admin->can(['xem-dashboard', 'full-quyen-quan-ly'])
-                ? 'agency.dashboard' : 'admin.home');
+            return redirect()->intended(route('admin.home'));
         }
 
         return redirect()->back()->with('danger', 'Đăng nhập thất bại. Vui lòng kiểm tra lại mật khẩu.');
     }
 
-    public function logout()
+    public function logout(Request $request)
     {
         Auth::guard('admins')->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
         return redirect()->route('admin.login');
     }

@@ -1,0 +1,290 @@
+/* Shared admin palette. This stylesheet changes colors, not layout or density. */
+:root {
+    --primary: #7541e8;
+    --primary-light: #9145e9;
+    --primary-dark: #602bd0;
+    --admin-primary-gradient: linear-gradient(110deg, #9145e9, #6739e5);
+    --success: #087f6a;
+    --warning: #a85b08;
+    --danger: #cf315b;
+    --info: #2271ce;
+    --sidebar-bg: #fff;
+    --text-dark: #25223d;
+    --text-body: #3e3b53;
+    --text-muted: #6c6880;
+    --text-light: #756f87;
+    --bg-page: #f6f7ff;
+    --bg-card: #fff;
+    --bg-hover: #f5efff;
+    --border: #e7e2f2;
+    --border-light: #f0ebf7;
+    --admin-primary-soft: #f0e7ff;
+    --admin-focus: #8b5cf62e;
+    --admin-pending: #8c580b;
+    --admin-pending-bg: #fff1cf;
+    --admin-confirmed: #1d5eb5;
+    --admin-confirmed-bg: #e8f2ff;
+    --admin-paid: #7435c5;
+    --admin-paid-bg: #efe4ff;
+    --admin-completed: #087552;
+    --admin-completed-bg: #dcf9ec;
+    --admin-cancelled: #b9284d;
+    --admin-cancelled-bg: #ffe9ef;
+    --admin-chart-pending: #f5ab23;
+    --admin-chart-confirmed: #3b82f6;
+    --admin-chart-paid: #8b5cf6;
+    --admin-chart-completed: #10b981;
+    --admin-chart-cancelled: #f43f5e;
+    --admin-chart-revenue: #1295c9;
+    --admin-chart-revenue-ink: #146e91;
+    --admin-chart-revenue-light: #49b9ea;
+    --admin-chart-guests: #e8b52e;
+    --admin-chart-guests-ink: #896010;
+}
+
+/* The demo palette uses a white sidebar, violet actions and colored navigation icons. */
+.miu-admin-theme .main-sidebar { border-right: 1px solid var(--border) !important; box-shadow: 2px 0 12px #7541e808 !important; }
+.miu-admin-theme .sidebar-caption { color: #2d2345; }
+.miu-admin-theme .sidebar-caption small { color: var(--text-muted); }
+.miu-admin-theme .main-sidebar a.sidebar-home-link { margin:4px 0 18px; padding:12px 10px; border:1px solid var(--border); border-radius:12px; color:var(--text-dark); text-decoration:none; transition:background .2s,border-color .2s; }
+.miu-admin-theme .main-sidebar a.sidebar-home-link:hover,
+.miu-admin-theme .main-sidebar a.sidebar-home-link[aria-current="page"] { color:var(--primary-dark); background:var(--admin-primary-soft); border-color:#d8c5f5; }
+.miu-admin-theme .main-sidebar a.sidebar-home-link:focus-visible { outline:3px solid #a8baff; outline-offset:2px; }
+.miu-admin-theme .sidebar-caption__mark,
+.miu-admin-theme .sidebar-dashboard.active { background: var(--admin-primary-gradient); color: #fff; }
+.miu-admin-theme .sidebar-dashboard,
+.miu-admin-theme .sidebar-group__toggle { color: #3c304e; }
+.miu-admin-theme .sidebar-dashboard:not(.active):hover { color: var(--primary-dark); background: var(--admin-primary-soft); }
+.miu-admin-theme .sidebar-agency-link,
+.miu-admin-theme .sidebar-group__toggle,
+.miu-admin-theme .sidebar-group__links a { font-size: 14px; font-weight: 600; line-height: 1.55; }
+.miu-admin-theme .main-sidebar .sidebar-agency-link:not(.active) { color: #3c304e; }
+.miu-admin-theme .main-sidebar .sidebar-agency-link:not(.active):hover { color: var(--primary-dark); }
+.miu-admin-theme .sidebar-group__toggle:hover,
+.miu-admin-theme .sidebar-group.is-open > .sidebar-group__toggle { background: #f5efff; color: #593a7c; }
+.miu-admin-theme .sidebar-group__links { border-color: #dfd0f5; }
+.miu-admin-theme .sidebar-group__links a { color: #3c304e; }
+.miu-admin-theme .sidebar-group__links a:hover,
+.miu-admin-theme .sidebar-group__links a.active { color: var(--primary-dark); background: var(--admin-primary-soft); }
+.miu-admin-theme .sidebar-group__toggle > .sidebar-group__chevron { color: #8b7c9c; }
+.miu-admin-theme .sidebar-group__toggle[aria-controls="sidebar-operations"] > i:first-child { color: #397bf1; }
+.miu-admin-theme .sidebar-group__toggle[aria-controls="sidebar-services"] > i:first-child { color: #d67e1b; }
+.miu-admin-theme .sidebar-group__toggle[aria-controls="sidebar-content"] > i:first-child { color: #dd4797; }
+.miu-admin-theme .sidebar-group__toggle[aria-controls="sidebar-people"] > i:first-child { color: #0b9c8d; }
+.miu-admin-theme .sidebar-group__toggle[aria-controls="sidebar-partners"] > i:first-child { color: #8c55e8; }
+.miu-admin-theme .sidebar-group__toggle[aria-controls="sidebar-reports"] > i:first-child { color: #c48a11; }
+.miu-admin-theme .sidebar-group__toggle[aria-controls="sidebar-system"] > i:first-child { color: #677bba; }
+.miu-admin-theme .sidebar-group__toggle[aria-controls="sidebar-agency"] > i:first-child { color: #079787; }
+.miu-admin-theme .main-header.navbar { border-color: var(--border) !important; box-shadow: 0 1px 4px #17233d06 !important; }
+.miu-admin-theme .main-header .nav-link:hover { color: var(--primary) !important; }
+.miu-admin-theme .main-footer { color: var(--text-muted) !important; background: var(--bg-page) !important; border-color: var(--border) !important; }
+.miu-admin-theme .dropdown-menu { border-color: var(--border) !important; box-shadow: 0 12px 32px #17233d1a !important; }
+.miu-admin-theme .dropdown-header { color: var(--text-dark); }
+.miu-admin-theme .admin-notify-item.is-unread { background: var(--admin-primary-soft); }
+.miu-admin-theme .admin-notify-icon { background: #eee3ff; color: var(--primary); }
+.miu-admin-theme .admin-notify-body strong { color: var(--text-dark); }
+.miu-admin-theme .admin-notify-body small,
+.miu-admin-theme .admin-notify-body em { color: var(--text-muted); }
+.miu-admin-theme .navbar-badge { background: var(--danger) !important; color: #fff !important; }
+
+/* Buttons, links, selection and feedback share the same semantic colors. */
+.miu-admin-theme .btn-primary { background: var(--admin-primary-gradient) !important; color: #fff !important; }
+.miu-admin-theme .btn-primary:hover,
+.miu-admin-theme .btn-primary:active { background: var(--primary-dark) !important; }
+.miu-admin-theme .btn-outline-primary { color: var(--primary) !important; border-color: #ceb7f5 !important; background: #fff !important; }
+.miu-admin-theme .btn-outline-primary:hover,
+.miu-admin-theme .btn-outline-primary:active { color: #fff !important; background: var(--primary) !important; border-color: var(--primary) !important; }
+.miu-admin-theme .btn-link,
+.miu-admin-theme .text-primary { color: var(--primary) !important; }
+.miu-admin-theme .btn-success { background: var(--success) !important; color: #fff !important; }
+.miu-admin-theme .btn-success:hover { background: #086957 !important; }
+.miu-admin-theme .btn-info { background: var(--info) !important; color: #fff !important; }
+.miu-admin-theme .btn-info:hover { background: #1f5daf !important; }
+.miu-admin-theme .btn-warning { background: var(--warning) !important; color: #fff !important; }
+.miu-admin-theme .btn-warning:hover { background: #8b4906 !important; }
+.miu-admin-theme .btn-danger { background: var(--danger) !important; color: #fff !important; }
+.miu-admin-theme .btn-danger:hover { background: #b4254a !important; }
+.miu-admin-theme .btn-outline-success { color: var(--success) !important; border-color: #8dcbbf !important; background: #fff !important; }
+.miu-admin-theme .btn-outline-info { color: var(--info) !important; border-color: #a3bde9 !important; background: #fff !important; }
+.miu-admin-theme .btn-outline-warning { color: var(--warning) !important; border-color: #e3c78a !important; background: #fff !important; }
+.miu-admin-theme .btn-outline-danger { color: var(--danger) !important; border-color: #e9a9b8 !important; background: #fff !important; }
+.miu-admin-theme .btn-outline-success:hover { background: var(--admin-completed-bg) !important; }
+.miu-admin-theme .btn-outline-info:hover { background: var(--admin-confirmed-bg) !important; }
+.miu-admin-theme .btn-outline-warning:hover { background: var(--admin-pending-bg) !important; }
+.miu-admin-theme .btn-outline-danger:hover { background: var(--admin-cancelled-bg) !important; }
+.miu-admin-theme .btn-secondary,
+.miu-admin-theme .btn-light,
+.miu-admin-theme .btn-default { color: var(--text-body) !important; background: #f5f2fc !important; border-color: var(--border) !important; }
+.miu-admin-theme .btn-secondary:hover,
+.miu-admin-theme .btn-light:hover,
+.miu-admin-theme .btn-default:hover { background: #ece6f7 !important; }
+.miu-admin-theme .text-success { color: var(--success) !important; }
+.miu-admin-theme .text-info { color: var(--info) !important; }
+.miu-admin-theme .text-warning { color: var(--warning) !important; }
+.miu-admin-theme .text-danger { color: var(--danger) !important; }
+.miu-admin-theme .text-muted { color: var(--text-muted) !important; }
+.miu-admin-theme .badge-primary,
+.miu-admin-theme .alert-primary { color: var(--primary-dark) !important; background: var(--admin-primary-soft) !important; }
+.miu-admin-theme .badge-success,
+.miu-admin-theme .alert-success { color: var(--admin-completed) !important; background: var(--admin-completed-bg) !important; }
+.miu-admin-theme .badge-info,
+.miu-admin-theme .alert-info { color: var(--admin-confirmed) !important; background: var(--admin-confirmed-bg) !important; }
+.miu-admin-theme .badge-warning,
+.miu-admin-theme .alert-warning { color: var(--admin-pending) !important; background: var(--admin-pending-bg) !important; }
+.miu-admin-theme .badge-danger,
+.miu-admin-theme .alert-danger { color: var(--admin-cancelled) !important; background: var(--admin-cancelled-bg) !important; }
+.miu-admin-theme .badge-secondary,
+.miu-admin-theme .badge-light { color: #665d78 !important; background: #f0edf7 !important; }
+.miu-admin-theme .bg-primary,
+.miu-admin-theme .progress-bar { background: var(--primary) !important; }
+.miu-admin-theme .bg-success { background: var(--success) !important; }
+.miu-admin-theme .bg-info { background: var(--info) !important; }
+.miu-admin-theme .bg-warning { background: var(--warning) !important; color: #fff !important; }
+.miu-admin-theme .bg-danger { background: var(--danger) !important; }
+.miu-admin-theme #toast-container > .toast-success { background-color: var(--success); }
+.miu-admin-theme #toast-container > .toast-info { background-color: var(--info); }
+.miu-admin-theme #toast-container > .toast-warning { background-color: var(--warning); }
+.miu-admin-theme #toast-container > .toast-error { background-color: var(--danger); }
+
+/* Booking colors are based on the actual status, not generic badge names. */
+.miu-admin-theme .badge[data-booking-status="1"] { color: var(--admin-pending) !important; background: var(--admin-pending-bg) !important; }
+.miu-admin-theme .badge[data-booking-status="2"] { color: var(--admin-confirmed) !important; background: var(--admin-confirmed-bg) !important; }
+.miu-admin-theme .badge[data-booking-status="3"] { color: var(--admin-paid) !important; background: var(--admin-paid-bg) !important; }
+.miu-admin-theme .badge[data-booking-status="4"] { color: var(--admin-completed) !important; background: var(--admin-completed-bg) !important; }
+.miu-admin-theme .badge[data-booking-status="5"] { color: var(--admin-cancelled) !important; background: var(--admin-cancelled-bg) !important; }
+
+/* Fields, filters and tables retain their current spacing and behavior. */
+.miu-admin-theme .form-control:focus,
+.miu-admin-theme .custom-select:focus,
+.miu-admin-theme .custom-file-input:focus ~ .custom-file-label { border-color: var(--primary) !important; box-shadow: 0 0 0 3px var(--admin-focus) !important; }
+.miu-admin-theme .form-control::placeholder { color: #6d7c92 !important; }
+.miu-admin-theme input[type="checkbox"],
+.miu-admin-theme input[type="radio"] { accent-color: var(--primary); }
+.miu-admin-theme [class*="icheck-primary"] > input:first-child:checked + label::before { background-color: var(--primary); border-color: var(--primary); }
+.miu-admin-theme .select2-container--default.select2-container--focus .select2-selection--single,
+.miu-admin-theme .select2-search__field:focus { border-color: var(--primary) !important; }
+.miu-admin-theme .select2-container--default .select2-results__option--highlighted { background: var(--primary) !important; color: #fff !important; }
+.miu-admin-theme .select2-container--default .select2-selection--multiple .select2-selection__choice { color: var(--primary-dark); background: var(--admin-primary-soft); border-color: #decdf8; }
+.miu-admin-theme .daterangepicker td.active,
+.miu-admin-theme .daterangepicker td.active:hover,
+.miu-admin-theme .daterangepicker .ranges li.active { color: #fff; background: var(--primary); }
+.miu-admin-theme .is-invalid,
+.miu-admin-theme .form-control.is-invalid { border-color: var(--danger) !important; }
+.miu-admin-theme .invalid-feedback { color: var(--danger); }
+.miu-admin-theme .content-wrapper .btn:focus-visible,
+.miu-admin-theme .admin-drawer-close:focus-visible { outline-color: #a079e8 !important; }
+.miu-admin-theme .page-item.active .page-link { background: var(--primary) !important; border-color: var(--primary) !important; color: #fff !important; }
+.miu-admin-theme .page-item:not(.active):not(.disabled) .page-link { color: var(--primary) !important; }
+.miu-admin-theme .pagination .page-link:hover { background: var(--admin-primary-soft) !important; }
+.miu-admin-theme .pagination .page-item.active .page-link:hover { background: var(--primary-dark) !important; }
+.miu-admin-theme .nav-tabs .nav-link.active { color: var(--primary); border-bottom-color: var(--primary); }
+.miu-admin-theme .nav-pills .nav-link.active { background: var(--primary); color: #fff; }
+.miu-admin-theme .content-wrapper .card,
+.miu-admin-theme .admin-filter-panel { border-color: var(--border) !important; }
+.miu-admin-theme .card-header { border-color: var(--border-light) !important; }
+.miu-admin-theme .card-primary:not(.card-outline) > .card-header { color: #fff; background: var(--primary); }
+.miu-admin-theme .card-success:not(.card-outline) > .card-header { color: #fff; background: var(--success); }
+.miu-admin-theme .card-info:not(.card-outline) > .card-header { color: #fff; background: var(--info); }
+.miu-admin-theme .card-warning:not(.card-outline) > .card-header { color: #fff; background: var(--warning); }
+.miu-admin-theme .card-danger:not(.card-outline) > .card-header { color: #fff; background: var(--danger); }
+.miu-admin-theme .card-primary:not(.card-outline) > .card-header .card-title,
+.miu-admin-theme .card-success:not(.card-outline) > .card-header .card-title,
+.miu-admin-theme .card-info:not(.card-outline) > .card-header .card-title,
+.miu-admin-theme .card-warning:not(.card-outline) > .card-header .card-title,
+.miu-admin-theme .card-danger:not(.card-outline) > .card-header .card-title { color: #fff !important; }
+.miu-admin-theme .card-primary.card-outline { border-color: var(--primary) !important; }
+.miu-admin-theme .card-success.card-outline { border-color: var(--success) !important; }
+.miu-admin-theme .card-info.card-outline { border-color: var(--info) !important; }
+.miu-admin-theme .card-warning.card-outline { border-color: var(--warning) !important; }
+.miu-admin-theme .card-danger.card-outline { border-color: var(--danger) !important; }
+.miu-admin-theme .table thead th,
+.miu-admin-theme .revenue-table th { background: #f5efff !important; color: #665477 !important; }
+.miu-admin-theme .table tbody tr:hover { background: #faf6ff !important; }
+.miu-admin-theme .admin-filter-fields,
+.miu-admin-theme .admin-detail-note,
+.miu-admin-theme .wizard-review > div { background: #faf8ff; border-color: var(--border); }
+.miu-admin-theme .admin-record-title,
+.miu-admin-theme .admin-detail-title,
+.miu-admin-theme .admin-detail-summary strong { color: var(--text-dark); }
+.miu-admin-theme .admin-record-code,
+.miu-admin-theme a.admin-record-title:hover,
+.miu-admin-theme .admin-inline-details > summary { color: var(--primary); }
+.miu-admin-theme .admin-record-meta,
+.miu-admin-theme .admin-card-caption,
+.miu-admin-theme .admin-filter-state,
+.miu-admin-theme .admin-page-heading p,
+.miu-admin-theme .admin-eyebrow,
+.miu-admin-theme .admin-detail-fields dt,
+.miu-admin-theme .admin-detail-summary small,
+.miu-admin-theme .admin-list-footer { color: var(--text-muted); }
+.miu-admin-theme .invitation-notice { background: var(--admin-primary-soft); color: #634583; border-color: #decdf8; }
+.miu-admin-theme .invitation-notice > i,
+.miu-admin-theme .wizard-intro__icon { color: var(--primary); }
+.miu-admin-theme .wizard-intro__icon { background: var(--admin-primary-soft); }
+.miu-admin-theme .wizard-step[aria-selected="true"] { color: var(--primary-dark); background: var(--admin-primary-soft); border-color: var(--primary); }
+.miu-admin-theme .wizard-step[aria-selected="true"] .wizard-step__number { color: #fff; background: var(--primary); }
+.miu-admin-theme .wizard-step.is-complete .wizard-step__number { color: var(--admin-completed); background: var(--admin-completed-bg); }
+.miu-admin-theme .admin-staff-choice:has(input:checked) { background: var(--admin-primary-soft); border-color: #b995ed; }
+.miu-admin-theme .admin-assignee-icon,
+.miu-admin-theme .admin-staff-photo-preview { color: var(--primary); background: var(--admin-primary-soft); }
+.miu-admin-theme .admin-drawer { color: var(--text-body); background: var(--bg-page); border-color: var(--border); }
+.miu-admin-theme .admin-drawer::backdrop { background: #33214755; }
+.miu-admin-theme .admin-drawer-header { border-color: var(--border); }
+.miu-admin-theme .admin-drawer-header h2 { color: var(--text-dark); }
+.miu-admin-theme .admin-drawer-close { color: var(--text-muted); border-color: var(--border); }
+.miu-admin-theme .admin-drawer-fallback { color: var(--primary); }
+
+/* Reporting, agency pages and login use the same palette. */
+.miu-admin-theme .revenue-summary-card { background: var(--admin-primary-gradient) !important; }
+.miu-admin-theme .revenue-summary-card .revenue-label,
+.miu-admin-theme .revenue-summary-card .revenue-number,
+.miu-admin-theme .revenue-summary-card small { color: #fff; }
+.miu-admin-theme .revenue-summary-card .revenue-icon { color: #ffffff20; }
+.miu-admin-theme .revenue-money { color: var(--success); }
+
+.miu-admin-theme .agency-panel { border-color: var(--border); }
+.miu-admin-theme .agency-metric { background: var(--admin-completed-bg); border-color: #c8e4db; }
+.miu-admin-theme .agency-metric.money { background: var(--admin-confirmed-bg); border-color: #cbdaf3; }
+.miu-admin-theme .agency-table th { background: #f5efff; color: #665477; }
+.miu-admin-theme.login-page { background: #f5efff !important; }
+.miu-admin-theme .admin-travel-auth { background-color: #f5efff; background-image: radial-gradient(ellipse at 12% 18%, #e8d9ff 0%, transparent 48%), radial-gradient(ellipse at 90% 78%, #d4f6ec 0%, transparent 48%), linear-gradient(120deg, #faf6ff, #f0f5ff); }
+.miu-admin-theme .admin-travel-auth::after { background: radial-gradient(circle at 42% 70%, #ffe2ef55, transparent 36%); }
+.miu-admin-theme .admin-auth-brand__mark,
+.miu-admin-theme .admin-auth-submit { background: var(--admin-primary-gradient); box-shadow: 0 10px 24px #7541e826; }
+.miu-admin-theme .admin-auth-submit:hover { background: var(--primary-dark); box-shadow: 0 12px 28px #7541e838; }
+.miu-admin-theme .admin-auth-portals { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-top:18px; }
+.miu-admin-theme .admin-auth-portals a { padding:6px 12px; border:1px solid var(--border); border-radius:8px; color:var(--primary-dark); font-size:13px; text-decoration:none; }
+.miu-admin-theme .admin-auth-portals a:hover,
+.miu-admin-theme .admin-auth-portals a[aria-current="page"] { background:var(--admin-primary-soft); border-color:#ceb7f5; }
+.miu-admin-theme .admin-auth-stats strong { color: #008575; }
+.miu-admin-theme .admin-auth-intro,
+.miu-admin-theme .admin-auth-brand,
+.miu-admin-theme .admin-auth-copy h1 { color: var(--text-dark) !important; }
+.miu-admin-theme .admin-auth-brand__mark { color: #fff; }
+.miu-admin-theme .admin-auth-brand small,
+.miu-admin-theme .admin-auth-copy p,
+.miu-admin-theme .admin-auth-stats span { color: var(--text-muted); }
+.miu-admin-theme .admin-auth-kicker { color: var(--primary-dark); background: #eee3ff; border-color: #d8c5f5; }
+.miu-admin-theme .admin-auth-stats div { background: #ffffffad; border-color: #e3d8f1; }
+.miu-admin-theme .admin-auth-card { background: #fff; border-color: #e7ddf4; box-shadow: 0 20px 60px #7541e81a; }
+.miu-admin-theme .admin-auth-card__icon { color: var(--primary); background: var(--admin-primary-soft); }
+.miu-admin-theme .admin-auth-input:focus-within { border-color: var(--primary); box-shadow: 0 0 0 4px var(--admin-focus) !important; }
+.miu-admin-theme .admin-auth-input:focus-within i,
+.miu-admin-theme .admin-auth-password-toggle:hover,
+.miu-admin-theme .admin-auth-password-toggle:focus { color: var(--primary); }
+.miu-admin-theme .admin-auth-password-toggle:hover,
+.miu-admin-theme .admin-auth-password-toggle:focus { background: var(--admin-primary-soft); }
+.miu-admin-theme .admin-auth-alert { color: var(--admin-cancelled); background: var(--admin-cancelled-bg); }
+.miu-admin-theme .admin-auth-alert--success { color: var(--admin-completed); background: var(--admin-completed-bg); }
+.miu-admin-theme .admin-auth-help { margin: 0 0 18px; text-align: right; font-size: 14px; }
+.miu-admin-theme .admin-auth-help a { color: var(--primary-dark); font-weight: 600; }
+.miu-admin-theme .admin-auth-error { color: var(--danger); }
+.miu-admin-theme .admin-auth-input.is-invalid { border-color: var(--danger); }
+.miu-admin-theme .admin-auth-footer i { color: var(--success); }
+
+@media print {
+    .miu-admin-theme .revenue-summary-card { background: #fff !important; }
+    .miu-admin-theme .revenue-summary-card .revenue-label,
+    .miu-admin-theme .revenue-summary-card .revenue-number,
+    .miu-admin-theme .revenue-summary-card small { color: #17243b !important; }
+}

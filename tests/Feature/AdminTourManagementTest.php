@@ -43,7 +43,7 @@ class AdminTourManagementTest extends TestCase
         $this->assertStringContainsString('Số đêm', $html);
         $this->assertStringContainsString('Giá người lớn', $html);
         $this->assertStringContainsString('Giá trẻ em', $html);
-        $this->assertStringContainsString('Khuyến mãi', $html);
+        $this->assertStringContainsString('Mức giảm dự kiến (%)', $html);
         $this->assertStringContainsString('Nội dung tour', $html);
         $this->assertStringContainsString('Lịch trình chi tiết', $html);
         $this->assertStringContainsString('Hướng dẫn viên phụ trách', $html);

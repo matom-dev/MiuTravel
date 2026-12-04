@@ -76,6 +76,7 @@ class AclSeeder extends Seeder
                 'permissions' => [
                     'cham-soc-khach-hang' => 'Chăm sóc khách hàng',
                     'quan-ly-binh-luan' => 'Quản lý bình luận',
+                    'quan-ly-tin-nhan' => 'Nhận và trả lời tin nhắn hỗ trợ',
                 ],
             ],
         ];
@@ -150,6 +151,7 @@ class AclSeeder extends Seeder
                     'xem-dashboard',
                     'xem-dat-tour',
                     'cham-soc-khach-hang',
+                    'quan-ly-tin-nhan',
                     'quan-ly-binh-luan',
                 ],
             ],

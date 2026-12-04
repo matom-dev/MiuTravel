@@ -56,15 +56,28 @@
 .cb-result-count { padding: 10px 24px 8px; font-size: 11px; color: #83919b; }
 .cb-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 0; }
 .cb-table th { background: #f7f9fb; font-size: 10px; color: #7a8c99; font-weight: 600; padding: 9px 10px; border-block: 1px solid #edf1f4; text-align: left; }
-.cb-table th:first-child { width: 44%; padding-left: 24px; }
-.cb-table th:nth-child(2) { width: 20%; }
-.cb-table th:nth-child(3) { width: 18%; }
-.cb-table th:last-child { width: 18%; }
+.cb-table th:first-child { width: 8%; padding-left: 24px; }
+.cb-table th:nth-child(2) { width: 38%; }
+.cb-table th:nth-child(3) { width: 20%; }
+.cb-table th:nth-child(4) { width: 17%; }
+.cb-table th:last-child { width: 17%; }
 .cb-table td { padding: 12px 10px; border-bottom: 1px solid #edf1f4; vertical-align: middle; font-size: 12px; line-height: 1.5; }
 .cb-table td:first-child { padding-left: 24px; }
+.cb-table .cb-row-number { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; padding-inline: 8px; }
 .cb-table td:last-child { padding-right: 24px; text-align: right; }
 .cb-table tr:last-child td { border-bottom: 0; }
 .cb-table tbody tr:hover { background: #fcfdfe; }
+.cb-discount-help { padding: 16px 24px; margin: 0; color: #6d7d89; font-size: 12px; line-height: 1.7; }
+.cb-discounts-table th:first-child { width: 6%; }
+.cb-discounts-table th:nth-child(2) { width: 29%; }
+.cb-discounts-table th:nth-child(3) { width: 10%; }
+.cb-discounts-table th:nth-child(4) { width: 17%; }
+.cb-discounts-table th:nth-child(5) { width: 16%; }
+.cb-discounts-table th:last-child { width: 22%; text-align: right; padding-right: 24px; }
+.cb-discounts-table code { font-size: 11px; overflow-wrap: anywhere; }
+.cb-discounts-table .cb-button { white-space: normal; text-align: center; font-size: 11px; }
+.cb-discounts-table .cb-status { white-space: normal; }
+.cb-discounts-table td[colspan] { text-align: center; padding-block: 28px; }
 .cb-tour-summary { display: flex; gap: 10px; align-items: center; min-width: 0; }
 .cb-tour-summary > div { min-width: 0; }
 .cb-tour-thumb { flex-shrink: 0; border-radius: 7px; object-fit: cover; background: #f2f5f7; }
@@ -106,6 +119,22 @@
 .cb-detail-heading > div { min-width: 0; }
 .cb-detail-heading h2 { color: #243f50; font-size: 18px; font-weight: 600; margin: 6px 0; line-height: 1.5; overflow-wrap: anywhere; }
 .cb-detail-heading > .cb-status { margin-top: 3px; }
+.cb-organizer { padding: 16px; margin-bottom: 16px; border: 1px solid #e1e7ee; border-radius: 10px; background: #fafbfe; }
+.cb-organizer-heading { display: flex; align-items: center; gap: 12px; }
+.cb-organizer-heading > div { min-width: 0; }
+.cb-organizer-logo { position: relative; flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 1px solid #e6dff1; border-radius: 10px; overflow: hidden; background: #f2ecfc; color: #7950b8; font-size: 22px; }
+.cb-organizer-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 4px; }
+.cb-organizer-logo img[hidden] { display: none; }
+.cb-organizer-label { display: block; font-size: 10px; color: #7e8d99; margin-bottom: 2px; }
+.cb-organizer-name { display: block; color: #304c61; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+.cb-organizer-contacts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px 18px; margin: 14px 0 0; }
+.cb-organizer-contacts dt { font-size: 10px; color: #8999a4; font-weight: 400; margin: 0 0 2px; }
+.cb-organizer-contacts dd { font-size: 12px; color: #536e7e; margin: 0; overflow-wrap: anywhere; }
+.cb-organizer-contacts a { color: #42657b; text-decoration: none; }
+.cb-organizer-contacts a:hover { color: #7443bd; text-decoration: underline; }
+.cb-organizer-address { grid-column: 1 / -1; }
+.cb-organizer .dm-contact-actions { margin-top: 14px; }
+.cb-organizer .dm-button { padding: 8px 12px; font-size: 12px; }
 .cb-trip-facts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; padding: 14px; background: #f5f8fa; border: 1px solid #eaf0f3; border-radius: 9px; }
 .cb-trip-facts > div { min-width: 0; }
 .cb-trip-facts span { display: block; color: #8998a2; font-size: 10px; margin-bottom: 4px; }
@@ -151,10 +180,11 @@ body:has(.customer-bookings) .ftco-footer .text { overflow-wrap: anywhere; }
     body:has(.customer-bookings) #chat-widget #chat-toggle { width: 44px; height: 44px; padding: 0; justify-content: center; gap: 0; }
     body:has(.customer-bookings) #chat-toggle > span:not(.chat-launcher-mark) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     body:has(.customer-bookings) #chat-toggle > .chat-launcher-arrow { display: none; }
-    .cb-table th:first-child { width: 34%; }
-    .cb-table th:nth-child(2) { width: 21%; }
-    .cb-table th:nth-child(3) { width: 23%; }
-    .cb-table th:last-child { width: 22%; }
+    .cb-table th:first-child { width: 8%; }
+    .cb-table th:nth-child(2) { width: 30%; }
+    .cb-table th:nth-child(3) { width: 20%; }
+    .cb-table th:nth-child(4) { width: 21%; }
+    .cb-table th:last-child { width: 21%; }
     .cb-tour-thumb { display: none; }
     .cb-table td { padding-inline: 8px; }
     .cb-filter-fields { grid-template-columns: repeat(3, minmax(0,1fr)); }
@@ -193,8 +223,14 @@ body:has(.customer-bookings) .ftco-footer .text { overflow-wrap: anywhere; }
     .cb-table td, .cb-table td:first-child, .cb-table td:last-child { display: block; padding: 0; border: 0; text-align: left; }
     .cb-tour-cell { grid-column: 1 / -1; }
     .cb-date-cell { grid-column: 1 / -1; }
-    .cb-table .cb-status-cell { grid-column: 1; grid-row: 3; align-self: center; }
-    .cb-table .cb-action-cell { grid-column: 2; grid-row: 3; text-align: right; }
+    .cb-table .cb-row-number { grid-column: 1 / -1; font-size: 10px; color: #7a8c99; }
+    .cb-table td.cb-row-number::before { content: attr(data-label) ' '; }
+    .cb-table .cb-status-cell { grid-column: 1; grid-row: 4; align-self: center; }
+    .cb-table .cb-action-cell { grid-column: 2; grid-row: 4; text-align: right; }
+    .cb-discount-help { padding: 14px; }
+    .cb-discounts-table .cb-discount-code-cell, .cb-discounts-table td[colspan] { grid-column: 1 / -1; }
+    .cb-discounts-table .cb-discount-benefit::before, .cb-discounts-table .cb-discount-expiry::before { content: attr(data-label); display: block; color: #84919a; font-size: 10px; margin-bottom: 4px; }
+    .cb-discounts-table .cb-discount-expiry .cb-meta { display: inline; margin-left: 6px; }
     .cb-date::before { content: '\f073'; font-family: FontAwesome; color: #b2bec6; margin-right: 6px; font-size: 10px; }
     .cb-date-cell .cb-meta { display: inline; margin-left: 8px; font-size: 10px; }
     .cb-tour-name { font-size: 13px; }
@@ -210,6 +246,7 @@ body:has(.customer-bookings) .ftco-footer .text { overflow-wrap: anywhere; }
     .cb-full-detail .cb-detail { padding-inline: 14px; }
 }
 @media (max-width: 374px) {
+    .cb-organizer-contacts { grid-template-columns: minmax(0,1fr); }
     .cb-detail-actions > .cb-button { width: 100%; }
     .cb-date-cell .cb-meta { display: block; margin-left: 0; }
 }

@@ -4,11 +4,13 @@ namespace App\Http\Controllers\Page\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\PortalContext;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password as PasswordBroker;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Validation\Rules\Password;
 
 class AccountActivationController extends Controller
@@ -52,7 +54,15 @@ class AccountActivationController extends Controller
             return $user;
         });
 
-        return redirect()->route($user->can(['truy-cap-he-thong', 'full-quyen-quan-ly']) ? 'admin.login' : 'page.user.account')
-            ->with('success', 'Đã tạo mật khẩu và kích hoạt tài khoản. Bạn có thể đăng nhập.');
+        $loginRoute = PortalContext::loginRouteFor($user);
+
+        if ($loginRoute !== 'page.user.account') {
+            // A signed receipt carries feedback across portal cookies without
+            // copying the customer's session or any account credentials.
+            return redirect()->to(URL::temporarySignedRoute($loginRoute, now()->addMinutes(5), ['activated' => 1]));
+        }
+
+        return redirect()->route($loginRoute)
+            ->with('success', PortalContext::ACTIVATION_MESSAGE);
     }
 }

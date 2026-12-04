@@ -49,8 +49,8 @@ class BookingServiceTest extends TestCase
         $this->assertSame($result['book']->b_code, $result['book']->display_code);
         $this->assertSame($startDate, $result['book']->b_start_date->format('Y-m-d'));
         $this->assertSame(now()->addDays(7)->format('Y-m-d'), $result['book']->b_end_date->format('Y-m-d'));
-        $this->assertSame(900000, (int) $result['book']->b_price_adults);
-        $this->assertSame(450000, (int) $result['book']->b_price_children);
+        $this->assertSame(1000000, (int) $result['book']->b_price_adults);
+        $this->assertSame(500000, (int) $result['book']->b_price_children);
         $this->assertSame(1, (int) $tour->fresh()->t_follow);
         $notification = AppNotification::where('type', 'booking_created')->first();
         $this->assertNotNull($notification);
@@ -59,7 +59,7 @@ class BookingServiceTest extends TestCase
         $this->assertSame($startDate, $notification->data['start_date']);
         $this->assertSame(now()->addDays(7)->format('Y-m-d'), $notification->data['end_date']);
         $this->assertSame(3, $notification->data['total_guests']);
-        $this->assertSame(2250000, (int) $notification->data['total_price']);
+        $this->assertSame(2500000, (int) $notification->data['total_price']);
         $this->assertDatabaseHas('app_notifications', [
             'receiver_guard' => 'admins',
             'type' => 'booking_created',

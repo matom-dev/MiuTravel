@@ -17,7 +17,11 @@ Ngân sách có hai cách hiểu: tổng cả nhóm hoặc bình quân mỗi ng�
 | Trẻ nhỏ | Từ 2 đến dưới 6 tuổi | 50% giá trẻ em, làm tròn xuống từng đơn giá |
 | Sơ sinh | Dưới 2 tuổi | 25% giá trẻ em, làm tròn xuống từng đơn giá |
 
-Mọi hành khách chiếm một chỗ. Khi người dùng nói một số người mà không nêu trẻ em, số đó được ghi vào nhóm người lớn và được trình bày lại trong báo giá. Nhắc trẻ em chưa có tuổi thì phải hỏi lại. Giá riêng của đợt được ưu tiên; nếu chưa có thì dùng giá tour sau giảm. Tổng tiền là tổng số lượng nhân đơn giá nguyên của từng nhóm, không lấy giá người lớn nhân toàn bộ khách.
+Mọi hành khách chiếm một chỗ. Khi người dùng nói một số người mà không nêu trẻ em, số đó được ghi vào nhóm người lớn và được trình bày lại trong báo giá. Nhắc trẻ em chưa có tuổi thì phải hỏi lại. Giá gốc riêng của đợt được ưu tiên; nếu chưa có thì dùng giá gốc của tour. Mỗi đợt có tối đa một `discount_code` và `discount_percent` riêng (1–100%); mã không phân biệt chữ hoa/thường, duy nhất giữa các đợt. Không nhập mã thì dùng giá gốc. Khách phải nhập đúng mã của đợt đã chọn và bấm Áp dụng; máy chủ kiểm tra mã, lịch và tình trạng nhận đặt. Đổi lịch sẽ kiểm tra lại mã. Mã sai đợt, bị xóa hoặc đợt đóng đăng ký không được giảm. `t_sale` chỉ còn là mức dự kiến để lập kế hoạch, không áp dụng vào giá bán. Giá sau mã làm tròn xuống từng đơn giá trước khi tính giá trẻ nhỏ và sơ sinh. Trang chi tiết, lịch khởi hành, biểu mẫu đặt, tư vấn và tạo đơn cùng dùng TourPricingService. Khi tạo đơn, máy chủ kiểm tra lại mã dưới khóa đợt, bỏ qua đơn giá và mức giảm do client gửi. Đơn lưu mã, tỷ lệ, số tiền giảm và đơn giá sau giảm; thanh toán dùng tổng tiền của đơn. Đơn đã tạo giữ nguyên giá và ưu đãi đã lưu khi cấu hình đợt thay đổi. Tổng tiền là tổng số lượng nhân đơn giá nguyên của từng nhóm, không lấy giá người lớn nhân toàn bộ khách.
+
+Ngoài mã riêng của đợt, đại lý có thể bật chương trình **Khách hàng quay lại** để tự động cấp mã cá nhân sau mỗi số chuyến hoàn tất. Mã chỉ dành cho tài khoản nhận, dùng một lần cho tour của đại lý cấp mã, còn hạn và không cộng dồn. Khách xem mã trong thông báo, email hoặc **Mã giảm giá của tôi**. Cấp mã và sử dụng mã được chống lặp; việc áp dụng thử không tiêu thụ mã, tạo đơn lỗi không làm mất mã. Xem [cấu hình, cách đếm chuyến và vận hành](KHACH_HANG_QUAY_LAI.md).
+
+Thống kê trạng thái của đại lý đếm riêng Chờ xử lý, Đã xác nhận, Đã thanh toán, Hoàn tất và Đã hủy; không gộp đơn hoàn tất vào Đã xác nhận. Phạm vi đại lý dựa trên `book_tours.agency_id` lưu khi đặt, không dựa trên chủ sở hữu hiện tại của tour. Trang admin hiển thị đối chiếu tổng đơn hoàn tất bằng tổng theo từng đại lý, đơn chưa gắn đại lý trên đơn nhưng tour hiện thuộc đại lý, và đơn nền tảng. Bộ lọc **Đơn vị của đơn đặt** trong Quản lý Đặt Tour và nhãn trên từng đơn giúp kiểm tra phần chênh lệch. Việc đối chiếu không thay đổi đại lý, phí, doanh thu, quyền xem hay quyền lợi khách hàng của các đơn cũ. Chuyển tour sang đại lý khác không tự chuyển lịch sử đơn đặt.
 
 Sau khi lọc, điểm là `60 × khớp sở thích + 25 × tỷ lệ ngân sách còn dư + 15 / (1 + số ngày tới khởi hành)`. Không nêu ngân sách thì thành phần ngân sách bằng 0. Bằng điểm thì ưu tiên tổng giá thấp rồi mã đợt nhỏ hơn. Đây là tiêu chí minh bạch để thử nghiệm, chưa tối ưu bằng hành vi khách hàng. Mỗi gợi ý có lý do, ngày đi/về, tổng tiền và liên kết mang lịch cùng số khách. Khi tạo đơn, toàn bộ điều kiện được đọc lại. Lịch sử gợi ý được dựng theo dữ liệu hiện hành để không giữ thẻ giá/chỗ đã hết hiệu lực.
 
@@ -87,3 +91,9 @@ Script dùng 20 tiến trình tranh một chỗ, hai tiến trình phân công c
 - scripts/update_thesis_report.py: bổ sung nội dung và kết quả vào Word 5 chương, giữ bản gốc.
 
 Trước vận hành thật cần xác nhận cấu hình merchant VNPay, giao dịch sandbox, chất lượng Gemini trên câu hỏi mở và scheduler/queue trên máy chủ triển khai.
+
+## Cấu hình mã theo đợt
+
+Trong phần Đợt khởi hành của quản trị hoặc đại lý, nhập Mã giảm giá của đợt và Mức giảm của mã (%). Mã gồm 3–40 chữ, số, dấu gạch ngang hoặc gạch dưới. Để trống mã và nhập 0% để tắt ưu đãi. Mã có hiệu lực khi đợt còn mở nhận đặt; không cộng dồn mã giữa các đợt. Không tự tạo mã hay sao chép mức dự kiến của tour cho các đợt đang có.
+
+Migration `2026_12_03_000001_add_departure_discount_codes.php` chỉ thêm cột: các đợt cũ mặc định chưa có mã; đơn cũ giữ nguyên đơn giá đã lưu.

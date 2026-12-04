@@ -20,6 +20,7 @@
             @if($agency->description)<p class="public-agency-desc">{{ public_content($agency->description) }}</p>@endif
             <div class="public-agency-stats"><div class="public-agency-stat"><strong>{{ number_format($tourCount) }}</strong><span>{{ __('Tour công khai do đại lý tổ chức') }}</span></div></div>
             <div class="public-agency-contacts">@if($agency->address)<span><i class="fa fa-map-marker"></i> {{ public_content($agency->address) }}</span>@endif @if($agency->phone)<a href="tel:{{ preg_replace('/[^0-9+]/','',$agency->phone) }}"><i class="fa fa-phone"></i> {{ $agency->phone }}</a>@endif @if($agency->email)<a href="mailto:{{ $agency->email }}"><i class="fa fa-envelope-o"></i> {{ $agency->email }}</a>@endif</div>
+            <x-messaging.contact :agency-id="$agency->id" />
         </div>
     </div></div>
     <h3 class="mb-3">{{ __('Tour và đánh giá của khách hàng') }}</h3>

@@ -10,7 +10,9 @@ class NotificationController extends Controller
 {
     public function markAsRead(Request $request, $id = null)
     {
-        $notifications = AppNotification::forAdmin()->unread();
+        $notifications = (\App\Support\PortalContext::guard() === 'agencies'
+            ? AppNotification::forAgency(auth('agencies')->id())
+            : AppNotification::forAdmin())->unread();
 
         if ($id) {
             $notifications->where('id', $id);

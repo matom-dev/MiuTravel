@@ -6,12 +6,15 @@
     "license": "MIT",
     "require": {
         "php": "^8.3",
+        "dompdf/dompdf": "^3.1.6",
         "ezyang/htmlpurifier": "^4.18",
         "guzzlehttp/guzzle": "^7.2",
         "laravel/framework": "^12.61.1",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^2.8",
-        "laravel/ui": "^4.0"
+        "laravel/ui": "^4.0",
+        "setasign/fpdf": "^1.8",
+        "setasign/fpdi": "^2.6"
     },
     "require-dev": {
         "fakerphp/faker": "^1.9.1",

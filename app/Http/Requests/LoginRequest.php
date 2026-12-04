@@ -25,14 +25,14 @@ class LoginRequest extends FormRequest
     {
         return [
             //
-            'email' => ['required'],
-            'password' =>['required'],
+            'email' => ['required', 'string', 'email', 'max:191'],
+            'password' => ['required', 'string'],
         ];
     }
 
     public function messages()
     {
-        return array_map(fn ($message) => $this->is('admin', 'admin/*') ? $message : __($message), [
+        return array_map(fn ($message) => \App\Support\PortalContext::guard($this) !== 'users' ? $message : __($message), [
             'email.required' => 'Vui lòng nhập email đăng nhập',
             'password.required' => 'Vui lòng nhập mật khẩu đăng nhập',
         ]);

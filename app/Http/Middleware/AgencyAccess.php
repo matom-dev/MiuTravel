@@ -9,9 +9,9 @@ class AgencyAccess
 {
     public function handle($request, Closure $next)
     {
-        $user = auth('admins')->user();
+        $user = auth('agencies')->user();
         if (! $user) {
-            return redirect()->route('admin.login');
+            return redirect()->guest(route('agency.login'));
         }
         if ((int) $user->status !== 1 || ! $user->can('quan-ly-dai-ly')) {
             return response()->view('errors.403', [], 403);

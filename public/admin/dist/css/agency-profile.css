@@ -1,0 +1,77 @@
+.agency-profile { --profile-muted: #7b6c88; display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 22px; max-width: 1440px; margin: 0 auto; align-items: start; }
+.agency-profile [hidden] { display: none !important; }
+.agency-profile .profile-sidebar { position: sticky; top: 78px; min-width: 0; }
+.agency-profile .profile-main { min-width: 0; }
+.agency-profile .profile-identity, .agency-profile .profile-card { background: #fff; border: 1px solid #e7e2f2; border-radius: 16px; box-shadow: 0 3px 14px #30214a04; overflow: hidden; }
+.agency-profile .profile-identity { padding: 26px 20px 0; text-align: center; }
+.agency-profile .profile-brand-logo { width: 86px; height: 86px; margin: 0 auto 17px; padding: 8px; display: grid; place-items: center; border: 1px solid #e8e0f5; border-radius: 20px; background: #f7f3ff; color: #8b61c6; font-size: 31px; }
+.agency-profile .profile-brand-logo img, .agency-profile .profile-logo-preview img { width: 100%; height: 100%; object-fit: contain; border-radius: 12px; }
+.agency-profile .profile-eyebrow { display: block; margin-bottom: 7px; color: var(--profile-muted); font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.agency-profile .profile-identity h2 { margin: 0 0 12px; font-size: 21px; font-weight: 700; line-height: 1.4; color: #302440; overflow-wrap: anywhere; }
+.agency-profile .profile-public-link { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 18px 0 23px; color: #7744c3; font-size: 12px; font-weight: 600; }
+.agency-profile .profile-public-link i { font-size: 10px; }
+.agency-profile .profile-contact-summary { text-align: left; margin: 0 -20px; padding: 18px 20px 8px; border-top: 1px solid #f0ebf7; background: #fdfcfe; }
+.agency-profile .profile-contact-summary > div { margin-bottom: 15px; }
+.agency-profile .profile-contact-summary dt { color: var(--profile-muted); font-size: 11px; font-weight: 400; margin-bottom: 5px; }
+.agency-profile .profile-contact-summary dt i { width: 16px; color: #aa96c1; }
+.agency-profile .profile-contact-summary dd { color: #5c5269; font-size: 12px; margin: 0; overflow-wrap: anywhere; }
+.agency-profile .profile-card { margin-bottom: 18px; scroll-margin-top: 78px; }
+.agency-profile .profile-card-heading { display: flex; align-items: center; gap: 13px; padding: 21px 24px; border-bottom: 1px solid #f0ebf7; }
+.agency-profile .profile-card-heading > div { flex: 1; min-width: 0; }
+.agency-profile .profile-card-heading h2 { font-size: 16px; font-weight: 700; color: #332a45; margin: 0 0 4px; }
+.agency-profile .profile-card-heading p { font-size: 12px; color: var(--profile-muted); margin: 0; line-height: 1.6; }
+.agency-profile .profile-section-icon { display: grid; place-items: center; width: 42px; height: 42px; flex-shrink: 0; border-radius: 12px; background: #f2eafe; color: #8752cd; font-size: 17px; }
+.agency-profile .profile-section-icon--account { background: #edf2fc; color: #6088ba; }
+.agency-profile .profile-card-body { padding: 24px; }
+.agency-profile .profile-logo-editor { display: flex; align-items: center; gap: 19px; border: 1px dashed #dbd0ec; background: #fbf9fe; border-radius: 12px; padding: 18px; margin-bottom: 25px; }
+.agency-profile .profile-logo-preview { width: 80px; height: 80px; flex: 0 0 80px; display: grid; place-items: center; padding: 6px; border: 1px solid #e8e0f2; border-radius: 15px; background: #fff; color: #bca8d2; font-size: 26px; }
+.agency-profile .profile-logo-control { min-width: 0; flex: 1; }
+.agency-profile .profile-logo-control label { margin: 0 0 8px; color: #5c4c70; font-size: 12px; }
+.agency-profile .profile-logo-control input { display: block; width: 100%; max-width: 100%; font-size: 11px; color: var(--profile-muted); }
+.agency-profile .profile-logo-control input::file-selector-button { margin-right: 10px; padding: 7px 11px; border: 1px solid #d9c7ee; border-radius: 7px; background: #fff; color: #7546b4; font-size: 11px; font-weight: 600; cursor: pointer; }
+.agency-profile .profile-logo-control input:focus-visible { outline: 3px solid #8b5cf62e; outline-offset: 4px; border-radius: 5px; }
+.agency-profile .profile-logo-control p { font-size: 11px; line-height: 1.6; color: var(--profile-muted); margin: 8px 0 0; }
+.agency-profile .profile-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 21px 20px; }
+.agency-profile .profile-field { min-width: 0; }
+.agency-profile .profile-field--wide { grid-column: 1 / -1; }
+.agency-profile .profile-field > label { margin-bottom: 7px; font-size: 12px; color: #63556f; font-weight: 600; }
+.agency-profile .profile-field > label > span { color: #d35376; }
+.agency-profile .profile-field .form-control { margin-top: 0; min-height: 42px; border-color: #e3dcec; box-shadow: none; background: #fff; }
+.agency-profile .profile-field textarea.form-control { min-height: 116px; line-height: 1.7; resize: vertical; }
+.agency-profile .profile-field-help { font-size: 11px; color: var(--profile-muted); margin: 7px 0 0; line-height: 1.65; }
+.agency-profile .profile-field-error { display: block; color: #bc3a60; font-size: 11px; margin-top: 7px; line-height: 1.6; }
+.agency-profile .profile-form-actions, .agency-profile .profile-account-actions { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 16px 22px; }
+.agency-profile .profile-form-actions { position: sticky; bottom: 16px; z-index: 4; margin: -2px 0 25px; background: #fff; border: 1px solid #e7e2f2; border-radius: 12px; box-shadow: 0 5px 20px #3f21520a; }
+.agency-profile .profile-form-actions > span { color: var(--profile-muted); font-size: 11px; }
+.agency-profile .profile-form-actions > span > i { margin-right: 5px; }
+.agency-profile .profile-account-actions { border-top: 1px solid #f0ebf7; background: #fdfcfe; }
+.agency-profile .profile-password-link { display: inline-flex; align-items: center; gap: 8px; color: #8c72a5; font-size: 12px; }
+.agency-profile .profile-password-link:hover { color: #7541e8; }
+@media (max-width: 1100px) {
+    .agency-profile { grid-template-columns: 235px minmax(0, 1fr); gap: 17px; }
+    .agency-profile .profile-card-heading, .agency-profile .profile-card-body { padding: 19px; }
+    .agency-profile .profile-card-heading { flex-wrap: wrap; }
+}
+@media (max-width: 900px) {
+    .agency-profile { grid-template-columns: minmax(0, 1fr); }
+    .agency-profile .profile-sidebar { position: static; }
+    .agency-profile .profile-identity { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 0 18px; text-align: left; padding: 20px; align-items: center; }
+    .agency-profile .profile-brand-logo { grid-row: 1 / 4; width: 70px; height: 70px; margin: 0; border-radius: 16px; }
+    .agency-profile .profile-eyebrow { margin: 0 0 5px; }
+    .agency-profile .profile-identity h2 { font-size: 19px; margin: 0 0 7px; }
+    .agency-profile .profile-public-link { grid-column: 2; justify-content: flex-start; margin: 12px 0 0; }
+    .agency-profile .profile-contact-summary { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 20px -20px -20px; padding: 16px 20px; }
+    .agency-profile .profile-contact-summary > div { margin: 0; }
+}
+@media (max-width: 575px) {
+    .agency-profile .profile-card-heading, .agency-profile .profile-card-body { padding: 17px; }
+    .agency-profile .profile-fields { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .agency-profile .profile-card-heading h2 { font-size: 15px; }
+    .agency-profile .profile-logo-editor { padding: 14px; gap: 12px; align-items: flex-start; }
+    .agency-profile .profile-logo-preview { width: 58px; height: 58px; flex-basis: 58px; }
+    .agency-profile .profile-contact-summary { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+    .agency-profile .profile-form-actions, .agency-profile .profile-account-actions { padding: 14px 17px; }
+    .agency-profile .profile-form-actions > span { display: none; }
+    .agency-profile .profile-form-actions > .btn { width: 100%; }
+    .agency-profile .profile-form-actions { bottom: 10px; }
+}

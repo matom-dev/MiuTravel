@@ -17,8 +17,9 @@
 .tour-insights__table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
 .tour-insights__table td,.tour-insights__table th{padding:13px 12px;border-bottom:1px solid #dbe5ed;vertical-align:top;min-width:120px}
 .tour-insights__table th{font-weight:600;background:#eaf1f7;color:#3f5870;font-size:13px}
-.tour-insights__table td:first-child,.tour-insights__table th:first-child{min-width:46px;width:46px}
-.tour-insights__table td:nth-child(2){min-width:200px}
+.tour-insights__table td:first-child,.tour-insights__table th:first-child{min-width:54px;width:54px;text-align:center;white-space:nowrap}
+.tour-insights__table td:nth-child(2),.tour-insights__table th:nth-child(2){min-width:46px;width:46px}
+.tour-insights__table td:nth-child(3){min-width:200px}
 .tour-insights__table input[type=checkbox]{width:18px;height:18px;accent-color:#2368af}
 .tour-insights__table a{color:#175a98;font-weight:600}
 .tour-insights__table details{margin-top:7px;font-size:13px;color:#566b7e}

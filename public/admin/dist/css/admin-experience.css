@@ -20,6 +20,24 @@ body { font-size: 14px; line-height: 1.65; }
 .sidebar-group__links a { display: flex; align-items: center; gap: 10px; color: #a8b6ce; border-radius: 8px; font-size: 12px; padding: 11px 10px; line-height: 1.5; margin: 3px 0; }
 .sidebar-group__links a>i { width: 16px; text-align: center; }
 .sidebar-group__links a:hover, .sidebar-group__links a.active { color: #fff; background: #4361ee; text-decoration: none; }
+
+/* Fill tall sidebars naturally; long menus keep scrolling above the travel card. */
+.layout-fixed .main-sidebar > .sidebar { height: 100vh; height: 100dvh; }
+.sidebar-layout { display: flex; flex-direction: column; min-height: calc(100vh - 40px); min-height: calc(100dvh - 40px); }
+.sidebar-layout > .sidebar-caption, .sidebar-layout > .admin-navigation { flex-shrink: 0; }
+.admin-sidebar-footer { flex-shrink: 0; margin-top: auto; padding-top: 24px; }
+.admin-sidebar-note { overflow: hidden; padding: 17px 15px 13px; border: 1px solid #e5d8fa; border-radius: 14px; background: linear-gradient(140deg, #f1e6ff, #edf4ff 64%, #e5f8f1); }
+.admin-sidebar-note > strong { display: block; color: #523378; font-size: 15px; line-height: 1.45; font-weight: 700; }
+.admin-sidebar-note > p { margin: 7px 0 0; color: #726183; font-size: 12px; line-height: 1.7; }
+.admin-sidebar-note__scene { display: block; width: calc(100% + 30px); height: 66px; margin: 5px -15px 7px; }
+.main-sidebar .admin-sidebar-note .admin-sidebar-note__link { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #6833bb; font-size: 12px; font-weight: 600; line-height: 1.5; text-decoration: none; }
+.main-sidebar .admin-sidebar-note .admin-sidebar-note__link > i { font-size: 11px; }
+.main-sidebar .admin-sidebar-note .admin-sidebar-note__link:hover { color: #4f2298; text-decoration: underline; text-underline-offset: 3px; }
+.main-sidebar .admin-sidebar-note .admin-sidebar-note__link:focus-visible { outline: 2px solid #7541e8; outline-offset: 4px; border-radius: 3px; }
+@media (min-width: 992px) {
+    .sidebar-mini.sidebar-collapse .main-sidebar:not(:hover) .admin-sidebar-footer { display: none; }
+}
+
 .invitation-notice { display: flex; gap: 14px; border: 1px solid #dbe5fe; background: #f3f6ff; border-radius: 12px; padding: 20px; color: #3c527c; margin-bottom: 24px; }
 .invitation-notice>i { color: #4361ee; font-size: 24px; margin-top: 4px; }
 .invitation-notice p { margin: 5px 0 0; font-size: 13px; }

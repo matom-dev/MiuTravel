@@ -1,16 +1,17 @@
 @php
-    $sidebarAdmin = Auth::guard('admins')->user();
-    $full = $sidebarAdmin && $sidebarAdmin->can('full-quyen-quan-ly');
-    $allowed = fn ($permissions) => $sidebarAdmin && ($full || $sidebarAdmin->can($permissions));
+    $sidebarAdmin = $portalUser;
+    $full = !$isAgencyPortal && $sidebarAdmin && $sidebarAdmin->can('full-quyen-quan-ly');
+    $allowed = fn ($permissions) => !$isAgencyPortal && $sidebarAdmin && ($full || $sidebarAdmin->can($permissions));
     $item = fn ($label, $route, $icon, $permissions, $patterns = null) => [
         'label' => $label, 'route' => $route, 'icon' => $icon,
         'visible' => $allowed($permissions), 'active' => request()->routeIs(...($patterns ?? [$route])),
     ];
-    $bookingAccess = $allowed(['cap-nhat-trang-thai-dat-tour']) || ($sidebarAdmin && $sidebarAdmin->hasRoleName(['quan-ly-van-hanh', 'nhan-vien-booking', 'cham-soc-khach-hang']));
+    $bookingAccess = !$isAgencyPortal && ($allowed(['cap-nhat-trang-thai-dat-tour']) || ($sidebarAdmin && $sidebarAdmin->hasRoleName(['quan-ly-van-hanh', 'nhan-vien-booking', 'cham-soc-khach-hang'])));
     $groups = [
         'operations' => ['label' => 'Vận hành tour', 'icon' => 'route', 'items' => [
             $item('Quản lý tour', 'tour.index', 'map-marked-alt', ['quan-ly-tour'], ['tour.*', 'admin.tour.*']),
             $item('Lịch khởi hành', 'tour.calendar', 'calendar-alt', ['quan-ly-tour']),
+            $item('Tin nhắn', 'admin.messages.index', 'comments', ['quan-ly-tin-nhan'], ['admin.messages.*']),
             array_merge($item('Đặt tour', 'book.tour.index', 'clipboard-list', [], ['book.tour.*']), ['visible' => $bookingAccess]),
         ]],
         'services' => ['label' => 'Dịch vụ', 'icon' => 'concierge-bell', 'items' => [
@@ -48,24 +49,33 @@
         if ($type === 'agencies') $groups['partners']['items'][0]['active'] = true;
         else $groups['people']['items'][$type === 'customers' ? 2 : 0]['active'] = true;
     }
-    if ($sidebarAdmin && $sidebarAdmin->can('quan-ly-dai-ly') && \App\Models\Agency::where('user_id', $sidebarAdmin->id)->where('active', true)->exists()) {
-        $groups = ['agency' => ['label' => 'Không gian đại lý', 'icon' => 'store', 'items' => [
+    $agencyLinks = [];
+    if ($isAgencyPortal && $sidebarAdmin && $sidebarAdmin->can('quan-ly-dai-ly') && \App\Models\Agency::where('user_id', $sidebarAdmin->id)->where('active', true)->exists()) {
+        $agencyLinks = [
             array_merge($item('Hồ sơ đại lý', 'agency.profile.show', 'id-card', []), ['visible' => true]),
             array_merge($item('Thống kê & tài chính', 'agency.dashboard', 'chart-line', []), ['visible' => true]),
-            array_merge($item('Phân tích tour tương tự', 'agency.research.index', 'lightbulb', [], ['agency.research.*']), ['visible' => true]),
+            array_merge($item('Phân tích tour', 'agency.research.index', 'lightbulb', [], ['agency.research.*']), ['visible' => true]),
             array_merge($item('Tour & khởi hành', 'agency.tours.index', 'route', [], ['agency.tours.*', 'agency.tour.*']), ['visible' => true]),
             array_merge($item('Đăng ký & hành khách', 'agency.bookings.index', 'clipboard-list', [], ['agency.bookings.*']), ['visible' => true]),
-        ]]] + $groups;
+            array_merge($item('Khách hàng quay lại', 'agency.customers.index', 'users', [], ['agency.customers.*']), ['visible' => true]),
+            array_merge($item('Tin nhắn', 'agency.messages.index', 'comments', [], ['agency.messages.*']), ['visible' => true]),
+        ];
+        unset($groups['system']);
     }
     $opened = false;
 @endphp
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <div class="sidebar">
-        <div class="sidebar-caption"><span class="sidebar-caption__mark"><i class="fas fa-compass" aria-hidden="true"></i></span><span>Miu Travel<small>Không gian quản trị</small></span></div>
+        <div class="sidebar-layout">
+        @if($allowed(['xem-dashboard']))
+            <a href="{{ route('admin.home') }}" class="sidebar-caption sidebar-home-link" aria-label="Miu Travel · Bảng điều khiển" title="Mở bảng điều khiển" @if(request()->routeIs('admin.home')) aria-current="page" @endif><span class="sidebar-caption__mark"><i class="fas fa-compass" aria-hidden="true"></i></span><span>Miu Travel<small>Không gian quản trị</small></span></a>
+        @else
+            <div class="sidebar-caption"><span class="sidebar-caption__mark"><i class="fas fa-compass" aria-hidden="true"></i></span><span>Miu Travel<small>Không gian quản trị</small></span></div>
+        @endif
         <nav aria-label="Điều hướng quản trị" class="admin-navigation">
-            @if($allowed(['xem-dashboard']))
-                <a href="{{ route('admin.home') }}" class="sidebar-dashboard {{ request()->routeIs('admin.home') ? 'active' : '' }}" @if(request()->routeIs('admin.home')) aria-current="page" @endif><i class="fas fa-th-large" aria-hidden="true"></i><span>Bảng điều khiển</span></a>
-            @endif
+            @foreach($agencyLinks as $link)
+                <a href="{{ route($link['route']) }}" class="sidebar-dashboard sidebar-agency-link {{ $link['active'] ? 'active' : '' }}" @if($link['active']) aria-current="page" @endif><i class="fas fa-{{ $link['icon'] }}" aria-hidden="true"></i><span>{{ $link['label'] }}</span></a>
+            @endforeach
             @foreach($groups as $key => $group)
                 @php
                     $visibleItems = collect($group['items'])->where('visible', true);
@@ -88,5 +98,24 @@
                 @endif
             @endforeach
         </nav>
+        <div class="admin-sidebar-footer">
+            <div class="admin-sidebar-note">
+                <strong>Mỗi ngày,<br>một hành trình mới.</strong>
+                <p>Khám phá trải nghiệm<br>cùng Miu Travel.</p>
+                <svg class="admin-sidebar-note__scene" viewBox="0 0 200 72" fill="none" aria-hidden="true" focusable="false">
+                    <circle cx="159" cy="17" r="11" fill="#FFD184"/>
+                    <path d="M0 56L43 16L81 56L118 29L168 65H0Z" fill="#DCC8FA"/>
+                    <path d="M0 65L39 42L78 64L125 22L200 65V72H0Z" fill="#BFEADD"/>
+                    <path d="M84 72C128 50 92 51 125 31" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M16 24C43 0 67 38 94 16" stroke="#A47CE4" stroke-width="1.5" stroke-dasharray="3 5" stroke-linecap="round"/>
+                    <path d="M91 9L110 5L103 23L100 15L91 9Z" fill="#8B5CF6"/>
+                    <path d="M100 15L110 5" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+                <a class="admin-sidebar-note__link" href="{{ route('page.home') }}" target="_blank" rel="noopener noreferrer">
+                    Xem website <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="sr-only"> (mở trong tab mới)</span>
+                </a>
+            </div>
+        </div>
+        </div>
     </div>
 </aside>

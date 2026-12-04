@@ -166,10 +166,10 @@ document.addEventListener('DOMContentLoaded', function () {
         var table = node('table', null, 'tour-insights__table');
         table.setAttribute('aria-label', 'So sánh tour công khai tương tự');
         var head = node('thead'), header = node('tr');
-        ['Chọn', 'Tour và đại lý', 'Hành trình', 'Giá người lớn', 'Thông tin công khai'].forEach(function (label) { header.append(node('th', label)); });
+        ['STT', 'Chọn', 'Tour và đại lý', 'Hành trình', 'Giá người lớn', 'Thông tin công khai'].forEach(function (label) { var cell = node('th', label); cell.scope = 'col'; header.append(cell); });
         head.append(header); table.append(head);
         var body = node('tbody');
-        matches.forEach(function (match) {
+        matches.forEach(function (match, index) {
             var row = node('tr'), tour = node('td'), selection = node('td');
             var checkbox = node('input'); checkbox.type = 'checkbox'; checkbox.value = match.tour_id;
             checkbox.dataset.competitor = 'true'; checkbox.checked = selected.includes(match.tour_id);
@@ -189,7 +189,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (match.description) details.append(node('p', match.description));
             details.append(node('p', match.cancellation_policy || 'Chưa công bố chính sách hủy trong hệ thống.'));
             if (match.updated_at) details.append(node('p', 'Cập nhật: ' + new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(match.updated_at))));
-            info.append(details); row.append(selection, tour, route, price, info); body.append(row);
+            info.append(details); row.append(node('td', String(index + 1), 'text-center'), selection, tour, route, price, info); body.append(row);
         });
         table.append(body); wrapper.append(table); target.append(wrapper);
         target.append(node('p', 'Các tour có thể khác thời lượng, nơi khởi hành và phạm vi dịch vụ nếu chưa chọn tiêu chí tương ứng. Giá chỉ để tham khảo; mở tour để kiểm tra phụ thu và lịch trình chi tiết.', 'small text-muted mt-2'));

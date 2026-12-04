@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Tour;
 use App\Models\TourSchedule;
 use App\Models\User;
+use App\Models\BookTour;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -139,6 +140,48 @@ class CustomerBookingLoginTest extends TestCase
         $this->get($this->bookingUrl($departure))->assertNotFound();
     }
 
+    public function test_picker_restores_form_date_and_disables_sold_out_departures(): void
+    {
+        $full = $this->departure();
+        $user = User::factory()->create();
+        BookTour::create([
+            'b_tour_id' => $full->ts_tour_id, 'b_tour_schedule_id' => $full->id, 'b_user_id' => $user->id,
+            'b_name' => 'Khách thử', 'b_email' => $user->email, 'b_phone' => '0901234567',
+            'b_number_adults' => 10, 'b_number_children' => 0, 'b_number_child6' => 0, 'b_number_child2' => 0,
+            'b_price_adults' => 1000000, 'b_price_children' => 0, 'b_price_child6' => 0, 'b_price_child2' => 0,
+            'b_status' => BookTour::STATUS_PAID,
+        ]);
+        $available = $full->replicate();
+        $available->forceFill(['ts_start_date' => today()->addDays(10)->toDateString(),
+            'ts_end_date' => today()->addDays(11)->toDateString()])->save();
+        $date = substr($available->ts_start_date, 0, 10);
+        $html = $this->actingAs($user, 'users')->withSession(['_old_input' => ['b_start_date' => $date]])
+            ->get($this->bookingUrl($full))->assertOk()->assertSee('Hết chỗ')->getContent();
+        $this->assertSelectedDate($html, $date);
+
+        $dom = new \DOMDocument();
+        @$dom->loadHTML('<?xml encoding="utf-8" ?>'.$html);
+        $xpath = new \DOMXPath($dom);
+        $disabled = $xpath->query('//input[@name="b_start_date" and @disabled]');
+        $this->assertSame(1, $disabled->length);
+        $this->assertSame(substr($full->ts_start_date, 0, 10), $disabled->item(0)->getAttribute('value'));
+        $this->assertFalse($disabled->item(0)->hasAttribute('checked'));
+    }
+
+    public function test_picker_without_departures_disables_both_payment_actions(): void
+    {
+        $departure = $this->departure();
+        $departure->update(['ts_status' => 0]);
+        $html = $this->actingAs(User::factory()->create(), 'users')->get($this->bookingUrl($departure))
+            ->assertOk()->assertSee('Chưa có đợt khởi hành mở bán.')->getContent();
+        $dom = new \DOMDocument();
+        @$dom->loadHTML('<?xml encoding="utf-8" ?>'.$html);
+        $xpath = new \DOMXPath($dom);
+
+        $this->assertSame(0, $xpath->query('//input[@name="b_start_date"]')->length);
+        $this->assertSame(2, $xpath->query('//button[@type="submit" and @data-payment and @disabled]')->length);
+    }
+
     private function departure(): TourSchedule
     {
         $tour = Tour::create(['t_title' => 'Tour Phong Nha', 't_status' => 1, 't_price_adults' => 1000000]);
@@ -167,7 +210,7 @@ class CustomerBookingLoginTest extends TestCase
     {
         $dom = new \DOMDocument();
         @$dom->loadHTML('<?xml encoding="utf-8" ?>'.$html);
-        $selected = (new \DOMXPath($dom))->query('//select[@name="b_start_date"]/option[@selected]');
+        $selected = (new \DOMXPath($dom))->query('//input[@type="radio" and @name="b_start_date" and @checked]');
 
         $this->assertSame(1, $selected->length);
         $this->assertSame($date, $selected->item(0)->getAttribute('value'));

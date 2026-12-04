@@ -99,6 +99,26 @@
             <div class="col-md-4 admin-sticky-sidebar">
                 <div class="card shadow-sm border-0 mb-4">
                     <div class="card-header bg-white border-bottom pb-0">
+                        <h5 class="card-title font-weight-bold text-dark mb-3"><i class="fas fa-image text-muted mr-1"></i> Ảnh đại diện</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <div class="admin-staff-photo-preview">
+                            <img @if(isset($guide) && $guide->tg_photo) src="{{ asset(pare_url_file($guide->tg_photo)) }}" @else hidden @endif alt="Ảnh đại diện nhân sự" id="image_render">
+                            <i class="fas fa-user-tie" data-staff-photo-placeholder aria-hidden="true" @if(isset($guide) && $guide->tg_photo) hidden @endif></i>
+                        </div>
+                        <div class="custom-file text-left mb-2">
+                            <input type="file" class="custom-file-input" id="customFile" name="images" accept="image/jpeg,image/png,image/webp" aria-describedby="staff-photo-help">
+                            <label class="custom-file-label" for="customFile">Chọn ảnh đại diện...</label>
+                        </div>
+                        <p id="staff-photo-help" class="small text-muted mb-0">JPG, PNG hoặc WebP, tối đa 5 MB. Ảnh sẽ hiển thị trong phần Nhân sự tour.</p>
+                        @error('images')
+                            <span class="text-danger small mt-2 d-block text-left"><i class="fas fa-exclamation-circle mr-1"></i>{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-white border-bottom pb-0">
                         <h5 class="card-title font-weight-bold text-dark mb-3"><i class="fas fa-cog text-muted mr-1"></i> Hành động</h5>
                     </div>
                     <div class="card-body">
@@ -143,28 +163,6 @@
                     </div>
                 </div>
 
-                <div class="card shadow-sm border-0 mb-4">
-                    <div class="card-header bg-white border-bottom pb-0">
-                        <h5 class="card-title font-weight-bold text-dark mb-3"><i class="fas fa-image text-muted mr-1"></i> Ảnh đại diện</h5>
-                    </div>
-                    <div class="card-body text-center">
-                        <div class="custom-file text-left mb-3">
-                            <input type="file" class="custom-file-input" id="customFile" name="images" accept="image/*">
-                            <label class="custom-file-label" for="customFile">Chọn tệp...</label>
-                        </div>
-                        @if($errors->has('images'))
-                            <span class="text-danger small mb-2 d-block text-left"><i class="fas fa-exclamation-circle mr-1"></i>{{ $errors->first('images') }}</span>
-                        @endif
-
-                        <div class="mt-3 p-2 border rounded bg-light d-flex align-items-center justify-content-center" style="min-height: 160px;">
-                            @if(isset($guide) && !empty($guide->tg_photo))
-                                <img src="{{ asset(pare_url_file($guide->tg_photo)) }}" alt="{{ $guide->tg_name }}" class="img-fluid rounded shadow-sm" id="image_render" style="max-height: 150px; object-fit: cover;">
-                            @else
-                                <img src="{{ asset('admin/dist/img/no-image.png') }}" alt="No Image" class="img-fluid rounded opacity-50" id="image_render" style="max-height: 150px; object-fit: cover;">
-                            @endif
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </form>
@@ -177,12 +175,44 @@
             return;
         }
 
-        fileInput.addEventListener('change', function(e) {
-            if (!e.target.files.length) {
+        var preview = document.getElementById('image_render');
+        var placeholder = document.querySelector('[data-staff-photo-placeholder]');
+        var fileLabel = fileInput.nextElementSibling;
+        var initialSource = preview.getAttribute('src');
+        var initialLabel = fileLabel.textContent;
+        var reader;
+
+        function restorePhoto() {
+            preview.hidden = !initialSource;
+            placeholder.hidden = !!initialSource;
+            if (initialSource) {
+                preview.src = initialSource;
+            } else {
+                preview.removeAttribute('src');
+            }
+            fileLabel.textContent = initialLabel;
+        }
+
+        fileInput.addEventListener('change', function() {
+            if (reader) reader.abort();
+            var file = fileInput.files[0];
+            if (!file) {
+                restorePhoto();
                 return;
             }
+            fileLabel.textContent = file.name;
+            reader = new FileReader();
+            reader.addEventListener('load', function(event) {
+                preview.src = event.target.result;
+                preview.hidden = false;
+                placeholder.hidden = true;
+            });
+            reader.readAsDataURL(file);
+        });
 
-            e.target.nextElementSibling.innerText = e.target.files[0].name;
+        fileInput.form.addEventListener('reset', function() {
+            if (reader) reader.abort();
+            restorePhoto();
         });
     });
 </script>

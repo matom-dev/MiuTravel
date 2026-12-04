@@ -119,15 +119,17 @@
                             @if (!$users->isEmpty())
                                 @php $i = $users->firstItem(); @endphp
                                 @foreach($users as $user)
+                                    @php
+                                        $identityName = $isAgencyList ? ($user->agency?->name ?: $user->name) : $user->name;
+                                        $agencyLogo = $isAgencyList ? $user->agency?->logo : null;
+                                    @endphp
                                     <tr>
                                         <td class="text-center text-muted align-middle">{{ $i }}</td>
                                         <td class="align-middle">
-                                            <div class="d-flex align-items-center">
-                                                <div class="mr-3 text-center bg-light rounded-circle d-flex align-items-center justify-content-center text-primary" style="width: 40px; height: 40px; font-weight: bold; font-size: 16px;">
-                                                    {{ mb_substr($user->name, 0, 1) }}
-                                                </div>
+                                            <div class="admin-record-identity">
+                                                <x-admin.avatar :photo="$agencyLogo ?: $user->avatar" :fallback-photo="$user->avatar" :name="$identityName" :logo="(bool) $agencyLogo" />
                                                 <div style="min-width:0">
-                                                    <p class="font-weight-bold mb-0" style="max-width:240px;overflow-wrap:anywhere;">{{ $isAgencyList ? ($user->agency?->name ?: $user->name) : $user->name }}</p>
+                                                    <p class="font-weight-bold mb-0" style="max-width:240px;overflow-wrap:anywhere;">{{ $identityName }}</p>
                                                     @if($isAgencyList)<small class="d-block text-muted">{{ $user->agency ? $user->name : 'Chưa bổ sung hồ sơ đại lý' }}</small>@endif
                                                 </div>
                                             </div>

@@ -1,6 +1,6 @@
 @if($tour->is_publicly_visible)
 <?php
-    $salePrice = $tour->t_price_adults - ($tour->t_price_adults * $tour->t_sale / 100);
+    $salePrice = app(\App\Services\TourPricingService::class)->prices($tour, new \App\Models\TourSchedule)['b_price_adults'];
     $introText = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(preg_replace('/<[^>]+>/', ' ', public_content($tour->t_content) ?: public_content($tour->t_description) ?: '')), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
     $isBookable = $tour->is_bookable;
 ?>
@@ -32,9 +32,6 @@
             <div class="tour-card__price-line">
                 <span class="tour-card__price-line-current">{{ __(':value1đ', ['value1' => (number_format($salePrice, 0, ',', '.'))]) }}</span>
                 <span class="tour-card__price-line-unit">{{ __('/người lớn') }}</span>
-                @if($tour->t_sale > 0)
-                    <span class="tour-card__price-line-old">{{ __(':value1đ', ['value1' => (number_format($tour->t_price_adults, 0, ',', '.'))]) }}</span>
-                @endif
             </div>
 
             @if($introText !== '')

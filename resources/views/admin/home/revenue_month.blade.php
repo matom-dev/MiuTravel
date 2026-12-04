@@ -187,7 +187,7 @@
                     <table class="table table-hover revenue-table m-0">
                         <thead>
                             <tr>
-                                <th width="6%" class="text-center">Hạng</th>
+                                <th width="6%" class="text-center">STT</th>
                                 <th width="30%">Tour</th>
                                 <th width="14%" class="text-right">Doanh thu</th>
                                 <th width="12%" class="text-center">Booking</th>

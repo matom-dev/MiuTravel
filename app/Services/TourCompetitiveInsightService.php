@@ -132,7 +132,7 @@ class TourCompetitiveInsightService
                     'tour_type' => $tour->t_type,
                     'transport' => $this->plain($tour->t_move_method, 191),
                     'effective_price' => $effective,
-                    'price_basis' => $schedule ? 'Giá đợt khởi hành '.$date : 'Giá chương trình sau giảm; chưa chọn ngày đi',
+                    'price_basis' => $schedule ? 'Giá đợt khởi hành '.$date : 'Giá chương trình; chưa chọn ngày đi, chưa áp dụng mã giảm giá',
                     'services' => collect($tour->t_activities)->take(10)->map(fn ($item) => ['title' => $this->plain($item['title'] ?? '', 191), 'description' => $this->plain($item['description'] ?? '', 500)])->values()->all(),
                     'description' => $this->plain($tour->t_content, 800),
                     'itinerary' => $this->plain($tour->t_description, 1500),

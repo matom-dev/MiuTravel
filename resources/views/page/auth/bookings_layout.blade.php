@@ -9,9 +9,9 @@
             <div class="col-md-9 text-left">
                 <nav class="breadcrumbs" aria-label="{{ __('Điều hướng') }}">
                     <span class="mr-2"><a href="{{ route('page.home') }}">{{ __('Trang chủ') }} <i class="fa fa-chevron-right" aria-hidden="true"></i></a></span>
-                    <span>{{ __('Tour đã đặt') }} <i class="fa fa-chevron-right" aria-hidden="true"></i></span>
+                    <span>@yield('account-heading', __('Tour đã đặt')) <i class="fa fa-chevron-right" aria-hidden="true"></i></span>
                 </nav>
-                <h1 class="mb-0 bread" id="bookings-page-title">{{ __('Tour đã đặt') }}</h1>
+                <h1 class="mb-0 bread" id="bookings-page-title">@yield('account-heading', __('Tour đã đặt'))</h1>
             </div>
         </div>
     </div>

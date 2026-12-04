@@ -541,6 +541,78 @@
         font-size: 13px;
         font-weight: 800;
     }
+
+    .dashboard-card .dashboard-section-heading {
+        --section-accent: #1d5eb5;
+        --section-tint: #e8f2ff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        min-height: 64px;
+        padding: 12px 14px;
+        background: var(--section-tint);
+        border-left: 4px solid var(--section-accent);
+    }
+
+    .dashboard-card .dashboard-section-heading--popular { --section-accent: #8c580b; --section-tint: #fff1cf; }
+    .dashboard-card .dashboard-section-heading--upcoming { --section-accent: #7435c5; --section-tint: #efe4ff; }
+    .dashboard-card .dashboard-section-heading--revenue { --section-accent: #087552; --section-tint: #dcf9ec; }
+
+    .dashboard-bookings-card.dashboard-card .dashboard-section-heading {
+        flex-wrap: nowrap;
+        padding: 12px 14px !important;
+        background: var(--section-tint) !important;
+        border-left-color: var(--section-accent) !important;
+    }
+
+    .dashboard-bookings-card .dashboard-section-heading .card-title {
+        color: var(--section-accent) !important;
+        font-size: 17px !important;
+    }
+
+    .dashboard-follow-up-heading.dashboard-section-heading {
+        margin: 12px 0 6px;
+        padding: 10px 12px;
+        border-radius: 8px;
+    }
+
+    .dashboard-card .dashboard-section-heading h3,
+    .dashboard-card .dashboard-section-heading h4 {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-width: 0;
+        margin: 0;
+        color: var(--section-accent);
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 1.4;
+    }
+
+    .dashboard-section-heading .dashboard-section-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 32px;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: #ffffffc9;
+        font-size: 17px;
+    }
+
+    .dashboard-card .dashboard-section-heading .btn {
+        flex-shrink: 0;
+        padding: 5px 8px;
+        color: var(--section-accent) !important;
+        background: #fff;
+        border: 1px solid var(--section-accent);
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
     @media (max-width: 1199px) {
         .mini-stat-grid {
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -644,6 +716,7 @@
         }
     }
 </style>
+<link rel="stylesheet" href="{{ asset('admin/dist/css/dashboard-kpi-cards.css') }}?v={{ filemtime(public_path('admin/dist/css/dashboard-kpi-cards.css')) }}">
 @stop
 @section('content')
 @php
@@ -681,115 +754,42 @@
 </section>
 
 <section class="content">
-    <div class="container-fluid">
-        <div class="dashboard-summary">
+    <div class="container-fluid dashboard-overview">
+        @if($canViewRevenue || $canOperateBooking)
+        <section class="dashboard-kpi-cards" aria-label="Chỉ số chính">
             @if($canViewRevenue)
-            <a href="{{ route('admin.revenue.month', ['select_month' => Request::get('select_month', date('m')), 'select_year' => Request::get('select_year', date('Y'))]) }}"
-                class="dashboard-summary-item" style="--summary-color:#047857;--summary-background:#ecfdf5;">
-                <span class="dashboard-summary-icon"><i class="fas fa-coins"></i></span>
-                <span class="dashboard-summary-copy">
-                    <span class="dashboard-summary-label">Doanh thu tháng</span>
-                    <strong class="dashboard-summary-value">{{ number_format($totalRevenueMonth, 0, ',', '.') }} ₫</strong>
-                    <small class="dashboard-summary-meta">{{ number_format($totalGuestsMonth) }} lượt khách</small>
+            <a class="dashboard-kpi-card dashboard-kpi-card--purple"
+                href="{{ route('admin.revenue.month', ['select_month' => $dashboardMonth, 'select_year' => $dashboardYear]) }}">
+                <span class="dashboard-kpi-card__heading">Doanh thu tháng <i class="fas fa-wallet" aria-hidden="true"></i></span>
+                <strong class="dashboard-kpi-card__value">{{ number_format($totalRevenueMonth, 0, ',', '.') }} ₫</strong>
+                <span class="dashboard-kpi-card__footer">{{ number_format($totalGuestsMonth) }} lượt khách đăng ký
+                    <small>Tháng {{ $dashboardMonth }}/{{ $dashboardYear }}</small>
                 </span>
             </a>
             @endif
             @if($canOperateBooking)
-            <a href="{{ route('book.tour.index', ['b_status' => 'pending']) }}" class="dashboard-summary-item"
-                style="--summary-color:#b45309;--summary-background:#fffbeb;">
-                <span class="dashboard-summary-icon"><i class="fas fa-clock"></i></span>
-                <span class="dashboard-summary-copy">
-                    <span class="dashboard-summary-label">Cần xử lý</span>
-                    <strong class="dashboard-summary-value">{{ number_format($pendingBookings) }} đơn</strong>
-                    <small class="dashboard-summary-meta">{{ number_format($newBookingsToday) }} đơn mới hôm nay</small>
+            <a class="dashboard-kpi-card dashboard-kpi-card--blue" href="{{ route('book.tour.index') }}">
+                <span class="dashboard-kpi-card__heading">Tổng booking <i class="fas fa-receipt" aria-hidden="true"></i></span>
+                <strong class="dashboard-kpi-card__value">{{ number_format($bookTour) }} <small>đơn</small></strong>
+                <span class="dashboard-kpi-card__footer">{{ $bookingCompletionRate }}% đã hoàn tất
+                    <small>Toàn bộ lịch sử</small>
                 </span>
             </a>
-            <a href="{{ route('book.tour.index') }}" class="dashboard-summary-item"
-                style="--summary-color:#1d4ed8;--summary-background:#eff6ff;">
-                <span class="dashboard-summary-icon"><i class="fas fa-receipt"></i></span>
-                <span class="dashboard-summary-copy">
-                    <span class="dashboard-summary-label">Tổng booking</span>
-                    <strong class="dashboard-summary-value">{{ number_format($bookTour) }} đơn</strong>
-                    <small class="dashboard-summary-meta">{{ $bookingCompletionRate }}% đã hoàn tất</small>
+            <a class="dashboard-kpi-card dashboard-kpi-card--coral" href="{{ route('book.tour.index', ['b_status' => 'pending']) }}">
+                <span class="dashboard-kpi-card__heading">Cần xử lý <i class="far fa-clock" aria-hidden="true"></i></span>
+                <strong class="dashboard-kpi-card__value">{{ number_format($pendingBookings) }} <small>đơn</small></strong>
+                <span class="dashboard-kpi-card__footer">{{ $pendingBookings ? 'Chờ xác nhận / thanh toán' : 'Đã xử lý tất cả' }}
+                    <small>{{ number_format($newBookingsToday) }} đơn mới hôm nay</small>
                 </span>
             </a>
-            @endif
-            @if($canViewTour)
-            <a href="{{ route('tour.index', ['t_status' => 1]) }}" class="dashboard-summary-item"
-                style="--summary-color:#6d28d9;--summary-background:#f5f3ff;">
-                <span class="dashboard-summary-icon"><i class="fas fa-route"></i></span>
-                <span class="dashboard-summary-copy">
-                    <span class="dashboard-summary-label">Tour đang bán</span>
-                    <strong class="dashboard-summary-value">{{ number_format($publishedTours) }} tour</strong>
-                    <small class="dashboard-summary-meta">{{ number_format($visibleHotels) }} khách sạn đang hiển thị</small>
-                </span>
+            <a class="dashboard-kpi-card dashboard-kpi-card--teal" href="{{ route('admin.booking.overview', ['upcoming' => 1]) }}">
+                <span class="dashboard-kpi-card__heading">Sắp khởi hành <i class="far fa-calendar-check" aria-hidden="true"></i></span>
+                <strong class="dashboard-kpi-card__value">{{ number_format($upcomingBookingCount) }} <small>đơn</small></strong>
+                <span class="dashboard-kpi-card__footer">Đã xác nhận/thanh toán trong 3 ngày tới</span>
             </a>
             @endif
-            @if($canViewHotel)
-            <a href="{{ route('hotel.index') }}" class="dashboard-summary-item"
-                style="--summary-color:#0f766e;--summary-background:#f0fdfa;">
-                <span class="dashboard-summary-icon"><i class="fas fa-hotel"></i></span>
-                <span class="dashboard-summary-copy">
-                    <span class="dashboard-summary-label">Khách sạn</span>
-                    <strong class="dashboard-summary-value">{{ number_format($hotel) }} khách sạn</strong>
-                    <small class="dashboard-summary-meta">{{ number_format($visibleHotels) }} đang hiển thị</small>
-                </span>
-            </a>
-            @endif
-            @if($canPublishTour)
-            <a href="{{ route('tour.index', ['t_status' => \App\Models\Tour::STATUS_PENDING_REVIEW]) }}" class="dashboard-summary-item"
-                style="--summary-color:#0369a1;--summary-background:#f0f9ff;">
-                <span class="dashboard-summary-icon"><i class="fas fa-user-check"></i></span>
-                <span class="dashboard-summary-copy">
-                    <span class="dashboard-summary-label">Tour chờ duyệt</span>
-                    <strong class="dashboard-summary-value">{{ number_format($pendingReviewTours) }} tour</strong>
-                    <small class="dashboard-summary-meta">Cần kiểm tra trước khi hiển thị</small>
-                </span>
-            </a>
-            @endif
-            @if($canManageContent)
-            <a href="{{ route('article.index') }}" class="dashboard-summary-item"
-                style="--summary-color:#7c2d12;--summary-background:#fff7ed;">
-                <span class="dashboard-summary-icon"><i class="fas fa-newspaper"></i></span>
-                <span class="dashboard-summary-copy">
-                    <span class="dashboard-summary-label">Nội dung</span>
-                    <strong class="dashboard-summary-value">{{ number_format($article) }} bài</strong>
-                    <small class="dashboard-summary-meta">Bài viết, danh mục, địa điểm</small>
-                </span>
-            </a>
-            @endif
-            @if($canManageComments)
-            <a href="{{ route('comment.index') }}" class="dashboard-summary-item"
-                style="--summary-color:#4338ca;--summary-background:#eef2ff;">
-                <span class="dashboard-summary-icon"><i class="fas fa-comments"></i></span>
-                <span class="dashboard-summary-copy">
-                    <span class="dashboard-summary-label">Bình luận</span>
-                    <strong class="dashboard-summary-value">{{ number_format($comment) }} bình luận</strong>
-                    <small class="dashboard-summary-meta">{{ number_format($hiddenComments) }} bình luận đang ẩn</small>
-                </span>
-            </a>
-            @endif
-            @if($canOperateBooking)
-            <a href="{{ route('book.tour.index', ['b_status' => \App\Models\BookTour::STATUS_CANCELLED]) }}" class="dashboard-summary-item"
-                style="--summary-color:#b91c1c;--summary-background:#fef2f2;">
-                <span class="dashboard-summary-icon"><i class="fas fa-ban"></i></span>
-                <span class="dashboard-summary-copy">
-                    <span class="dashboard-summary-label">Tỷ lệ hủy</span>
-                    <strong class="dashboard-summary-value">{{ $bookingCancellationRate }}%</strong>
-                    <small class="dashboard-summary-meta">{{ number_format($cancelledBookings) }} đơn đã hủy</small>
-                </span>
-            </a>
-            <a href="{{ route('admin.booking.overview', ['upcoming' => 1]) }}" class="dashboard-summary-item"
-                style="--summary-color:#0f766e;--summary-background:#f0fdfa;">
-                <span class="dashboard-summary-icon"><i class="fas fa-calendar-day"></i></span>
-                <span class="dashboard-summary-copy">
-                    <span class="dashboard-summary-label">Sắp khởi hành</span>
-                    <strong class="dashboard-summary-value">{{ number_format($upcomingBookingCount) }} đơn</strong>
-                    <small class="dashboard-summary-meta">Đã xác nhận/thanh toán trong 3 ngày tới</small>
-                </span>
-            </a>
-            @endif
-        </div>
+        </section>
+        @endif
         @if($canOperateBooking || $canViewRevenue)
         <div class="dashboard-section-label">{{ $kpiSectionLabel }}</div>
         <div class="mini-stat-grid">
@@ -848,7 +848,8 @@
                     <div class="chart-title-group">
                         <h3 class="card-title font-weight-bold mb-0">Doanh thu & lượt khách</h3>
                     </div>
-                    <form action="" method="GET" class="form-inline ml-auto admin-search-form chart-filter-form">
+                    <x-admin.filter-disclosure class="ml-auto mb-0">
+                    <form action="" method="GET" class="form-inline admin-search-form chart-filter-form p-3">
                         <?php $month = date('m'); $year = date('Y'); ?>
                         <select name="select_month" class="form-control form-control-sm mr-2">
                             <option value="">Tháng</option>
@@ -866,6 +867,7 @@
                             <i class="fas fa-filter"></i> Lọc
                         </button>
                     </form>
+                    </x-admin.filter-disclosure>
                 </div>
                 <div class="card-body pt-0 pt-md-2 dashboard-chart-body">
                     <div class="revenue-chart-shell">
@@ -908,9 +910,9 @@
 
             @if($canOperateBooking)
             <div class="card dashboard-card dashboard-grid-card dashboard-bookings-card">
-                <div class="card-header border-0 d-flex justify-content-between align-items-center">
+                <div class="card-header dashboard-section-heading">
                     <h3 class="card-title font-weight-bold">
-                        <i class="fas fa-receipt text-primary mr-1"></i> Booking gần đây
+                        <i class="fas fa-receipt dashboard-section-icon" aria-hidden="true"></i><span>Booking gần đây</span>
                     </h3>
                     <a href="{{ route('book.tour.index') }}" class="btn btn-sm btn-outline-primary">
                         <i class="fas fa-list"></i> Tất cả
@@ -924,14 +926,14 @@
                         @endphp
                         <div class="admin-list-item">
                             <div>
-                                <div class="admin-list-title">#{{ $booking->id }} - {{ $booking->b_name }}</div>
+                                <div class="admin-list-title"><x-row-number :number="$loop->iteration" :show-label="false" class="mr-1" />#{{ $booking->id }} - {{ $booking->b_name }}</div>
                                 <div class="admin-list-meta">
                                     {{ optional($booking->tour)->t_title ?: 'Tour không tồn tại' }}
                                     &nbsp;•&nbsp; {{ number_format($booking->total_guests) }} khách
                                 </div>
                             </div>
                             <div class="text-right">
-                                <span class="badge {{ $badgeClass }}">{{ \App\Models\BookTour::STATUS[$booking->b_status] ?? 'Không rõ' }}</span>
+                                <span class="badge {{ $badgeClass }}" data-booking-status="{{ (int) $booking->b_status }}">{{ \App\Models\BookTour::STATUS[$booking->b_status] ?? 'Không rõ' }}</span>
                                 <div class="admin-list-meta mt-1">{{ number_format($bookingTotal, 0, ',', '.') }} ₫</div>
                             </div>
                         </div>
@@ -947,14 +949,14 @@
             <div class="dashboard-follow-up">
                 @if($canViewTour)
                 <section class="dashboard-follow-up-section">
-                    <div class="dashboard-follow-up-heading">
-                        <h4><i class="fas fa-fire text-danger mr-1"></i> Tour được đặt nhiều</h4>
+                    <div class="dashboard-follow-up-heading dashboard-section-heading dashboard-section-heading--popular">
+                        <h4><i class="fas fa-fire dashboard-section-icon" aria-hidden="true"></i><span>Tour được đặt nhiều</span></h4>
                         <a href="{{ route('tour.index') }}" class="btn btn-sm btn-link">Xem tour</a>
                     </div>
                     @forelse($topBookedTours as $topBookedTour)
                         <div class="admin-list-item">
                             <div>
-                                <div class="admin-list-title">{{ Str::limit(optional($topBookedTour->tour)->t_title ?: 'Tour không tồn tại', 52) }}</div>
+                                <div class="admin-list-title"><x-row-number :number="$loop->iteration" :show-label="false" class="mr-1" />{{ Str::limit(optional($topBookedTour->tour)->t_title ?: 'Tour không tồn tại', 52) }}</div>
                                 <div class="admin-list-meta">
                                     {{ number_format($topBookedTour->guests_count) }} khách &nbsp;•&nbsp;
                                     {{ number_format($topBookedTour->revenue_total, 0, ',', '.') }} ₫
@@ -969,14 +971,14 @@
                 @endif
                 @if($canOperateBooking)
                 <section class="dashboard-follow-up-section">
-                    <div class="dashboard-follow-up-heading">
-                        <h4><i class="fas fa-calendar-day text-info mr-1"></i> Booking sắp khởi hành</h4>
+                    <div class="dashboard-follow-up-heading dashboard-section-heading dashboard-section-heading--upcoming">
+                        <h4><i class="fas fa-calendar-day dashboard-section-icon" aria-hidden="true"></i><span>Booking sắp khởi hành</span></h4>
                         <a href="{{ route('admin.booking.overview', ['upcoming' => 1]) }}" class="btn btn-sm btn-link">Xem lịch</a>
                     </div>
                     @forelse($upcomingBookings as $upcomingBooking)
                         <div class="admin-list-item">
                             <div>
-                                <div class="admin-list-title">{{ $upcomingBooking->display_code }} - {{ $upcomingBooking->b_name }}</div>
+                                <div class="admin-list-title"><x-row-number :number="$loop->iteration" :show-label="false" class="mr-1" />{{ $upcomingBooking->display_code }} - {{ $upcomingBooking->b_name }}</div>
                                 <div class="admin-list-meta">
                                     {{ optional($upcomingBooking->tour)->t_title ?: 'Tour không tồn tại' }}
                                     &nbsp;•&nbsp; {{ $upcomingBooking->b_start_date ? $upcomingBooking->b_start_date->format('d/m/Y') : '---' }}
@@ -991,14 +993,14 @@
                 @endif
                 @if($canViewRevenue)
                 <section class="dashboard-follow-up-section">
-                    <div class="dashboard-follow-up-heading">
-                        <h4><i class="fas fa-coins text-success mr-1"></i> Doanh thu theo tour</h4>
+                    <div class="dashboard-follow-up-heading dashboard-section-heading dashboard-section-heading--revenue">
+                        <h4><i class="fas fa-coins dashboard-section-icon" aria-hidden="true"></i><span>Doanh thu theo tour</span></h4>
                         <a href="{{ route('admin.revenue.month', ['select_month' => Request::get('select_month', date('m')), 'select_year' => Request::get('select_year', date('Y'))]) }}" class="btn btn-sm btn-link">Xem doanh thu</a>
                     </div>
                     @forelse($topRevenueTours as $topRevenueTour)
                         <div class="admin-list-item">
                             <div>
-                                <div class="admin-list-title">{{ Str::limit(optional($topRevenueTour->tour)->t_title ?: 'Tour không tồn tại', 52) }}</div>
+                                <div class="admin-list-title"><x-row-number :number="$loop->iteration" :show-label="false" class="mr-1" />{{ Str::limit(optional($topRevenueTour->tour)->t_title ?: 'Tour không tồn tại', 52) }}</div>
                                 <div class="admin-list-meta">
                                     {{ number_format($topRevenueTour->bookings_count) }} đơn &nbsp;•&nbsp;
                                     {{ number_format($topRevenueTour->guests_count) }} khách
@@ -1056,9 +1058,25 @@
     };
     $("#revenueActiveDays").text(activeRevenueDays + '/' + listday.length);
 
+    // Colors use the same tokens as booking badges and the shared admin controls.
+    const themeStyles = getComputedStyle(document.documentElement);
+    const themeColor = (token, fallback) => themeStyles.getPropertyValue(token).trim() || fallback;
+    const chartPalette = {
+        pending: themeColor('--admin-chart-pending', '#d59a22'),
+        confirmed: themeColor('--admin-chart-confirmed', '#2764cf'),
+        paid: themeColor('--admin-chart-paid', '#8350d1'),
+        completed: themeColor('--admin-chart-completed', '#11977f'),
+        cancelled: themeColor('--admin-chart-cancelled', '#d6425e'),
+        revenue: themeColor('--admin-chart-revenue', '#1295c9'),
+        revenueInk: themeColor('--admin-chart-revenue-ink', '#146e91'),
+        guests: themeColor('--admin-chart-guests', '#e8b52e'),
+        guestsInk: themeColor('--admin-chart-guests-ink', '#896010'),
+        revenueLight: themeColor('--admin-chart-revenue-light', '#49b9ea'),
+    };
+
     // Common Theme
     Highcharts.setOptions({
-        colors: ['#059669', '#2563eb', '#f59e0b', '#ef4444', '#6366f1', '#06b6d4'],
+        colors: [chartPalette.pending, chartPalette.confirmed, chartPalette.paid, chartPalette.completed, chartPalette.cancelled],
         lang: {
             thousandsSep: '.',
             decimalPoint: ','
@@ -1113,16 +1131,16 @@
             }
         },
         yAxis: [{
-            title: { text: 'Doanh thu đã thanh toán', style: { color: '#059669', fontWeight: '700' } },
+            title: { text: 'Doanh thu đã thanh toán', style: { color: chartPalette.revenueInk, fontWeight: '700' } },
             labels: {
-                style: { color: '#059669' },
+                style: { color: chartPalette.revenueInk },
                 formatter: function () { return formatMoneyShort(this.value); }
             },
             gridLineColor: '#eef2f7'
         }, {
-            title: { text: 'Lượt khách', style: { color: '#2563eb', fontWeight: '700' } },
+            title: { text: 'Lượt khách', style: { color: chartPalette.guestsInk, fontWeight: '700' } },
             labels: {
-                style: { color: '#2563eb' },
+                style: { color: chartPalette.guestsInk },
                 formatter: function () { return Highcharts.numberFormat(this.value, 0, ',', '.'); }
             },
             min: 0,
@@ -1194,7 +1212,7 @@
             data: listMoneyMonth2,
             color: {
                 linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
-                stops: [[0, '#34d399'], [1, '#059669']]
+                stops: [[0, chartPalette.revenueLight], [1, chartPalette.revenue]]
             },
             isMoney: true,
             tooltip: { valueSuffix: ' ₫' }
@@ -1202,20 +1220,20 @@
             type: 'spline',
             name: 'Tổng khách',
             data: totalGuestsByDay,
-            color: '#2563eb',
+            color: chartPalette.guests,
             yAxis: 1
         }, {
             type: 'areaspline',
             name: 'Người lớn',
             data: listMoneyMonth,
-            color: '#7c3aed',
+            color: chartPalette.paid,
             yAxis: 1,
             visible: false
         }, {
             type: 'areaspline',
             name: 'Trẻ em',
             data: listMoneyMonthDefault,
-            color: '#f59e0b',
+            color: chartPalette.pending,
             yAxis: 1,
             visible: false
         }],
@@ -1248,16 +1266,16 @@
             labels: { style: { color: '#6b7280', fontSize: '11px' } }
         },
         yAxis: [{
-            title: { text: 'Doanh thu tháng', style: { color: '#059669', fontWeight: '700' } },
+            title: { text: 'Doanh thu tháng', style: { color: chartPalette.revenueInk, fontWeight: '700' } },
             labels: {
-                style: { color: '#059669' },
+                style: { color: chartPalette.revenueInk },
                 formatter: function () { return formatMoneyShort(this.value); }
             },
             gridLineColor: '#eef2f7'
         }, {
-            title: { text: 'Booking', style: { color: '#2563eb', fontWeight: '700' } },
+            title: { text: 'Booking', style: { color: chartPalette.guestsInk, fontWeight: '700' } },
             labels: {
-                style: { color: '#2563eb' },
+                style: { color: chartPalette.guestsInk },
                 formatter: function () { return Highcharts.numberFormat(this.value, 0, ',', '.'); }
             },
             min: 0,
@@ -1309,14 +1327,14 @@
             data: monthlyRevenueTotals,
             color: {
                 linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
-                stops: [[0, '#34d399'], [1, '#059669']]
+                stops: [[0, chartPalette.revenueLight], [1, chartPalette.revenue]]
             },
             isMoney: true
         }, {
             type: 'spline',
             name: 'Booking trong tháng',
              data: monthlyBookingCounts,
-            color: '#2563eb',
+            color: chartPalette.guests,
             yAxis: 1
         }],
         credits: { enabled: false }

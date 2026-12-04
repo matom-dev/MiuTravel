@@ -300,6 +300,9 @@
 }
 .af-switch a:hover { border-color: #f15d30; }
 
+.af-portals { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; font-size: 13px; }
+.af-portals a { color: #665b55; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
 /* Responsive */
 @media (max-width: 820px) {
     .auth-card { flex-direction: column; border-radius: 16px; }
@@ -456,6 +459,10 @@
                 <div class="af-switch">
                     {{ __('Chưa có tài khoản?') }} <a href="{{ route('user.register') }}">{{ __('Đăng ký miễn phí →') }}</a>
                 </div>
+                <nav class="af-portals" aria-label="Cổng đăng nhập">
+                    <a href="{{ route('agency.login') }}">Đăng nhập đại lý</a>
+                    <a href="{{ route('admin.login') }}">Đăng nhập Admin</a>
+                </nav>
             </div>
 
         </div>

@@ -7,6 +7,7 @@ use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use App\Http\Requests\LoginRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
 use App\Models\User;
 
 class LoginController extends Controller
@@ -72,9 +73,12 @@ class LoginController extends Controller
             ->withInput($request->only('email'));
     }
 
-    public function logout()
+    public function logout(Request $request)
     {
         Auth::guard('users')->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
         return redirect()->route('page.home');
     }
 }

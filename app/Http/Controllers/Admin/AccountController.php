@@ -30,21 +30,20 @@ class AccountController extends Controller
             'password.confirmed' => 'Mật khẩu xác nhận không trùng khớp',
         ]);
 
-        $admin = Auth::guard('admins')->user();
+        $admin = Auth::guard(\App\Support\PortalContext::guard())->user();
 
         if (!$admin || !Hash::check($request->current_password, $admin->password)) {
             return redirect()->back()
-                ->withErrors(['current_password' => 'Mật khẩu hiện tại không đúng'])
-                ->withInput();
+                ->withErrors(['current_password' => 'Mật khẩu hiện tại không đúng']);
         }
 
         $admin->password = Hash::make($request->password);
         $admin->save();
 
-        Auth::guard('admins')->logout();
+        Auth::guard(\App\Support\PortalContext::guard())->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('admin.login')->with('success', 'Đổi mật khẩu thành công. Vui lòng đăng nhập lại.');
+        return redirect()->route(\App\Support\PortalContext::route('login'))->with('success', 'Đổi mật khẩu thành công. Vui lòng đăng nhập lại.');
     }
 }

@@ -61,6 +61,7 @@
                         <table class="table table-hover m-0">
                             <thead>
                                 <tr>
+                                    <th scope="col" class="text-center text-nowrap">STT</th>
                                     <th>Ngày đi</th>
                                     <th>Tour</th>
                                     <th class="text-center">Loại lịch</th>
@@ -70,6 +71,7 @@
                             <tbody>
                                 @forelse($schedules as $schedule)
                                     <tr>
+                                        <td class="text-center">{{ $loop->iteration }}</td>
                                         <td>
                                             <strong>{{ \Carbon\Carbon::parse($schedule->ts_start_date)->format('d/m/Y') }}</strong>
                                             <div class="small text-muted">Về: {{ \Carbon\Carbon::parse($schedule->ts_end_date)->format('d/m/Y') }}</div>
@@ -90,7 +92,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="4" class="text-center text-muted py-5">Chưa có lịch khởi hành đã chốt trong khoảng này.</td>
+                                        <td colspan="5" class="text-center text-muted py-5">Chưa có lịch khởi hành đã chốt trong khoảng này.</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -107,6 +109,7 @@
                         @forelse($requestedBookings as $booking)
                             <div class="d-flex justify-content-between border-bottom py-2">
                                 <div>
+                                    <x-row-number :number="$loop->iteration" />
                                     <strong>{{ $booking->display_code }} - {{ $booking->b_name }}</strong>
                                     <div class="small text-muted">{{ optional($booking->tour)->t_title ?: 'Tour không tồn tại' }}</div>
                                 </div>

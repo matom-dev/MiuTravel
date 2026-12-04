@@ -20,6 +20,8 @@ class TourSchedule extends Model
         'ts_number_registered',
         'ts_follow',
         'ts_status',
+        'discount_code',
+        'discount_percent',
     ];
 
     const STATUS = [

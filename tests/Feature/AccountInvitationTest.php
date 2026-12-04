@@ -177,7 +177,8 @@ class AccountInvitationTest extends TestCase
             return true;
         });
         $this->get($oldUrl)->assertStatus(410);
-        $this->post($url, ['password' => 'LockedAccount123', 'password_confirmation' => 'LockedAccount123'])->assertRedirect(route('admin.login'));
+        $response = $this->post($url, ['password' => 'LockedAccount123', 'password_confirmation' => 'LockedAccount123'])->assertRedirect();
+        $this->assertSame(route('admin.login'), strtok($response->headers->get('Location'), '?'));
         $this->assertEquals(2, $user->fresh()->status);
         $this->assertNull($user->getInfoEmail($user->email));
     }

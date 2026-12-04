@@ -1,7 +1,4 @@
 @extends('admin.agency.layout')
-@section('agency-heading', 'Tour & khởi hành')
-@section('agency-description', 'Tạo, chỉnh sửa tour và quản lý các đợt khởi hành của đại lý.')
-@section('agency-action')<div class="d-flex flex-wrap" style="gap:8px"><a class="btn btn-outline-light" href="{{ route('agency.research.index') }}">Phân tích tour tương tự</a><a data-admin-drawer data-drawer-title="Thêm mới" class="btn btn-light font-weight-bold" href="{{ route('agency.tour.form.create') }}"><i class="fas fa-plus mr-1"></i> Tạo tour mới</a></div>@endsection
 @section('style-css')
 @parent
 <style>
@@ -20,7 +17,13 @@
 @endsection
 @section('agency-body')
 <section class="agency-panel" id="tours">
-    <div class="agency-panel__head"><h2><i class="fas fa-map-marked-alt text-info mr-2"></i>Tour & đợt khởi hành</h2><span class="agency-muted">{{ $tours->count() }} tour của đại lý</span></div>
+    <div class="agency-panel__head">
+        <h2><i class="fas fa-map-marked-alt text-info mr-2"></i>Tour & đợt khởi hành <span class="agency-muted ml-2">{{ $tours->count() }} tour của đại lý</span></h2>
+        <div class="d-flex flex-wrap" style="gap:8px">
+            <a class="btn btn-outline-primary" href="{{ route('agency.research.index') }}">Phân tích tour</a>
+            <a data-admin-drawer data-drawer-title="Thêm mới" class="btn btn-primary font-weight-bold" href="{{ route('agency.tour.form.create') }}"><i class="fas fa-plus mr-1" aria-hidden="true"></i> Tạo tour mới</a>
+        </div>
+    </div>
     <div class="agency-panel__body">
         <div class="agency-tour-grid">
         @forelse($tours as $tour)

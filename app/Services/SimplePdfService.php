@@ -2,89 +2,76 @@
 
 namespace App\Services;
 
+use Dompdf\Dompdf;
+use Dompdf\Options;
+use Illuminate\Support\Facades\File;
+use setasign\Fpdi\Fpdi;
+use setasign\Fpdi\PdfParser\StreamReader;
+
 class SimplePdfService
 {
-    private const PAGE_WIDTH = 595;
-    private const PAGE_HEIGHT = 842;
-    private const LEFT = 48;
-    private const TOP = 790;
-    private const LINE_HEIGHT = 16;
-
-    public function make(array $lines, string $title = 'Miu Travel'): string
+    public function render(string $html, string $orientation = 'portrait', bool $pageNumbers = true): string
     {
-        $content = [];
-        $y = self::TOP;
+        $cacheDirectory = storage_path('framework/cache/pdf');
+        File::ensureDirectoryExists($cacheDirectory);
 
-        $content[] = 'BT /F1 18 Tf ' . self::LEFT . ' ' . $y . ' Td (' . $this->escape($title) . ') Tj ET';
-        $y -= 28;
-        $content[] = 'BT /F1 10 Tf ' . self::LEFT . ' ' . $y . ' Td (' . $this->escape('Generated at ' . now()->format('Y-m-d H:i:s')) . ') Tj ET';
-        $y -= 26;
+        $options = new Options;
+        $options->setChroot(public_path('shared/fonts'));
+        $options->setTempDir($cacheDirectory);
+        $options->setFontDir($cacheDirectory);
+        $options->setFontCache($cacheDirectory);
+        $options->setDefaultFont('Be Vietnam Pro');
+        $options->setFontHeightRatio(0.9);
+        $options->setIsFontSubsettingEnabled(true);
+        $options->setIsRemoteEnabled(false);
+        $options->setIsPhpEnabled(false);
+        $options->setIsJavascriptEnabled(false);
 
-        foreach ($lines as $line) {
-            foreach ($this->wrap($this->plain($line), 92) as $wrappedLine) {
-                if ($y < 56) {
-                    break 2;
-                }
+        $pdf = new Dompdf($options);
+        $pdf->loadHtml($html, 'UTF-8');
+        $pdf->setPaper('A4', $orientation);
+        $pdf->render();
 
-                $content[] = 'BT /F1 11 Tf ' . self::LEFT . ' ' . $y . ' Td (' . $this->escape($wrappedLine) . ') Tj ET';
-                $y -= self::LINE_HEIGHT;
+        if ($pageNumbers) {
+            $font = $pdf->getFontMetrics()->getFont('Be Vietnam Pro');
+            $pdf->getCanvas()->page_script(function ($pageNumber, $pageCount, $canvas, $fontMetrics) use ($font) {
+                $text = 'Trang '.$pageNumber.' / '.$pageCount;
+                $width = $fontMetrics->getTextWidth($text, $font, 8);
+                $canvas->text($canvas->get_width() - 34 - $width, $canvas->get_height() - 31, $text, $font, 8, [0.36, 0.41, 0.49]);
+            });
+        }
+
+        return $pdf->output();
+    }
+
+    /** Render bounded HTML batches so large exports fit the server's memory limit. */
+    public function renderBatches(iterable $documents, string $orientation = 'landscape'): string
+    {
+        $pdf = new Fpdi('P', 'pt', 'A4');
+        $pdf->SetAutoPageBreak(false);
+        $pdf->SetTitle('Danh sách đặt tour - Miu Travel', true);
+        $pages = [];
+
+        foreach ($documents as $html) {
+            $source = StreamReader::createByString($this->render($html, $orientation, false));
+            $pageCount = $pdf->setSourceFile($source);
+            for ($number = 1; $number <= $pageCount; $number++) {
+                $template = $pdf->importPage($number);
+                $pages[] = [$template, $pdf->getTemplateSize($template)];
             }
+            // Dompdf's frame tree contains cycles; release each batch before the next render.
+            gc_collect_cycles();
         }
 
-        return $this->document(implode("\n", $content));
-    }
-
-    private function document(string $pageContent): string
-    {
-        $objects = [
-            '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj',
-            '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj',
-            '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 ' . self::PAGE_WIDTH . ' ' . self::PAGE_HEIGHT . '] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj',
-            '4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj',
-            '5 0 obj << /Length ' . strlen($pageContent) . " >> stream\n" . $pageContent . "\nendstream endobj",
-        ];
-
-        $pdf = "%PDF-1.4\n";
-        $offsets = [0];
-
-        foreach ($objects as $object) {
-            $offsets[] = strlen($pdf);
-            $pdf .= $object . "\n";
+        foreach ($pages as $index => [$template, $size]) {
+            $pdf->AddPage($size['orientation'], [$size['width'], $size['height']]);
+            $pdf->useTemplate($template);
+            $pdf->SetFont('Helvetica', '', 8);
+            $pdf->SetTextColor(92, 105, 125);
+            $text = 'Trang '.($index + 1).' / '.count($pages);
+            $pdf->Text($size['width'] - 34 - $pdf->GetStringWidth($text), $size['height'] - 24, $text);
         }
 
-        $xrefOffset = strlen($pdf);
-        $pdf .= "xref\n0 " . (count($objects) + 1) . "\n";
-        $pdf .= "0000000000 65535 f \n";
-
-        for ($i = 1; $i <= count($objects); $i++) {
-            $pdf .= str_pad((string) $offsets[$i], 10, '0', STR_PAD_LEFT) . " 00000 n \n";
-        }
-
-        $pdf .= "trailer << /Size " . (count($objects) + 1) . " /Root 1 0 R >>\n";
-        $pdf .= "startxref\n" . $xrefOffset . "\n%%EOF";
-
-        return $pdf;
-    }
-
-    private function wrap(string $line, int $length): array
-    {
-        if ($line === '') {
-            return [''];
-        }
-
-        return explode("\n", wordwrap($line, $length, "\n", true));
-    }
-
-    private function plain(string $value): string
-    {
-        $plain = trim(strip_tags($value));
-        $converted = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $plain);
-
-        return $converted !== false ? $converted : $plain;
-    }
-
-    private function escape(string $value): string
-    {
-        return str_replace(['\\', '(', ')'], ['\\\\', '\\(', '\\)'], $value);
+        return $pdf->Output('S');
     }
 }

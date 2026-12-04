@@ -14,7 +14,7 @@ class SetCustomerLocale
     public function handle(Request $request, Closure $next): Response
     {
         // Customer preferences must not change the management portals.
-        if ($request->is('admin', 'admin/*', 'agency', 'agency/*')) {
+        if (\App\Support\PortalContext::guard($request) !== 'users') {
             app()->setLocale(config('app.locale'));
             Carbon::setLocale(config('app.locale'));
 

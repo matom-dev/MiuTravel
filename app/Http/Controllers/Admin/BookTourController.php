@@ -6,11 +6,13 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Jobs\SendBookingStatusMail;
 use App\Models\BookTour;
+use App\Models\Agency;
 use App\Models\Tour;
 use App\Models\User;
 use App\Services\AdminAuditLogger;
 use App\Services\BookingDocumentService;
 use App\Services\BookingService;
+use App\Services\BookingOwnershipReport;
 
 class BookTourController extends Controller
 {
@@ -39,12 +41,13 @@ class BookTourController extends Controller
     {
         $bookTours = $this->filteredBookings($request)
             ->orderByDesc('id')
-            ->paginate(NUMBER_PAGINATION_PAGE)
+            ->paginate(7)
             ->appends($request->query());
         $staffUsers = $this->staffUsers();
         $canManageAllBookings = $this->canManageAllBookings(auth('admins')->user());
+        $agencies = $canManageAllBookings ? Agency::orderBy('name')->get(['id', 'name']) : collect();
 
-        return view('admin.book_tour.index', compact('bookTours', 'staffUsers', 'canManageAllBookings'));
+        return view('admin.book_tour.index', compact('bookTours', 'staffUsers', 'canManageAllBookings', 'agencies'));
     }
 
     public function export(Request $request, string $format, BookingDocumentService $documents)
@@ -186,9 +189,10 @@ class BookTourController extends Controller
 
     private function filteredBookings(Request $request)
     {
+        $request->validate(['agency_id' => ['nullable', 'string', 'regex:/^(agency|platform|unassigned|[1-9][0-9]*)$/']]);
         $this->bookingService->completeEndedTours();
-
-        $bookTours = BookTour::with(['tour', 'user', 'schedule', 'assignedStaff', 'vnpayPayments']);
+        $bookTours = BookTour::with(['tour.agency', 'agency', 'user', 'schedule', 'assignedStaff', 'vnpayPayments']);
+        app(BookingOwnershipReport::class)->applyFilter($bookTours, $request->input('agency_id'));
         $admin = auth('admins')->user();
         $canManageAllBookings = $this->canManageAllBookings($admin);
         $bookingCode = trim((string) $request->input('booking_code', $request->input('booking_id', '')));

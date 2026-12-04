@@ -285,7 +285,7 @@ class TourListingTest extends TestCase
             ->assertSee('Bảng giá theo nhóm tuổi')
             ->assertSee('Lịch trình chi tiết từng ngày')
             ->assertSee('Hướng dẫn viên phụ trách')
-            ->assertSee('Album ảnh')
+            ->assertSee('id="gallery-main-img"', false)
             ->assertSee('Đánh giá và bình luận')
             ->assertSee('Chọn đợt và đặt tour')
             ->assertSee('Chọn đợt khởi hành khi đặt tour')

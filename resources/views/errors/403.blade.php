@@ -1,4 +1,4 @@
-@extends(request()->is('admin', 'admin/*') ? 'admin.layouts.main' : 'errors.customer')
+@extends(\App\Support\PortalContext::guard() !== 'users' ? 'admin.layouts.main' : 'errors.customer')
 @section('code', '403')
 @section('title', __('Bạn không có quyền truy cập chức năng này.'))
 @section('message', __('Vui lòng đăng nhập bằng tài khoản có quyền truy cập hoặc quay lại trang chủ.'))

@@ -12,8 +12,11 @@ use App\Models\TourSchedule;
 use App\Models\TourGuide;
 use App\Models\VnpayPayment;
 use App\Services\BookingService;
+use App\Services\AgencyTourStatistics;
 use App\Services\MediaUploadService;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Validation\Rule;
@@ -43,7 +46,7 @@ class PortalController extends Controller
 
     public function index(Request $r)
     {
-        $filters = $r->validate(['chart_type' => 'nullable|in:collected,revenue', 'q' => 'nullable|string|max:100', 'tour_id' => 'nullable|integer', 'schedule_id' => 'nullable|integer', 'status' => 'nullable|integer|between:1,5', 'from' => 'nullable|date', 'to' => 'nullable|date|after_or_equal:from', 'month' => 'nullable|integer|between:1,12', 'year' => 'nullable|integer|between:2000,2100']);
+        $filters = $r->validate(['chart_type' => 'nullable|in:collected,revenue', 'q' => 'nullable|string|max:100', 'tour_id' => 'nullable|integer', 'schedule_id' => 'nullable|integer', 'status' => 'nullable|integer|between:1,5', 'from' => 'nullable|date', 'to' => 'nullable|date|after_or_equal:from', 'month' => 'nullable|integer|between:1,12', 'year' => 'nullable|integer|between:2000,2100', 'tour_revenue_page' => 'nullable|integer|min:1', 'departures_page' => 'nullable|integer|min:1']);
         $agency = $r->attributes->get('agency');
         $tours = $this->bookingTours($r);
         $query = $this->bookings($r);
@@ -87,7 +90,7 @@ class PortalController extends Controller
         $recognized = $dated((clone $query)->where('b_status', BookTour::STATUS_COMPLETED)->whereNotNull('revenue_recognized_at'), 'revenue_recognized_at')->get();
         $revenue = $recognized->sum(fn ($b) => $b->total_price);
         $commission = $recognized->sum(fn ($b) => round($b->total_price * $b->commission_basis_points / 10000));
-        $metrics = ['Lượt đăng ký' => $rows->count(), 'Hành khách' => $rows->sum('total_guests'), 'Chờ xử lý' => $rows->where('b_status', 1)->count(), 'Đã xác nhận' => $rows->whereIn('b_status', [2, 3, 4])->count(), 'Đã hủy' => $rows->where('b_status', 5)->count(), 'Giá trị đặt tour' => $rows->where('b_status', '!=', 5)->sum('total_price'), 'Tiền đã thu' => $transactions->where('type', 'receipt')->sum('amount') + $online, 'Tiền đã hoàn' => $transactions->where('type', 'refund')->sum('amount'), 'Doanh thu ghi nhận' => $revenue, 'Phí nền tảng' => $commission, 'Đại lý được hưởng' => $revenue - $commission];
+        $metrics = ['Lượt đăng ký' => $rows->count(), 'Hành khách' => $rows->sum('total_guests'), 'Chờ xử lý' => $rows->where('b_status', BookTour::STATUS_PENDING)->count(), 'Đã xác nhận' => $rows->where('b_status', BookTour::STATUS_CONFIRMED)->count(), 'Đã thanh toán' => $rows->where('b_status', BookTour::STATUS_PAID)->count(), 'Hoàn tất' => $rows->where('b_status', BookTour::STATUS_COMPLETED)->count(), 'Đã hủy' => $rows->where('b_status', BookTour::STATUS_CANCELLED)->count(), 'Giá trị đặt tour' => $rows->where('b_status', '!=', 5)->sum('total_price'), 'Tiền đã thu' => $transactions->where('type', 'receipt')->sum('amount') + $online, 'Tiền đã hoàn' => $transactions->where('type', 'refund')->sum('amount'), 'Doanh thu ghi nhận' => $revenue, 'Phí nền tảng' => $commission, 'Đại lý được hưởng' => $revenue - $commission];
         $metrics['Thực thu ròng'] = $metrics['Tiền đã thu'] - $metrics['Tiền đã hoàn'];
         $chartYear = (int) ($filters['year'] ?? now()->year);
         $monthlyRevenue = array_fill(1, 12, 0);
@@ -103,7 +106,7 @@ class PortalController extends Controller
         }
         $revenueChart = [
             'year' => $chartYear,
-            'labels' => array_map(fn ($month) => 'Tháng '.$month, range(1, 12)),
+            'labels' => array_map(fn ($month) => 'T'.$month, range(1, 12)),
             'revenue' => array_values($monthlyRevenue),
             'commission' => array_values($monthlyCommission),
             'net' => array_values(array_map(fn ($month) => $monthlyRevenue[$month] - $monthlyCommission[$month], range(1, 12))),
@@ -128,7 +131,69 @@ class PortalController extends Controller
             ? ['collected'=>'Tiền đã thu', 'refunded'=>'Tiền đã hoàn', 'cash_net'=>'Thực thu ròng']
             : ['revenue'=>'Doanh thu ghi nhận', 'commission'=>'Phí nền tảng', 'net'=>'Đại lý được hưởng'];
         $chartHasData = collect(array_keys($chartColumns))->contains(fn ($key) => collect($revenueChart[$key])->contains(fn ($value) => $value != 0));
-        return view('admin.agency.reports', compact('agency', 'tours', 'metrics', 'revenueChart', 'chartColumns', 'chartHasData'));
+        $dailyChart = $this->dailyRevenueChart($filters, $chartYear, $recognized, $transactions, $onlinePayments);
+        $dailyChartHasData = collect(array_keys($chartColumns))->contains(fn ($key) => collect($dailyChart[$key])->contains(fn ($value) => $value != 0));
+        $tourStatistics = app(AgencyTourStatistics::class)->build(
+            $agency->id, $filters, $dated((clone $query)->reservingSeats(), 'created_at'), $recognized, $tours
+        );
+
+        return response()->view('admin.agency.reports', compact('agency', 'tours', 'metrics', 'revenueChart', 'chartColumns', 'chartHasData', 'dailyChart', 'dailyChartHasData', 'tourStatistics'))
+            ->header('Cache-Control', 'private, no-store');
+    }
+
+    private function dailyRevenueChart(array $filters, int $year, Collection $recognized, Collection $transactions, Collection $onlinePayments): array
+    {
+        // Keep daily points inside the monthly chart's year, including for cross-year date filters.
+        $start = CarbonImmutable::create($year, (int) ($filters['month'] ?? now()->month), 1)->startOfDay();
+        $end = $start->endOfMonth();
+        if (empty($filters['month']) && (!empty($filters['from']) || !empty($filters['to']))) {
+            $start = $start->startOfYear();
+            $end = $start->endOfYear();
+        }
+        if (!empty($filters['from'])) {
+            $start = $start->max(CarbonImmutable::parse($filters['from'])->startOfDay());
+        }
+        if (!empty($filters['to'])) {
+            $end = $end->min(CarbonImmutable::parse($filters['to'])->endOfDay());
+        }
+
+        $days = [];
+        $labels = [];
+        $dateLabels = [];
+        for ($day = $start; $day->lte($end); $day = $day->addDay()) {
+            $days[$day->toDateString()] = 0;
+            $labels[] = $day->format('d');
+            $dateLabels[] = $day->format('d/m/Y');
+        }
+        $series = array_fill_keys(['revenue', 'commission', 'net', 'collected', 'refunded', 'cash_net'], $days);
+        foreach ($recognized as $booking) {
+            $date = CarbonImmutable::parse($booking->revenue_recognized_at)->toDateString();
+            if (!isset($days[$date])) continue;
+            $series['revenue'][$date] += $booking->total_price;
+            $series['commission'][$date] += round($booking->total_price * $booking->commission_basis_points / 10000);
+        }
+        foreach ($transactions as $transaction) {
+            $date = CarbonImmutable::parse($transaction->occurred_at)->toDateString();
+            if (!isset($days[$date])) continue;
+            if ($transaction->type === 'receipt') $series['collected'][$date] += $transaction->amount;
+            if ($transaction->type === 'refund') $series['refunded'][$date] += $transaction->amount;
+        }
+        foreach ($onlinePayments as $payment) {
+            $date = CarbonImmutable::parse($payment->updated_at)->toDateString();
+            if (isset($days[$date])) $series['collected'][$date] += $payment->amount;
+        }
+        foreach (array_keys($days) as $date) {
+            $series['net'][$date] = $series['revenue'][$date] - $series['commission'][$date];
+            $series['cash_net'][$date] = $series['collected'][$date] - $series['refunded'][$date];
+        }
+
+        return array_merge([
+            'year' => $year,
+            'labels' => $labels,
+            'dates' => array_keys($days),
+            'date_labels' => $dateLabels,
+            'period_label' => $days ? $start->format('d/m/Y').' – '.$end->format('d/m/Y') : 'Không có ngày phù hợp trong năm '.$year,
+        ], array_map('array_values', $series));
     }
 
     public function profilePage(Request $r)
@@ -182,13 +247,36 @@ class PortalController extends Controller
         if ($r->filled('to')) {
             $query->whereDate('created_at', '<=', $filters['to']);
         }
-        $bookings = $query->latest()->paginate(20)->withQueryString();
-        $bookingIds = $bookings->pluck('id');
-        $passengers = BookingPassenger::whereIn('book_tour_id', $bookingIds)->get()->groupBy('book_tour_id');
-        $ledger = AgencyTransaction::whereIn('book_tour_id', $bookingIds)->orderByDesc('occurred_at')->get()->groupBy('book_tour_id');
-        $payments = VnpayPayment::whereIn('book_tour_id', $bookingIds)->whereIn('status', ['paid', 'review'])->latest()->get()->groupBy('book_tour_id');
+        $bookings = $query->latest()->paginate(8)->withQueryString();
 
-        return view('admin.agency.bookings', compact('agency', 'tours', 'bookings', 'passengers', 'ledger', 'payments'));
+        return response()->view('admin.agency.bookings', compact('agency', 'tours', 'bookings'))
+            ->header('Cache-Control', 'private, no-store');
+    }
+
+    public function bookingDetail(Request $r, int $id)
+    {
+        $agency = $r->attributes->get('agency');
+        $booking = $this->bookings($r)->with([
+            'tour', 'schedule', 'passengers' => fn ($q) => $q->orderBy('id'),
+            'transactions' => fn ($q) => $q->orderByDesc('occurred_at')->orderByDesc('id'),
+            'vnpayPayments' => fn ($q) => $q->whereIn('status', ['paid', 'review']),
+        ])->findOrFail($id);
+        $filters = validator($r->query(), [
+            'q' => 'nullable|string|max:100', 'tour_id' => 'nullable|integer',
+            'schedule_id' => 'nullable|integer', 'status' => 'nullable|integer|between:1,5',
+            'from' => 'nullable|date', 'to' => 'nullable|date|after_or_equal:from',
+            'page' => 'nullable|integer|min:1',
+        ])->validate();
+        $backUrl = route('agency.bookings.index', $filters);
+        $passengers = $booking->passengers;
+        $ledger = $booking->transactions;
+        $payments = $booking->vnpayPayments;
+        $paid = (int) $ledger->where('type', 'receipt')->sum('amount') + (int) $payments->where('status', 'paid')->sum('amount');
+        $refunded = (int) $ledger->where('type', 'refund')->sum('amount');
+
+        return response()->view('admin.agency.booking-detail', compact(
+            'agency', 'booking', 'filters', 'backUrl', 'passengers', 'ledger', 'payments', 'paid', 'refunded'
+        ))->header('Cache-Control', 'private, no-store');
     }
 
     public function profile(Request $r)
@@ -196,7 +284,7 @@ class PortalController extends Controller
         $data = $r->validate(['name' => 'required|string|max:255', 'description' => 'nullable|string|max:10000', 'address' => 'nullable|string|max:255', 'phone' => 'nullable|string|max:30', 'email' => 'nullable|email|max:255', 'verification_information' => 'nullable|string|max:5000', 'logo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120']);
         unset($data['logo']);
         $agency = $r->attributes->get('agency');
-        if (($data['verification_information'] ?? null) !== $agency->verification_information) {
+        if (array_key_exists('verification_information', $data) && $data['verification_information'] !== $agency->verification_information) {
             $data['verification_status'] = 'pending';
         }
         if ($r->hasFile('logo')) {
@@ -212,7 +300,7 @@ class PortalController extends Controller
 
     public function account(Request $r)
     {
-        $user = auth('admins')->user();
+        $user = auth('agencies')->user();
         $data = $r->validate([
             'account_name' => 'required|string|max:191',
             'account_email' => ['required', 'email', 'max:191', Rule::unique('users', 'email')->ignore($user->id)],
@@ -340,7 +428,7 @@ class PortalController extends Controller
         $tour->agency_id = $r->attributes->get('agency')->id;
         $tour->cancellation_policy = $policy;
         if (! $id) {
-            $tour->t_user_id = auth('admins')->id();
+            $tour->t_user_id = auth('agencies')->id();
         }
         if ($r->hasFile('images')) {
             $upload = app(MediaUploadService::class)->uploadOne('images');
@@ -364,7 +452,7 @@ class PortalController extends Controller
     public function schedule(Request $r, int $id, ?int $scheduleId = null)
     {
         $tour = $this->tours($r)->findOrFail($id);
-        $data = $r->validate(\App\Services\TourScheduleService::rules());
+        $data = $r->validate(\App\Services\TourScheduleService::rules($scheduleId));
         $staff = $r->validate([
             'guide_ids' => 'sometimes|array',
             'guide_ids.*' => 'integer|distinct',
@@ -403,7 +491,7 @@ class PortalController extends Controller
         $data = $r->validate(['status' => 'required|in:2,3,4,5', 'note' => 'required_if:status,5|nullable|string|max:2000']);
         $booking = $this->bookings($r)->findOrFail($id);
         try {
-            app(BookingService::class)->changeStatus($booking, (int) $data['status'], $data['note'] ?? null, auth('admins')->user(), 'admins');
+            app(BookingService::class)->changeStatus($booking, (int) $data['status'], $data['note'] ?? null, auth('agencies')->user(), 'agencies');
         } catch (\DomainException $e) {
             $this->fail($e->getMessage());
         }
@@ -447,7 +535,7 @@ class PortalController extends Controller
             if ($data['type'] === 'receipt' && ($booking->hold_expired || (int) $booking->b_status === 5 || $paid + $data['amount'] > $booking->total_price)) {
                 $this->fail('Không thể thu cho đăng ký đã hủy hoặc vượt giá trị đăng ký.');
             }
-            AgencyTransaction::create($data + ['book_tour_id' => $booking->id, 'recorded_by' => auth('admins')->id()]);
+            AgencyTransaction::create($data + ['book_tour_id' => $booking->id, 'recorded_by' => auth('agencies')->id()]);
             if ($data['type'] === 'receipt') {
                 $booking->forceFill(['hold_expires_at' => null])->save();
             }

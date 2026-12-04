@@ -38,7 +38,7 @@
                                 {{ $departureDate ? date('d/m/Y', strtotime($departureDate)) : '---' }}
                             </td>
                             <td class="text-center">
-                                <span class="badge {{ $badgeClass }}">{{ $status[$booking->b_status] ?? 'Không rõ' }}</span>
+                                <span class="badge {{ $badgeClass }}" data-booking-status="{{ (int) $booking->b_status }}">{{ $status[$booking->b_status] ?? 'Không rõ' }}</span>
                             </td>
                             <td class="text-center">
                                 <a href="{{ route('book.tour.show', $booking->id) }}" class="btn btn-sm btn-outline-primary" title="Xem chi tiết đơn">

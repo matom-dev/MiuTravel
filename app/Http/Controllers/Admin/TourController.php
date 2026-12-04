@@ -11,6 +11,7 @@ use App\Models\TourGuide;
 use App\Models\BookTour;
 use App\Models\TourSchedule;
 use App\Http\Requests\TourRequest;
+use App\Http\Requests\TourStaffRequest;
 use App\Jobs\CreateAppNotification;
 use App\Services\AdminAuditLogger;
 
@@ -150,11 +151,33 @@ class TourController extends Controller
         abort_if($tour->agency_id !== null, 403, 'Tour thuộc đại lý. Admin chỉ được xem, duyệt hoặc tạm ngưng tour.');
     }
 
+    public function editStaff(int $id)
+    {
+        $tour = Tour::with(['agency', 'guideAssignments.guide'])->findOrFail($id);
+
+        return view('admin.tour.staff', compact('tour'));
+    }
+
+    public function updateStaff(TourStaffRequest $request, int $id)
+    {
+        $tour = \DB::transaction(function () use ($request, $id) {
+            $tour = Tour::findOrFail($id)->updateStaff($request);
+            $this->auditLogger->log('tour.staff_updated', $tour, [
+                'assignments' => $tour->guideAssignments()->get(['tga_guide_id', 'tga_role'])->toArray(),
+            ], $request);
+
+            return $tour;
+        }, 3);
+
+        return redirect()->route('tour.staff.edit', $tour->id)
+            ->with('success', 'Đã lưu phân công nhân sự tour.');
+    }
+
     public function schedule(Request $request, int $id, ?int $scheduleId = null)
     {
         $tour = Tour::findOrFail($id);
         $this->ensurePlatformOwned($tour);
-        $data = $request->validate(\App\Services\TourScheduleService::rules());
+        $data = $request->validate(\App\Services\TourScheduleService::rules($scheduleId));
         $schedule = app(\App\Services\TourScheduleService::class)->save($tour, $data, $scheduleId);
         $this->auditLogger->log('tour.schedule_saved', $tour, ['schedule_id' => $schedule->id], $request);
 

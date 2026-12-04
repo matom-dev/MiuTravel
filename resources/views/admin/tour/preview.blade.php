@@ -6,6 +6,7 @@
     $canEditTour = $tour->agency_id === null && $adminUser && $adminUser->can(['full-quyen-quan-ly','quan-ly-tour']);
     $canPublishTour = $adminUser && $adminUser->can(['full-quyen-quan-ly','duyet-xuat-ban-tour']);
     $canDeleteTour = $tour->agency_id === null && $adminUser && $adminUser->can(['full-quyen-quan-ly','xoa-tour']);
+    $canAssignStaff = $adminUser && $adminUser->can(['full-quyen-quan-ly', 'quan-ly-nhan-su-tour']);
 @endphp
 <section class="content-header"><div class="container-fluid admin-page-heading">
     <div><span class="admin-eyebrow">Chương trình & vận hành</span><h1>Chi tiết tour</h1></div>
@@ -20,7 +21,7 @@
         <div><small>Giá người lớn</small><strong>{{ number_format($tour->t_price_adults,0,',','.') }} ₫</strong></div>
         <div><small>Giá trẻ em</small><strong>{{ number_format($tour->t_price_children,0,',','.') }} ₫</strong></div>
         <div><small>Khách đã đặt</small><strong>{{ number_format($reservedGuests) }} khách</strong><span>{{ $pendingGuests }} chờ xác nhận</span></div>
-        <div><small>Đợt khởi hành đang mở</small><strong>{{ $tour->active_schedules_count }} đợt</strong>@if($tour->t_sale)<span>Ưu đãi {{ $tour->t_sale }}%</span>@endif</div>
+        <div><small>Đợt khởi hành đang mở</small><strong>{{ $tour->active_schedules_count }} đợt</strong><span>Mã ưu đãi được thiết lập theo từng đợt</span></div>
     </div>
     <div class="admin-detail-grid">
         <div>
@@ -42,7 +43,15 @@
                 @if($canPublishTour)<form action="{{ route('tour.publish',['id'=>$tour->id,'status'=>$tour->is_bookable ? \App\Models\Tour::STATUS_PAUSED : \App\Models\Tour::STATUS_BOOKABLE]) }}" method="POST">@csrf @method('PATCH')<button type="submit" class="btn btn-{{ $tour->is_bookable ? 'outline-secondary':'primary' }} btn-block">{{ $tour->is_bookable ? 'Tạm ngưng nhận đặt':'Duyệt hiển thị tour' }}</button></form>@endif
             </div></section>
             <section class="card"><div class="card-header"><h3 class="card-title">Nhân sự tour</h3><span class="admin-card-caption">{{ $tour->guide_assignments_count }} người</span></div><div class="card-body">
-                @forelse($tour->guideAssignments as $assignment)<div class="admin-assignee"><span class="admin-assignee-icon"><i class="fas fa-user-tie" aria-hidden="true"></i></span><div><strong>{{ $assignment->guide?->tg_name ?: 'Nhân sự không tồn tại' }}</strong><span class="admin-record-meta">{{ \App\Models\TourGuide::ASSIGNMENT_ROLES[$assignment->tga_role] ?? $assignment->tga_role }}</span></div></div>@empty<p class="text-muted mb-0">Chưa phân công hướng dẫn viên.</p>@endforelse
+                @forelse($tour->guideAssignments as $assignment)
+                    <div class="admin-assignee">
+                        <x-admin.staff-avatar :photo="$assignment->guide?->tg_photo" :name="$assignment->guide?->tg_name ?: 'Nhân sự không tồn tại'" />
+                        <div><strong>{{ $assignment->guide?->tg_name ?: 'Nhân sự không tồn tại' }}</strong><span class="admin-record-meta">{{ \App\Models\TourGuide::ASSIGNMENT_ROLES[$assignment->tga_role] ?? $assignment->tga_role }}</span></div>
+                    </div>
+                @empty
+                    <p class="text-muted mb-0">Chưa phân công hướng dẫn viên.</p>
+                @endforelse
+                @if($canAssignStaff)<a data-admin-drawer data-drawer-title="Phân công nhân sự" href="{{ route('tour.staff.edit', $tour->id) }}" class="btn btn-outline-primary btn-block mt-3"><i class="fas fa-user-plus mr-1" aria-hidden="true"></i> Phân công nhân sự</a>@endif
             </div></section>
             @if($tour->cancellation_policy)<details class="card admin-detail-disclosure"><summary><span>Chính sách hủy / hoàn</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div class="card-body admin-preline">{{ $tour->cancellation_policy }}</div></details>@endif
             @if($canDeleteTour)<details class="card admin-detail-disclosure"><summary><span>Tùy chọn khác</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div class="card-body"><a href="{{ route('tour.delete',$tour->id) }}" class="btn btn-outline-danger btn-sm btn-confirm-delete"><i class="far fa-trash-alt" aria-hidden="true"></i> Xóa tour</a></div></details>@endif

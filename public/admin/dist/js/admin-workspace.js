@@ -6,6 +6,42 @@
     var previousOverflow = '';
 
     function prepareContent(root) {
+        root.querySelectorAll('img[data-admin-avatar]').forEach(function (photo) {
+            if (photo.dataset.avatarReady) return;
+            photo.dataset.avatarReady = 'true';
+            var fallbacks = [photo.dataset.avatarFallback, photo.dataset.avatarDefault];
+            var useFallback = function () {
+                while (fallbacks.length) {
+                    var next = fallbacks.shift();
+                    if (next && new URL(next, location.href).href !== photo.src) {
+                        photo.src = next;
+                        return;
+                    }
+                }
+                photo.removeEventListener('error', useFallback);
+            };
+            photo.addEventListener('error', useFallback);
+            if (photo.complete && !photo.naturalWidth) useFallback();
+        });
+        root.querySelectorAll('[data-admin-filter-toggle]').forEach(function (button) {
+            var panel = document.getElementById(button.getAttribute('aria-controls'));
+            var summary = panel && panel.querySelector(':scope > summary');
+            if (!panel || panel.tagName !== 'DETAILS' || !summary || button.dataset.filterReady) return;
+            button.dataset.filterReady = 'true';
+            var updateFilterToggle = function () {
+                panel.hidden = !panel.open;
+                button.setAttribute('aria-expanded', String(panel.open));
+                button.querySelector('[data-admin-filter-label]').textContent = panel.open ? 'Ẩn bộ lọc' : 'Hiện bộ lọc';
+            };
+            summary.hidden = true;
+            button.hidden = false;
+            button.addEventListener('click', function () {
+                panel.open = !panel.open;
+                updateFilterToggle();
+            });
+            panel.addEventListener('toggle', updateFilterToggle);
+            updateFilterToggle();
+        });
         root.querySelectorAll('table.admin-record-table').forEach(function (table) {
             table.setAttribute('role', 'table');
             var headers = Array.from(table.querySelectorAll(':scope > thead > tr:first-child > th')).map(function (header) {
@@ -132,7 +168,7 @@
             drawer.setAttribute('aria-busy', 'false');
             try {
                 var currentPath = frame.contentWindow.location.pathname;
-                if (currentPath === '/admin/login') status.textContent = 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập để tiếp tục.';
+                if (currentPath === '/admin/login' || currentPath === '/dai-ly/dang-nhap') status.textContent = 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập để tiếp tục.';
             } catch (error) { status.textContent = 'Không tải được nội dung. Bạn có thể chọn “Mở riêng”.'; }
         });
         window.addEventListener('message', function (event) {

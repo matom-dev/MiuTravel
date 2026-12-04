@@ -200,6 +200,31 @@ class TourController extends Controller
         return view('page.tour.book', compact('tour', 'user', 'departures', 'selectedStartDate', 'suggestedCounts'));
     }
 
+    public function checkDiscount(Request $request, int $id)
+    {
+        abort_unless(Auth::guard('users')->check(), 401);
+        $data = $request->validate([
+            'b_start_date' => 'required|date|after:today',
+            'discount_code' => 'required|string|max:40',
+        ]);
+        $tour = Tour::visibleToCustomers()->findOrFail($id);
+        $schedule = $tour->schedules()->availableForBooking()->whereDate('ts_start_date', $data['b_start_date'])->first();
+        if (!$tour->is_bookable || !$schedule || $schedule->remaining_seats < 1
+            || ($tour->agency_id && !$tour->agency?->active)) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'b_start_date' => __('Ngày đã chọn không có đợt khởi hành còn nhận khách.'),
+            ]);
+        }
+        $pricing = app(\App\Services\TourPricingService::class);
+
+        return response()->json([
+            'departure_date' => substr($schedule->ts_start_date, 0, 10),
+            'discount_code' => strtoupper(trim($data['discount_code'])),
+            'discount_percent' => $pricing->discountPercent($schedule, $data['discount_code'], Auth::guard('users')->user()),
+            'prices' => $pricing->prices($tour, $schedule, $data['discount_code'], Auth::guard('users')->user()),
+        ])->header('Cache-Control', 'private, no-store');
+    }
+
     public function postBookTour(BookTourRequest $request, $id)
     {
         if (!Auth::guard('users')->check()) {
@@ -237,6 +262,8 @@ class TourController extends Controller
             }
 
             return redirect()->route('page.home')->with('success', __('Cám ơn bạn đã đặt tour chúng tôi sẽ liên hệ sớm để xác nhận.'));
+        } catch (\Illuminate\Validation\ValidationException $exception) {
+            throw $exception;
         } catch (\DomainException $exception) {
             return redirect()->back()->with('error', __($exception->getMessage()));
         } catch (\Exception $exception) {

@@ -36,7 +36,7 @@ class TourCompetitiveInsightTest extends TestCase
         $this->agent->userRole()->attach(Role::where('name', 'dai-ly-du-lich')->firstOrFail()->id);
         $this->agency = Agency::create(['user_id' => $this->agent->id, 'name' => 'Tom Travel', 'active' => true]);
         $this->destination = Location::create(['l_name' => 'Quảng Bình', 'l_status' => 1]);
-        $this->actingAs($this->agent, 'admins');
+        $this->actingAs($this->agent, 'agencies');
     }
 
     private function tour(array $attributes = [], ?int $agencyId = null): Tour
@@ -85,11 +85,11 @@ class TourCompetitiveInsightTest extends TestCase
 
     public function test_only_active_agencies_can_access_analysis(): void
     {
-        auth('admins')->logout();
-        $this->analyze()->assertRedirect(route('admin.login'));
+        auth('agencies')->logout();
+        $this->analyze()->assertRedirect(route('agency.login'));
         $customer = User::factory()->create(['status' => 1]);
-        $this->actingAs($customer, 'admins')->analyze()->assertForbidden();
-        $this->actingAs($this->agent, 'admins');
+        $this->actingAs($customer, 'agencies')->analyze()->assertForbidden();
+        $this->actingAs($this->agent, 'agencies');
         $this->agency->update(['active' => false]);
         $this->analyze()->assertForbidden();
         Http::assertNothingSent();
@@ -112,8 +112,8 @@ class TourCompetitiveInsightTest extends TestCase
         $this->tour(['t_starting_gate' => 'Hà Nội']);
         $this->tour(['t_title' => 'Tour biển Nhật Lệ', 't_journeys' => 'Nhật Lệ']);
         $response = $this->analyze()->assertOk()->assertJsonCount(2, 'matches')
-            ->assertJsonPath('mode', 'rules')->assertJsonPath('statistics.lowest_price', 900000)
-            ->assertJsonPath('statistics.median_price', 950000)
+            ->assertJsonPath('mode', 'rules')->assertJsonPath('statistics.lowest_price', 1000000)
+            ->assertJsonPath('statistics.median_price', 1100000)
             ->assertHeader('Cache-Control', 'no-store, private');
         $this->assertEqualsCanonicalizing([$platform->id, $foreign->id], array_column($response->json('matches'), 'tour_id'));
         $response->assertDontSee($hidden->t_title)->assertDontSee('INACTIVE SECRET')->assertDontSee('commission_basis_points');
@@ -243,7 +243,7 @@ class TourCompetitiveInsightTest extends TestCase
 
     public function test_research_has_its_own_page_and_tour_forms_stay_focused_on_creation(): void
     {
-        $this->get(route('agency.research.index'))->assertOk()->assertSee('Phân tích tour tương tự')
+        $this->get(route('agency.research.index'))->assertOk()->assertSee('Phân tích tour')
             ->assertSee('id="tour-competitive-insights"', false)->assertSee('tour-insights.js')
             ->assertSee(route('agency.research.prepare'), false)->assertDontSee('id="tour-wizard-form"', false);
         $this->get(route('agency.tour.form.create'))->assertOk()->assertSee('id="tour-wizard-form"', false)
@@ -256,10 +256,10 @@ class TourCompetitiveInsightTest extends TestCase
 
     public function test_research_routes_enforce_agency_access(): void
     {
-        auth('admins')->logout();
-        $this->get(route('agency.research.index'))->assertRedirect(route('admin.login'));
-        $this->postJson(route('agency.research.prepare'), ['t_title' => 'Private idea'])->assertRedirect(route('admin.login'));
-        $this->actingAs(User::factory()->create(['status' => 1]), 'admins');
+        auth('agencies')->logout();
+        $this->get(route('agency.research.index'))->assertRedirect(route('agency.login'));
+        $this->postJson(route('agency.research.prepare'), ['t_title' => 'Private idea'])->assertRedirect(route('agency.login'));
+        $this->actingAs(User::factory()->create(['status' => 1]), 'agencies');
         $this->get(route('agency.research.index'))->assertForbidden();
         $this->postJson(route('agency.research.prepare'), ['t_title' => 'Private idea'])->assertForbidden();
     }
@@ -294,8 +294,8 @@ class TourCompetitiveInsightTest extends TestCase
         $other = User::factory()->create(['status' => 1]);
         $other->userRole()->attach(Role::where('name', 'dai-ly-du-lich')->firstOrFail()->id);
         Agency::create(['user_id' => $other->id, 'name' => 'Other agency', 'active' => true]);
-        $this->actingAs($other, 'admins')->get($response->json('redirect_url'))->assertOk()->assertDontSee('Private research idea');
-        $this->actingAs($this->agent, 'admins');
+        $this->actingAs($other, 'agencies')->get($response->json('redirect_url'))->assertOk()->assertDontSee('Private research idea');
+        $this->actingAs($this->agent, 'agencies');
         $this->postJson(route('agency.research.prepare'), ['t_title' => 'Another private idea'])->assertOk();
         $this->get(route('agency.tour.form.create', ['research_draft' => str_repeat('x', 40)]))->assertOk()->assertDontSee('Another private idea');
     }
@@ -364,7 +364,7 @@ class TourCompetitiveInsightTest extends TestCase
         $this->analyze(['departure_date' => '2026-12-18'])->assertOk()->assertJsonCount(1, 'matches')
             ->assertJsonPath('matches.0.tour_id', $valid->id)->assertJsonPath('matches.0.effective_price', 1100000)
             ->assertJsonPath('matches.0.price_basis', 'Giá đợt khởi hành 2026-12-18');
-        $this->analyze()->assertOk()->assertJsonPath('matches.0.effective_price', 1600000);
+        $this->analyze()->assertOk()->assertJsonPath('matches.0.effective_price', 2000000);
     }
 
     public function test_discount_is_bounded_by_cost_minimum_margin_and_current_platform_fee(): void

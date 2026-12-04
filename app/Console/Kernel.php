@@ -26,6 +26,7 @@ class Kernel extends ConsoleKernel
     {
         $schedule->command('bookings:complete-ended-tours')->everyMinute()->withoutOverlapping();
         $schedule->command('bookings:expire-holds')->everyMinute()->withoutOverlapping();
+        $schedule->command('loyalty:issue-rewards')->everyFiveMinutes()->withoutOverlapping();
     }
 
     /**

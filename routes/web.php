@@ -39,9 +39,12 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin'], function() {
 
     Route::group(['namespace' => 'Auth'], function() {
         Route::get('/login', 'LoginController@login')->name('admin.login');
-        Route::post('/login', 'LoginController@postLogin')->middleware('throttle:5,1');
+        Route::post('/login', 'LoginController@postLogin')->middleware('throttle:5,1,admin-login:');
         Route::post('/logout', 'LoginController@logout')->name('admin.logout')->middleware('throttle:20,1');
-        Route::get('/forgot/password', 'ForgotPasswordController@forgotPassword')->name('admin.forgot.password');
+        Route::get('/forgot/password', [\App\Http\Controllers\Page\Auth\ForgotPasswordController::class, 'showLinkRequestForm'])->name('admin.forgot.password');
+        Route::post('/forgot/password', [\App\Http\Controllers\Page\Auth\ForgotPasswordController::class, 'sendResetLinkEmail'])->name('admin.password.email')->middleware('throttle:3,1,admin-recovery:');
+        Route::get('/reset-password/{token}', [\App\Http\Controllers\Page\Auth\ResetPasswordController::class, 'showResetForm'])->name('admin.password.reset');
+        Route::post('/reset-password', [\App\Http\Controllers\Page\Auth\ResetPasswordController::class, 'reset'])->name('admin.password.update')->middleware('throttle:5,1,admin-reset:');
     });
 
     Route::group(['middleware' =>['auth:admins']], function() {
@@ -137,6 +140,8 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin'], function() {
         });
 
         Route::group(['prefix' => 'tour'], function(){
+            Route::get('/{id}/staff', 'TourController@editStaff')->name('tour.staff.edit')->middleware('permission:quan-ly-nhan-su-tour|full-quyen-quan-ly');
+            Route::post('/{id}/staff', 'TourController@updateStaff')->name('tour.staff.update')->middleware('permission:quan-ly-nhan-su-tour|full-quyen-quan-ly');
             Route::post('/{id}/schedules/{scheduleId?}', 'TourController@schedule')->name('admin.tour.schedule.save')->middleware('permission:quan-ly-tour|full-quyen-quan-ly');
             Route::get('/','TourController@index')->name('tour.index')->middleware('permission:quan-ly-tour|full-quyen-quan-ly');
             Route::get('/calendar','TourController@calendar')->name('tour.calendar')->middleware('permission:quan-ly-tour|full-quyen-quan-ly');
@@ -210,20 +215,21 @@ Route::group(['namespace' => 'Page'], function() {
 
     Route::group(['namespace' => 'Auth'], function() {
         Route::get('/dang-nhap.html', 'LoginController@login')->name('page.user.account');
-        Route::post('/account/login', 'LoginController@postLogin')->name('account.login')->middleware('throttle:5,1');
+        Route::post('/account/login', 'LoginController@postLogin')->name('account.login')->middleware('throttle:5,1,customer-login:');
         Route::get('/dang-ky-tai-khoan.html', 'RegisterController@register')->name('user.register');
         Route::post('/account/register', 'RegisterController@postRegister')->name('post.account.register')->middleware('throttle:3,1');
         Route::post('/dang-xuat.html', 'LoginController@logout')->name('page.user.logout')->middleware('throttle:20,1');
         Route::get('/quen-mat-khau.html', 'ForgotPasswordController@showLinkRequestForm')->name('page.user.forgot.password');
-        Route::post('/quen-mat-khau.html', 'ForgotPasswordController@sendResetLinkEmail')->name('page.user.password.email')->middleware('throttle:3,1');
+        Route::post('/quen-mat-khau.html', 'ForgotPasswordController@sendResetLinkEmail')->name('page.user.password.email')->middleware('throttle:3,1,customer-recovery:');
         Route::get('/dat-lai-mat-khau/{token}.html', 'ResetPasswordController@showResetForm')->name('password.reset');
-        Route::post('/dat-lai-mat-khau.html', 'ResetPasswordController@reset')->name('page.user.password.update')->middleware('throttle:5,1');
+        Route::post('/dat-lai-mat-khau.html', 'ResetPasswordController@reset')->name('page.user.password.update')->middleware('throttle:5,1,customer-reset:');
         Route::post('/thong-bao/da-doc/{id?}', 'NotificationController@markAsRead')->name('page.notifications.read');
     });
 
     Route::group(['middleware' =>['users']], function() {
         Route::get('thong-tin-tai-khoan.html', 'AccountController@infoAccount')->name('info.account');
         Route::get('danh-sach-tour.html', 'AccountController@myTour')->name('my.tour');
+        Route::get('ma-giam-gia.html', 'CustomerRewardController@index')->name('my.discounts');
         Route::get('danh-sach-tour/{id}.html', 'AccountController@myTourDetail')->name('my.tour.show');
         Route::get('danh-sach-tour/{id}/xac-nhan.pdf', 'AccountController@downloadBookingConfirmation')->name('my.tour.confirmation');
         Route::post('/update/info/account', 'AccountController@updateInfoAccount')->name('update.info.account');
@@ -247,6 +253,7 @@ Route::group(['namespace' => 'Page'], function() {
     Route::get('/dai-ly/{id}.html', 'AgencyController@show')->name('agency.public');
     Route::get('book-tour/{id}/{slug}.html', 'TourController@bookTour')->name('book.tour');
     Route::post('book/tour/{id}', 'TourController@postBookTour')->name('post.book.tour')->middleware('throttle:5,1');
+    Route::post('book/tour/{id}/discount', 'TourController@checkDiscount')->name('book.tour.discount')->middleware('throttle:30,1');
     Route::get('/tour/{id}/{slug}/hoat-dong.html', 'TourController@activities')->name('tour.activities');
     Route::get('/tour/{id}/{slug}.html', 'TourController@detail')->name('tour.detail');
     Route::get('/khach-san.html', 'HotelController@index')->name('hotel');
@@ -267,5 +274,6 @@ Route::middleware('users')->group(function () {
 });
 Route::get('/vnpay/return', [App\Http\Controllers\Page\VnpayController::class, 'result'])->name('vnpay.return');
 
-Route::redirect('/agency', '/admin/agency');
+Route::redirect('/agency', '/dai-ly');
 require __DIR__.'/agency.php';
+require __DIR__.'/messages.php';

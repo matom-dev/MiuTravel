@@ -172,7 +172,7 @@ class ChatbotExperienceTest extends TestCase
         $presenter = app(ChatbotResponsePresenter::class);
         $this->assertSame('Từ 1.500.000đ / người lớn', $presenter->presentMany(collect([$message]))[0]['cards'][0]['price_label']);
         $open->forceFill(['adult_price' => null])->save();
-        $this->assertSame('Từ 1.800.000đ / người lớn', $presenter->presentMany(collect([$message]))[0]['cards'][0]['price_label']);
+        $this->assertSame('Từ 2.000.000đ / người lớn', $presenter->presentMany(collect([$message]))[0]['cards'][0]['price_label']);
         $tour->update(['t_status' => Tour::STATUS_PAUSED]);
         $this->assertSame('Tạm ngưng nhận đặt', $presenter->presentMany(collect([$message]))[0]['cards'][0]['price_label']);
         $tour->update(['t_status' => Tour::STATUS_BOOKABLE]);
@@ -180,7 +180,7 @@ class ChatbotExperienceTest extends TestCase
         $legacy->forceFill(['b_tour_schedule_id' => null, 'b_start_date' => $open->ts_start_date])->save();
         $this->assertSame('Chưa có lịch mở bán', $presenter->presentMany(collect([$message]))[0]['cards'][0]['price_label']);
         $legacy->update(['b_status' => BookTour::STATUS_CANCELLED]);
-        $this->assertSame('Từ 1.800.000đ / người lớn', $presenter->presentMany(collect([$message]))[0]['cards'][0]['price_label']);
+        $this->assertSame('Từ 2.000.000đ / người lớn', $presenter->presentMany(collect([$message]))[0]['cards'][0]['price_label']);
         BookTour::first()->update(['b_status' => BookTour::STATUS_CANCELLED]);
         $this->assertSame('Từ 100.000đ / người lớn', $presenter->presentMany(collect([$message]))[0]['cards'][0]['price_label']);
     }

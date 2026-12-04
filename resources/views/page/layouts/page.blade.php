@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="{{ asset('page/css/language-selector.css') }}?v={{ filemtime(public_path('page/css/language-selector.css')) }}">
 <link rel="stylesheet" href="{{ asset('shared/typography.css') }}?v={{ filemtime(public_path('shared/typography.css')) }}">
 <link rel="stylesheet" href="{{ asset('page/css/booking-experience.css') }}?v={{ filemtime(public_path('page/css/booking-experience.css')) }}">
+    <link rel="stylesheet" href="{{ asset('shared/direct-messaging.css') }}?v={{ filemtime(public_path('shared/direct-messaging.css')) }}">
 </head>
 <body>
     @include('page.common.navbar')
@@ -26,6 +27,7 @@
     @yield('content')
     @include('page.common.footer')
 
+    @unless(request()->routeIs('page.messages.*'))
     <div class="floating-contact" aria-label="{{ __('Liên hệ nhanh') }}">
         <a class="floating-contact__btn floating-contact__btn--mail"
            href="mailto:letoantrung73@gmail.com"
@@ -56,12 +58,15 @@
             <span class="floating-contact__messenger-mark" aria-hidden="true">~</span>
         </a>
     </div>
-
+    @endunless
 
     @include('page.common.script')
     <script src="{{ asset('page/js/language-selector.js') }}?v={{ filemtime(public_path('page/js/language-selector.js')) }}" defer></script>
 
-     @include('page.partials.chat_ai')
-    @yield('script')
+    @unless(request()->routeIs('page.messages.*'))
+        @include('page.partials.chat_ai')
+    @endunless
+        <script src="{{ asset('shared/direct-messages.js') }}?v={{ filemtime(public_path('shared/direct-messages.js')) }}" defer></script>
+@yield('script')
 </body>
 </html>

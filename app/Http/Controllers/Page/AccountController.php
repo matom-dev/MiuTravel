@@ -131,7 +131,7 @@ class AccountController extends Controller
     public function myTourDetail(Request $request, $id)
     {
         $user = Auth::guard('users')->user();
-        $book = BookTour::with(['tour', 'vnpayPayments'])
+        $book = BookTour::with(['tour', 'agency', 'vnpayPayments'])
             ->where('b_user_id', $user->id)->findOrFail($id);
         $filters = $this->bookingFilters($request);
         $backUrl = route('my.tour', array_filter($filters, fn ($value) => $value !== null && $value !== ''));

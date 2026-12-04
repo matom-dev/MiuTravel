@@ -276,6 +276,8 @@ class HomeController extends Controller
       ->limit(5)
       ->get();
   $viewData = [
+      'dashboardMonth' => $month,
+      'dashboardYear' => $year,
       'user' => $user,
       'article' => $article,
       'bookTour' => $bookTour,

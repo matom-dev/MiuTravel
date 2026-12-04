@@ -482,6 +482,18 @@ class Tour extends Model
         ];
     }
 
+    public function updateStaff(\Illuminate\Http\Request $request): self
+    {
+        return \Illuminate\Support\Facades\DB::transaction(function () use ($request) {
+            $tour = static::whereKey($this->id)->lockForUpdate()->firstOrFail();
+            $tour->syncGuideAssignments($tour, $request);
+            $tour->t_guides = $tour->buildGuideSnapshotsFromStaff($request);
+            $tour->save();
+
+            return $tour->refresh();
+        }, 3);
+    }
+
     protected function syncGuideAssignments($tour, $request)
     {
         if (!$request->has('tour_leader_id') && !$request->has('tour_guide_ids')) {
@@ -489,14 +501,14 @@ class Tour extends Model
         }
 
         $ids = array_filter(array_merge([$request->tour_leader_id], (array) $request->tour_guide_ids));
-        TourGuide::whereIn('id', $ids)->orderBy('id')->lockForUpdate()->get();
-        $tour->guideAssignments()->delete();
+        $staff = TourGuide::whereIn('id', $ids)->orderBy('id')->lockForUpdate()->get()->keyBy('id');
+        $assignments = [];
 
         if ($request->tour_leader_id) {
-            $tour->guideAssignments()->create([
+            $assignments[] = [
                 'tga_guide_id' => $request->tour_leader_id,
                 'tga_role' => 'leader',
-            ]);
+            ];
         }
 
         foreach (array_values(array_unique(array_filter((array) $request->tour_guide_ids))) as $guideId) {
@@ -504,11 +516,25 @@ class Tour extends Model
                 continue;
             }
 
-            $tour->guideAssignments()->create([
+            $assignments[] = [
                 'tga_guide_id' => $guideId,
                 'tga_role' => 'guide',
-            ]);
+            ];
         }
+
+        foreach ($assignments as $assignment) {
+            $guide = $staff->get($assignment['tga_guide_id']);
+            $role = $assignment['tga_role'];
+            if (!$guide || (int) $guide->tg_status !== 1 || !in_array($guide->tg_role, [$role, 'both'], true)) {
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    $role === 'leader' ? 'tour_leader_id' : 'tour_guide_ids' =>
+                        'Nhân sự phải đang hoạt động và phù hợp vai trò được phân công.',
+                ]);
+            }
+        }
+
+        $tour->guideAssignments()->delete();
+        $tour->guideAssignments()->createMany($assignments);
         foreach ($tour->schedules()->whereDoesntHave('guideAssignments')->orderBy('id')->get() as $schedule) {
             app(\App\Services\GuideSchedulingService::class)->assertAvailable($tour, $schedule);
         }

@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Jobs\CreateAppNotification;
 use App\Models\Agency;
+use App\Models\AgencyLoyaltyReward;
 use App\Models\AgencyTransaction;
 use App\Models\BookingStatusHistory;
 use App\Models\BookTour;
@@ -43,7 +44,7 @@ class BookingService
                 ->whereDate('b_start_date', $startDate)->exists()) {
                 throw new \DomainException('Đợt khởi hành đang đối soát đơn cũ. Vui lòng liên hệ tư vấn.');
             }
-            $quote = app(TourPricingService::class)->quote($tour, $schedule, $data);
+            $quote = app(TourPricingService::class)->quote($tour, $schedule, $data, $user, true);
             $data = array_merge($data, $quote['counts']);
             if ($quote['guests'] > $schedule->remaining_seats) {
                 throw new \DomainException('Đợt khởi hành không đủ chỗ.');
@@ -64,12 +65,20 @@ class BookingService
             ], $quote['prices']));
 
             $book->policy_snapshot = $tour->cancellation_policy;
+            $book->discount_code = $quote['discount_code'];
+            $book->discount_percent = $quote['discount_percent'];
+            $book->discount_amount = $quote['discount_amount'];
             $book->payment_method = ($data['payment_method'] ?? 'later') === 'vnpay' ? 'vnpay' : 'later';
             $book->hold_expires_at = now()->addMinutes(config($book->payment_method === 'vnpay'
                 ? 'booking.online_hold_minutes' : 'booking.offline_hold_minutes'));
             $book->commission_basis_points = $agency ? \App\Models\PlatformFeeSetting::currentBasisPoints() : 0;
             $book->b_code = BookTour::makeCode((int) $book->id, $book->created_at);
             $book->save();
+
+            if ($quote['loyalty_reward_id']) {
+                AgencyLoyaltyReward::whereKey($quote['loyalty_reward_id'])
+                    ->update(['used_booking_id' => $book->id, 'used_at' => now()]);
+            }
 
             $this->recordStatusHistory($book, null, BookTour::STATUS_PENDING, $user, 'users', 'Khách tạo booking');
 
@@ -91,6 +100,18 @@ class BookingService
                     'total_price' => $book->total_price,
                 ],
             ]);
+
+            if ($agency?->active && $agency->user_id) {
+                CreateAppNotification::dispatch([
+                    'receiver_guard' => 'agencies',
+                    'receiver_id' => $agency->user_id,
+                    'type' => 'booking_created',
+                    'title' => 'Có đơn đặt tour mới',
+                    'message' => 'Khách '.$user->name.' vừa đặt tour "'.$tour->t_title.'" khởi hành ngày '.$book->b_start_date->format('d/m/Y').'.',
+                    'url' => route('agency.bookings.show', $book->id, false),
+                    'data' => ['book_tour_id' => $book->id, 'tour_id' => $tour->id],
+                ]);
+            }
 
             return compact('book', 'tour', 'user');
         });

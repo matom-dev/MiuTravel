@@ -30,6 +30,7 @@ class BookTourRequest extends FormRequest
             'b_phone' => 'required|string|max:20',
             'b_address' => 'required|string|max:255',
             'b_start_date' => 'required|date|after:today',
+            'discount_code' => 'nullable|string|max:40',
             'b_note' => 'nullable|string|max:1000',
             'b_number_adults' => 'required|integer|min:0',
             'b_number_children' => 'required|integer|min:0',

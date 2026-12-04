@@ -1088,6 +1088,7 @@
                 {{-- Auth --}}
                 @if (Auth::guard('users')->check())
                     @php $user = Auth::guard('users')->user(); @endphp
+                    <li class="nav-item nav-auth-item">@include('messaging.nav-link')</li>
                     <li class="nav-item dropdown nav-notify nav-auth-item">
                         <a href="#" class="nav-notify-toggle" data-toggle="dropdown" title="{{ __('Thông báo') }}">
                             <i class="fa fa-bell-o"></i>

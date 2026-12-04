@@ -40,18 +40,24 @@
         <div class="card-header"><h2 class="card-title">{{ number_format($tours->total()) }} tour <span class="admin-card-caption">trong danh sách</span></h2><span class="admin-card-caption">Xem chi tiết để quản lý nội dung và vận hành</span></div>
         <div class="table-responsive admin-table-wrap">
             <table class="table admin-record-table admin-tour-table">
-                <thead><tr><th scope="col">Chương trình tour</th><th scope="col">Thời lượng / Giá</th><th scope="col">Vận hành</th><th scope="col">Trạng thái</th><th scope="col" class="text-right">Thao tác</th></tr></thead>
+                <thead><tr><th scope="col" class="text-center">STT</th><th scope="col">Chương trình tour</th><th scope="col">Thời lượng / Giá</th><th scope="col">Vận hành</th><th scope="col">Trạng thái</th><th scope="col" class="text-right">Thao tác</th></tr></thead>
                 <tbody>
                 @forelse($tours as $tour)
                     <tr>
+                        <td class="text-center">{{ $tours->firstItem() + $loop->index }}</td>
                         <td><div class="admin-record-identity"><div class="admin-record-avatar"><img loading="lazy" src="{{ $tour->t_image ? asset(pare_url_file($tour->t_image)) : asset('admin/dist/img/no-image.png') }}" alt=""></div><div><a data-admin-drawer data-drawer-title="Chi tiết tour" class="admin-record-title" title="{{ $tour->t_title }}" href="{{ route('tour.preview', ['id'=>$tour->id]+request()->query()) }}">{{ $tour->t_title }}</a><span class="admin-record-meta">{{ $tour->agency_id ? ($tour->agency?->name ?: 'Đại lý #'.$tour->agency_id) : 'Nền tảng Miu Travel' }} · #{{ $tour->id }}</span></div></div></td>
                         <td><strong class="admin-record-price">{{ number_format($tour->t_price_adults,0,',','.') }} ₫</strong><span class="admin-record-meta">{{ $tour->duration_text }} · Giá người lớn</span></td>
                         <td><strong>{{ number_format($tour->active_schedules_count) }} đợt khởi hành</strong><span class="admin-record-meta">{{ number_format($tour->confirmed_guests_count + $tour->pending_guests_count) }} khách đã đặt</span></td>
                         <td><span class="badge {{ $tour->status_badge_class }}">{{ $tour->status_label }}</span></td>
-                        <td><div class="admin-record-actions"><a data-admin-drawer data-drawer-title="Chi tiết tour" class="btn btn-sm btn-outline-primary" href="{{ route('tour.preview', ['id'=>$tour->id]+request()->query()) }}">Xem chi tiết <i class="fas fa-arrow-right" aria-hidden="true"></i></a>@if($canCreateTour && $tour->agency_id === null)<a data-admin-drawer data-drawer-title="Chỉnh sửa thông tin" href="{{ route('tour.update', $tour->id) }}" class="btn btn-sm btn-light admin-icon-action" aria-label="Chỉnh sửa tour {{ $tour->t_title }}" title="Chỉnh sửa"><i class="fas fa-pen" aria-hidden="true"></i></a>@endif</div></td>
+                        <td><div class="admin-record-actions">
+                            <a data-admin-drawer data-drawer-title="Chi tiết tour" class="btn btn-sm btn-outline-primary" href="{{ route('tour.preview', ['id'=>$tour->id]+request()->query()) }}">Xem chi tiết <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                            @if($canCreateTour && $tour->agency_id === null)
+                                <a data-admin-drawer data-drawer-title="Chỉnh sửa thông tin" href="{{ route('tour.update', $tour->id) }}" class="btn btn-sm btn-light admin-icon-action" aria-label="Chỉnh sửa tour {{ $tour->t_title }}" title="Chỉnh sửa"><i class="fas fa-pen" aria-hidden="true"></i></a>
+                            @endif
+                        </div></td>
                     </tr>
                 @empty
-                    <tr><td colspan="5"><div class="admin-empty-state"><i class="fas fa-route" aria-hidden="true"></i><strong>Chưa có tour nào được tìm thấy.</strong><p>Thử đổi từ khóa hoặc xóa bớt điều kiện lọc.</p><a href="{{ route('tour.index') }}" class="btn btn-outline-primary btn-sm">Xóa bộ lọc</a></div></td></tr>
+                    <tr><td colspan="6"><div class="admin-empty-state"><i class="fas fa-route" aria-hidden="true"></i><strong>Chưa có tour nào được tìm thấy.</strong><p>Thử đổi từ khóa hoặc xóa bớt điều kiện lọc.</p><a href="{{ route('tour.index') }}" class="btn btn-outline-primary btn-sm">Xóa bộ lọc</a></div></td></tr>
                 @endforelse
                 </tbody>
             </table>

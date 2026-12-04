@@ -9,7 +9,7 @@
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="{{ route('admin.home') }}"><i class="fas fa-home"></i> Trang chủ</a></li>
+                    <li class="breadcrumb-item"><a href="{{ route($isAgencyPortal ? 'agency.dashboard' : 'admin.home') }}"><i class="fas fa-home"></i> Trang chủ</a></li>
                     <li class="breadcrumb-item active">Đổi mật khẩu</li>
                 </ol>
             </div>
@@ -27,7 +27,7 @@
                             <i class="fas fa-key text-primary mr-1"></i> Cập nhật mật khẩu đăng nhập
                         </h3>
                     </div>
-                    <form method="POST" action="{{ route('admin.update.password') }}">
+                    <form method="POST" action="{{ route(\App\Support\PortalContext::route('update.password')) }}">
                         @csrf
                         <div class="card-body">
                             <div class="form-group">

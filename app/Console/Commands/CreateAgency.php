@@ -37,7 +37,7 @@ class CreateAgency extends Command
             Agency::create(['user_id' => $user->id, 'name' => $this->argument('name'), 'email' => $user->email, 'commission_basis_points' => (int) round($rate * 100)]);
             $user->userRole()->syncWithoutDetaching([$role->id]);
         });
-        $this->info('Đã cấp quyền đại lý. Đăng nhập tại /admin/login và mở /admin/agency.');
+        $this->info('Đã cấp quyền đại lý. Đăng nhập tại /dai-ly/dang-nhap và mở /dai-ly.');
 
         return self::SUCCESS;
     }

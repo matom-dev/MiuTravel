@@ -26,6 +26,7 @@ class DatabaseBootstrapTest extends TestCase
             'tour_guides', 'tour_guide_assignments', 'car_rentals', 'group_permission',
             'roles', 'permissions', 'role_user', 'permission_role',
             'booking_status_histories', 'admin_audit_logs', 'chat_messages',
+            'direct_conversations', 'direct_messages', 'direct_conversation_reads',
         ] as $table) {
             $this->assertTrue(Schema::hasTable($table), "Missing table: {$table}");
         }
@@ -33,6 +34,8 @@ class DatabaseBootstrapTest extends TestCase
         $this->assertTrue(Schema::hasColumns('book_tours', ['b_code', 'b_tour_schedule_id', 'b_end_date', 'b_internal_note', 'b_assigned_staff_id']));
         $this->assertTrue(Schema::hasColumns('tours', ['t_activities', 't_guides', 't_duration_days', 't_duration_nights', 't_type']));
         $this->assertTrue(Schema::hasColumns('comments', ['cm_images', 'cm_rating']));
+        $this->assertTrue(Schema::hasColumns('tour_schedules', ['discount_code', 'discount_percent']));
+        $this->assertTrue(Schema::hasColumns('book_tours', ['discount_code', 'discount_percent', 'discount_amount']));
 
         $id = DB::table('contacts')->insertGetId(['name' => 'Preserve legacy contact']);
         $migration = require database_path('migrations/2026_07_22_000001_ensure_legacy_core_tables.php');

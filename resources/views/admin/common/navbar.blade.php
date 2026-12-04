@@ -20,6 +20,7 @@
 
     <!-- Right navbar links -->
     <ul class="navbar-nav ml-auto align-items-center">
+        <li class="nav-item">@include('messaging.nav-link')</li>
 
         <li class="nav-item dropdown">
             <a class="nav-link admin-notify-toggle" data-toggle="dropdown" href="#" title="Thông báo">
@@ -32,7 +33,7 @@
                 <div class="dropdown-header d-flex align-items-center justify-content-between">
                     <strong>Thông báo</strong>
                     @if(($adminUnreadNotifications ?? 0) > 0)
-                        <form method="POST" action="{{ route('admin.notifications.read') }}" style="margin:0;">
+                        <form method="POST" action="{{ route(\App\Support\PortalContext::route('notifications.read')) }}" style="margin:0;">
                             @csrf
                             <input type="hidden" name="redirect_to" value="{{ url()->current() }}">
                             <button type="submit" class="btn btn-link btn-sm p-0">Đã đọc tất cả</button>
@@ -42,7 +43,7 @@
                 <div class="dropdown-divider"></div>
 
                 @forelse(($adminNotifications ?? collect()) as $notification)
-                    <form method="POST" action="{{ route('admin.notifications.read', $notification->id) }}" style="margin:0;">
+                    <form method="POST" action="{{ route(\App\Support\PortalContext::route('notifications.read'), $notification->id) }}" style="margin:0;">
                         @csrf
                         <input type="hidden" name="redirect_to" value="{{ $notification->url ?: url()->current() }}">
                         <button type="submit" class="dropdown-item admin-notify-item {{ $notification->read_at ? '' : 'is-unread' }}">
@@ -66,15 +67,15 @@
 
         <!-- User Menu -->
         <li class="nav-item dropdown user-menu">
-            @php $adminUser = Auth::guard('admins')->user(); @endphp
+            @php $adminUser = $portalUser; @endphp
             @php $adminAvatar = $adminUser && $adminUser->avatar ? asset(pare_url_file($adminUser->avatar)) : asset('/admin/dist/img/avatar5.png'); @endphp
             <a href="#" class="nav-link dropdown-toggle d-flex align-items-center" data-toggle="dropdown"
                 style="gap: 10px; padding: 0 12px !important; height: 64px;">
                 <img src="{{ $adminAvatar }}" class="user-image img-circle" alt="Avatar"
                     style="width: 34px; height: 34px; object-fit: cover; border: 2px solid #e8eafe;">
                 <div class="d-none d-md-block text-left" style="line-height: 1.2;">
-                    <div style="font-size: 13px; font-weight: 700; color: #1a1f36;">{!! $adminUser->name !!}</div>
-                    <div style="font-size: 11px; color: #6b7280;">Quản trị viên</div>
+                    <div style="font-size: 13px; font-weight: 700; color: #1a1f36;">{{ $adminUser?->name ?? 'Tài khoản' }}</div>
+                    <div style="font-size: 11px; color: #6b7280;">{{ $isAgencyPortal ? 'Đại lý' : 'Quản trị viên' }}</div>
                 </div>
                 <i class="fas fa-chevron-down d-none d-md-block"
                     style="font-size: 10px; color: #9ca3af; margin-left: 2px;"></i>
@@ -87,19 +88,19 @@
                     <img src="{{ $adminAvatar }}" class="img-circle" alt="Avatar"
                         style="width: 60px; height: 60px; object-fit: cover; border: 2px solid rgba(255,255,255,.5);">
                     <p style="color: #fff; margin-top: 10px; margin-bottom: 0; font-size: 15px; font-weight: 700;">
-                        {!! isset($adminUser->name) ? $adminUser->name : '' !!}
+                        {{ $adminUser?->name ?? '' }}
                         <small
                             style="display: block; font-size: 12px; font-weight: 400; opacity: .75; margin-top: 2px;">
-                            {!! isset($adminUser->email) ? $adminUser->email : '' !!}
+                            {{ $adminUser?->email ?? '' }}
                         </small>
                     </p>
                 </li>
                 <!-- Menu Footer -->
                 <li class="user-footer" style="padding: 12px 16px; background: #f9fafb; border-top: 1px solid #f3f4f6;">
-                    <a href="{{ route('admin.change.password') }}" class="btn btn-outline-primary btn-sm btn-block mb-2">
+                    <a href="{{ route(\App\Support\PortalContext::route('change.password')) }}" class="btn btn-outline-primary btn-sm btn-block mb-2">
                         <i class="fas fa-key mr-1"></i> Đổi mật khẩu
                     </a>
-                    <form method="POST" action="{{ route('admin.logout') }}" onsubmit="return confirm('Bạn có chắc muốn đăng xuất?')" style="margin:0;">
+                    <form method="POST" action="{{ route(\App\Support\PortalContext::route('logout')) }}" onsubmit="return confirm('Bạn có chắc muốn đăng xuất?')" style="margin:0;">
                         @csrf
                         <button type="submit" class="btn btn-danger btn-sm btn-block">
                             <i class="fas fa-sign-out-alt mr-1"></i> Đăng xuất

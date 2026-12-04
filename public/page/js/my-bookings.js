@@ -2,6 +2,13 @@
     'use strict';
 
     const t = (key) => typeof window.miuT === 'function' ? window.miuT(key) : key;
+    function prepareOrganizerLogos(root = document) {
+        root.querySelectorAll('[data-booking-organizer-logo]').forEach(image => {
+            image.addEventListener('error', () => { image.hidden = true; }, {once: true});
+            if (image.complete && !image.naturalWidth) image.hidden = true;
+        });
+    }
+    prepareOrganizerLogos();
     const menu = document.querySelector('.cb-account-menu');
     const mobile = window.matchMedia('(max-width: 1000px)');
     if (menu) {
@@ -110,6 +117,7 @@
                 const detail = await fetchDetail(link.href, controller.signal);
                 if (dialog.open && currentRequest === controller) {
                     content.replaceChildren(detail);
+                    prepareOrganizerLogos(content);
                     content.scrollTop = 0;
                 }
             } catch (error) {
@@ -167,6 +175,7 @@
             try {
                 const replacement = await fetchDetail(detail.dataset.bookingUrl);
                 detail.replaceWith(replacement);
+                prepareOrganizerLogos(replacement);
                 const notice = replacement.querySelector('.cb-detail-message');
                 notice.textContent = result.message;
                 notice.hidden = false;

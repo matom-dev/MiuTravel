@@ -20,6 +20,7 @@ class AppServiceProvider extends ServiceProvider
     public function register()
     {
         $this->app->scoped(\App\Services\PublicContentTranslator::class);
+        $this->app->singleton(\App\Http\Middleware\SelectPortalSession::class);
     }
 
     /**
@@ -32,8 +33,17 @@ class AppServiceProvider extends ServiceProvider
         //
         Paginator::useBootstrap();
 
+        View::composer('admin.*', function ($view) {
+            $portalGuard = \App\Support\PortalContext::guard();
+            $view->with([
+                'portalGuard' => $portalGuard,
+                'portalUser' => Auth::guard($portalGuard)->user(),
+                'isAgencyPortal' => $portalGuard === 'agencies',
+            ]);
+        });
+
         View::composer('page.*', function ($view) {
-            if (!request()->is('admin', 'admin/*', 'agency', 'agency/*')) {
+            if (\App\Support\PortalContext::guard() === 'users' && !request()->routeIs('page.messages.*')) {
                 app(\App\Services\PublicContentTranslator::class)->warm($view->getData());
             }
         });
@@ -53,12 +63,16 @@ class AppServiceProvider extends ServiceProvider
             }
 
             if (Schema::hasTable('app_notifications')) {
-                if (Auth::guard('admins')->check()) {
-                    $adminNotifications = AppNotification::forAdmin()
+                $portalGuard = \App\Support\PortalContext::guard();
+                if (in_array($portalGuard, ['admins', 'agencies'], true) && Auth::guard($portalGuard)->check()) {
+                    $notifications = $portalGuard === 'agencies'
+                        ? AppNotification::forAgency(Auth::guard('agencies')->id())
+                        : AppNotification::forAdmin();
+                    $adminUnreadNotifications = (clone $notifications)->unread()->count();
+                    $adminNotifications = $notifications
                         ->orderByDesc('id')
                         ->limit(6)
                         ->get();
-                    $adminUnreadNotifications = AppNotification::forAdmin()->unread()->count();
                 }
 
                 if (Auth::guard('users')->check()) {
@@ -69,6 +83,17 @@ class AppServiceProvider extends ServiceProvider
                     $userUnreadNotifications = AppNotification::forUser(Auth::guard('users')->id())->unread()->count();
                 }
             }
+
+            $directInboxRoute = $directUnreadUrl = null;
+            $directUnreadCount = 0;
+            $guard = \App\Support\PortalContext::guard();
+            $actor = Auth::guard($guard)->user();
+            if (Schema::hasTable('direct_conversations') && \App\Services\DirectMessagingService::canUse($actor, $guard)) {
+                $directInboxRoute = route(\App\Services\DirectMessagingService::routeName('index', $guard));
+                $directUnreadUrl = route(\App\Services\DirectMessagingService::routeName('unread', $guard));
+                $directUnreadCount = app(\App\Services\DirectMessagingService::class)->unreadCount($actor, $guard);
+            }
+            $view->with(compact('directInboxRoute', 'directUnreadUrl', 'directUnreadCount'));
 
             $view->with(compact(
                 'adminNotifications',

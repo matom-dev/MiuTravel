@@ -10,13 +10,14 @@
         <div><small>Tổng tiền</small><strong>{{ number_format($book->total_price,0,',','.') }} ₫</strong></div>
         <div><small>Hành khách</small><strong>{{ $book->total_guests }} khách</strong></div>
         <div><small>Ngày khởi hành</small><strong>{{ $book->b_start_date?->format('d/m/Y') ?: 'Chưa có ngày' }}</strong></div>
-        <div><small>Trạng thái</small><span class="badge {{ str_replace('btn-','badge-',$classStatus[$book->b_status] ?? 'btn-secondary') }}">{{ $status[$book->b_status] ?? 'Không rõ' }}</span></div>
+        <div><small>Trạng thái</small><span class="badge {{ str_replace('btn-','badge-',$classStatus[$book->b_status] ?? 'btn-secondary') }}" data-booking-status="{{ (int) $book->b_status }}">{{ $status[$book->b_status] ?? 'Không rõ' }}</span></div>
     </div>
     <div class="admin-detail-grid">
         <div>
             <section class="card"><div class="card-header"><h2 class="card-title">Thông tin chuyến đi</h2></div><div class="card-body">
                 <h3 class="admin-detail-title">{{ $book->tour?->t_title ?: 'Tour không còn tồn tại' }}</h3>
                 <dl class="admin-detail-fields">
+                    <div><dt>Đơn vị của đơn đặt</dt><dd>@include('admin.book_tour._owner', ['booking' => $book])</dd></div>
                     <div><dt>Ngày khởi hành</dt><dd>{{ $book->b_start_date?->format('d/m/Y') ?: '—' }}</dd></div>
                     <div><dt>Ngày về</dt><dd>{{ $book->b_end_date?->format('d/m/Y') ?: '—' }}</dd></div>
                     <div><dt>Điểm đón</dt><dd>{{ $book->b_address ?: 'Chưa cập nhật' }}</dd></div>
@@ -36,7 +37,9 @@
                 @foreach([['Người lớn','b_number_adults','b_price_adults'],['Trẻ em (6–12 tuổi)','b_number_children','b_price_children'],['Trẻ nhỏ (2–6 tuổi)','b_number_child6','b_price_child6'],['Sơ sinh (dưới 2 tuổi)','b_number_child2','b_price_child2']] as [$label,$quantity,$price])
                     @if($book->$quantity > 0)<tr><td>{{ $label }}</td><td>{{ $book->$quantity }}</td><td>{{ number_format($book->$price,0,',','.') }} ₫</td><td class="text-right">{{ number_format($book->$quantity * $book->$price,0,',','.') }} ₫</td></tr>@endif
                 @endforeach
-                </tbody><tfoot><tr><th colspan="3">Tổng tiền</th><td class="text-right"><strong>{{ number_format($book->total_price,0,',','.') }} ₫</strong></td></tr></tfoot>
+                </tbody><tfoot>
+                @if($book->discount_code)<tr><th colspan="3">Mã {{ $book->discount_code }} · Giảm {{ $book->discount_percent }}% (đã tính trong đơn giá)</th><td class="text-right text-success">−{{ number_format($book->discount_amount,0,',','.') }} ₫</td></tr>@endif
+                <tr><th colspan="3">Tổng tiền</th><td class="text-right"><strong>{{ number_format($book->total_price,0,',','.') }} ₫</strong></td></tr></tfoot>
             </table></div></section>
             <details class="card admin-detail-disclosure"><summary><span>Giao dịch VNPay</span><span class="admin-card-caption">{{ $book->vnpayPayments->count() }} giao dịch <i class="fas fa-chevron-down ml-2" aria-hidden="true"></i></span></summary><div class="card-body">
                 @forelse($book->vnpayPayments as $payment)<div class="admin-payment-item"><div><strong>{{ ['pending'=>'Chờ kết quả','paid'=>'Đã thanh toán','failed'=>'Không thành công','review'=>'Cần đối soát'][$payment->status] ?? $payment->status }}</strong><span class="admin-record-meta">{{ $payment->reference }}</span>@if($payment->transaction_no)<span class="admin-record-meta">Mã VNPay: {{ $payment->transaction_no }}</span>@endif</div><strong>{{ number_format($payment->amount,0,',','.') }} ₫</strong></div>@empty<p class="text-muted mb-0">Chưa có giao dịch VNPay cho đơn này.</p>@endforelse

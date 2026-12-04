@@ -88,10 +88,8 @@
                                     <tr>
                                         <td class="text-center text-muted align-middle">{{ $i }}</td>
                                         <td class="align-middle">
-                                            <div class="d-flex align-items-center">
-                                                <div class="mr-3 text-center bg-light rounded-circle d-flex align-items-center justify-content-center text-primary" style="width: 40px; height: 40px; font-weight: bold; font-size: 16px;">
-                                                    {{ mb_substr(isset($comment->user) ? $comment->user->name : 'U', 0, 1) }}
-                                                </div>
+                                            <div class="admin-record-identity">
+                                                <x-admin.avatar :photo="$comment->user?->avatar" :name="$comment->user?->name ?: 'Người dùng'" />
                                                 <div>
                                                     <p class="font-weight-bold mb-0">{{ isset($comment->user) ? $comment->user->name : '---' }}</p>
                                                     <small class="text-muted"><i class="fas fa-envelope mr-1"></i> {{ isset($comment->user) ? $comment->user->email : '---' }}</small>

@@ -31,6 +31,11 @@
                 <span class="us-nav-ic"><i class="fa fa-map-signs"></i></span>
                 {{ __('Tour đã đặt') }}
             </a>
+            <a href="{{ route('my.discounts') }}" class="us-nav-item {{ request()->routeIs('my.discounts') ? 'active' : '' }}">
+                <span class="us-nav-ic"><i class="fa fa-gift"></i></span>
+                {{ __('Mã giảm giá của tôi') }}
+            </a>
+            <a href="{{ route('page.messages.index') }}" class="us-nav-item {{ request()->routeIs('page.messages.*') ? 'active' : '' }}"><span class="us-nav-ic"><i class="fa fa-comments"></i></span>Tin nhắn</a>
             <a href="{{ route('change.password') }}"
                 class="us-nav-item {{ request()->is('thay-doi-mat-khau.html') ? 'active' : '' }}">
                 <span class="us-nav-ic"><i class="fa fa-lock"></i></span>

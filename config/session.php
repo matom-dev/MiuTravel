@@ -131,6 +131,13 @@ return [
         Str::slug(env('APP_NAME', 'laravel'), '_').'_session'
     ),
 
+    // Independent sessions let all three portals stay signed in in one browser.
+    'portal_cookies' => [
+        'users' => env('SESSION_COOKIE', Str::slug(env('APP_NAME', 'laravel'), '_').'_session'),
+        'admins' => env('ADMIN_SESSION_COOKIE', env('SESSION_COOKIE', Str::slug(env('APP_NAME', 'laravel'), '_').'_session').'_admin'),
+        'agencies' => env('AGENCY_SESSION_COOKIE', env('SESSION_COOKIE', Str::slug(env('APP_NAME', 'laravel'), '_').'_session').'_agency'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Session Cookie Path

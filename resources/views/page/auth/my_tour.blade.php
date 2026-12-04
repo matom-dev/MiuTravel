@@ -34,10 +34,11 @@
         <div class="cb-result-count">{{ __(':count đơn đặt tour', ['count' => $bookTours->total()]) }}</div>
         @if($bookTours->isNotEmpty())
             <table class="cb-table">
-                <thead><tr><th scope="col">{{ __('Tour / Mã đơn') }}</th><th scope="col">{{ __('Ngày khởi hành') }}</th><th scope="col">{{ __('Trạng thái') }}</th><th scope="col"><span class="cb-sr-only">{{ __('Thao tác') }}</span></th></tr></thead>
+                <thead><tr><th scope="col" class="cb-row-number">{{ __('STT') }}</th><th scope="col">{{ __('Tour / Mã đơn') }}</th><th scope="col">{{ __('Ngày khởi hành') }}</th><th scope="col">{{ __('Trạng thái') }}</th><th scope="col"><span class="cb-sr-only">{{ __('Thao tác') }}</span></th></tr></thead>
                 <tbody>
                     @foreach($bookTours as $book)
                     <tr>
+                        <td class="cb-row-number" data-label="{{ __('STT') }}">{{ $bookTours->firstItem() + $loop->index }}</td>
                         <td class="cb-tour-cell"><div class="cb-tour-summary">
                             <img class="cb-tour-thumb" src="{{ $book->tour?->t_image ? asset(pare_url_file($book->tour->t_image)) : asset('admin/dist/img/no-image.png') }}" alt="" loading="lazy" width="42" height="42">
                             <div><a href="{{ route('my.tour.show', ['id' => $book->id] + $filters) }}" class="cb-tour-name" data-booking-detail title="{{ $book->tour ? public_content($book->tour->t_title) : __('Thông tin tour đang cập nhật') }}">{{ $book->tour ? public_content($book->tour->t_title) : __('Thông tin tour đang cập nhật') }}</a><span class="cb-meta cb-code">{{ $book->display_code }}</span></div>

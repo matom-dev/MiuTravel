@@ -3,7 +3,7 @@
     <div class="card-body">
         <p>Mỗi đợt khởi hành có ngày đi, ngày về và số chỗ riêng. Mỗi hành khách chiếm một chỗ.</p>
         @foreach($tour->schedules as $schedule)
-            <details class="border rounded p-3 mb-3"><summary>Sửa đợt {{ substr($schedule->ts_start_date,0,10) }} — Còn {{ $schedule->remaining_seats }}/{{ $schedule->ts_number_guests }} chỗ</summary>
+            <details class="border rounded p-3 mb-3"><summary><x-row-number :number="$loop->iteration" class="mr-2" />Sửa đợt {{ substr($schedule->ts_start_date,0,10) }} — Còn {{ $schedule->remaining_seats }}/{{ $schedule->ts_number_guests }} chỗ</summary>
                 <div class="mt-3">@include('agency.schedule-form')</div>
             </details>
         @endforeach

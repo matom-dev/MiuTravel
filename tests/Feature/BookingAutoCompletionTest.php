@@ -181,16 +181,20 @@ class BookingAutoCompletionTest extends TestCase
     public function test_booking_row_numbers_continue_on_page_two_and_reset_for_filtered_results(): void
     {
         $schedule = $this->departure();
-        for ($row = 1; $row <= NUMBER_PAGINATION_PAGE + 2; $row++) {
+        for ($row = 1; $row <= 18; $row++) {
             $this->legacyBooking($schedule, ['b_name' => 'Khách '.$row]);
         }
         $this->actingAs($this->bookingAdmin(), 'admins');
-        $firstPage = $this->get(route('book.tour.index'))->assertOk()->assertSee('STT')->getContent();
-        $secondPage = $this->get(route('book.tour.index', ['page' => 2]))->assertOk()->getContent();
-        $filtered = $this->get(route('book.tour.index', ['b_name' => 'Khách 14']))->assertOk()->getContent();
+        $firstPage = $this->get(route('book.tour.index'))->assertOk()->assertSee('STT')
+            ->assertViewHas('bookTours', fn ($bookings) => $bookings->perPage() === 7 && $bookings->total() === 18)->getContent();
+        $secondPage = $this->get(route('book.tour.index', ['page' => 2, 'b_tour_id' => $schedule->ts_tour_id]))->assertOk()
+            ->assertViewHas('bookTours', fn ($bookings) => str_contains($bookings->nextPageUrl(), 'b_tour_id='.$schedule->ts_tour_id))->getContent();
+        $thirdPage = $this->get(route('book.tour.index', ['page' => 3]))->assertOk()->getContent();
+        $filtered = $this->get(route('book.tour.index', ['b_name' => 'Khách 18']))->assertOk()->getContent();
 
-        $this->assertSame(range(1, NUMBER_PAGINATION_PAGE), $this->rowNumbers($firstPage));
-        $this->assertSame([NUMBER_PAGINATION_PAGE + 1, NUMBER_PAGINATION_PAGE + 2], $this->rowNumbers($secondPage));
+        $this->assertSame(range(1, 7), $this->rowNumbers($firstPage));
+        $this->assertSame(range(8, 14), $this->rowNumbers($secondPage));
+        $this->assertSame(range(15, 18), $this->rowNumbers($thirdPage));
         $this->assertSame([1], $this->rowNumbers($filtered));
     }
 

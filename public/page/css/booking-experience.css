@@ -66,10 +66,6 @@
 }
 
 #departures.content-card { padding: 26px; scroll-margin-top: 115px; }
-.booking-action-summary { display:flex; justify-content:space-between; align-items:center; gap:14px; background:#f5f8fb; border:1px solid #e3e9ef; border-radius:10px; padding:16px 18px; margin:20px 0 16px; }
-.booking-action-summary small { display:block; color:#738393; font-size:12px; margin-bottom:4px; }
-.booking-action-summary strong { color:#d9502b; font-size:23px; }
-.booking-action-summary>span { font-size:12px; color:#6d7e8e; }
 @media(max-width:640px) {
     #departures.content-card { padding:20px 16px; }
     body:has(.departure-list) .floating-contact, body:has(#bookTourForm) .floating-contact { display:none; }

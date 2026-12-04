@@ -33,8 +33,10 @@
 
     @yield('style-css')
     <link rel="stylesheet" href="{{ asset('admin/dist/css/admin-workspace.css') }}?v={{ filemtime(public_path('admin/dist/css/admin-workspace.css')) }}">
+    <link rel="stylesheet" href="{{ asset('admin/dist/css/admin-colors.css') }}?v={{ filemtime(public_path('admin/dist/css/admin-colors.css')) }}">
+    <link rel="stylesheet" href="{{ asset('shared/direct-messaging.css') }}?v={{ filemtime(public_path('shared/direct-messaging.css')) }}">
 </head>
-<body class="hold-transition sidebar-mini layout-fixed">
+<body class="hold-transition sidebar-mini layout-fixed miu-admin-theme">
 <div class="wrapper">
 
     <!-- ══ Navbar ══ -->
@@ -109,6 +111,7 @@
 </script>
 <script src="{{ asset('admin/dist/js/admin-experience.js') }}?v={{ filemtime(public_path('admin/dist/js/admin-experience.js')) }}" defer></script>
 <script src="{{ asset('admin/dist/js/admin-workspace.js') }}?v={{ filemtime(public_path('admin/dist/js/admin-workspace.js')) }}" defer></script>
+    <script src="{{ asset('shared/direct-messages.js') }}?v={{ filemtime(public_path('shared/direct-messages.js')) }}" defer></script>
 @yield('script')
 </body>
 </html>

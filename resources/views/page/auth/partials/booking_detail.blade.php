@@ -1,5 +1,6 @@
 <article id="customer-booking-detail" class="cb-detail" data-booking-url="{{ route('my.tour.show', $book->id) }}">
     <div class="cb-detail-heading"><div><span class="cb-eyebrow">{{ $book->display_code }}</span><h2>{{ $book->tour ? public_content($book->tour->t_title) : __('Thông tin tour đang cập nhật') }}</h2><span class="cb-meta">{{ __('Ngày/giờ đặt:') }} {{ $book->created_at?->format('d/m/Y H:i') ?: '—' }}</span></div>@include('page.auth.partials.booking_status')</div>
+    @include('page.auth.partials.booking_organizer')
     <div class="cb-detail-message" role="status" hidden></div>
     @if($book->hold_expires_at && in_array((int)$book->b_status, [1, 2], true))
         <p class="cb-detail-hint" role="status">{{ $book->hold_expired ? __('Đơn đã hết thời hạn giữ chỗ. Vui lòng đặt lại hoặc liên hệ tư vấn nếu đã chuyển tiền.') : __('Giữ chỗ đến :time. Vui lòng hoàn tất thanh toán trước thời điểm này.', ['time' => $book->hold_expires_at->format('d/m/Y H:i')]) }}</p>

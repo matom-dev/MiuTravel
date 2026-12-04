@@ -10,7 +10,7 @@ class Handler extends ExceptionHandler
 {
     public function render($request, Throwable $e)
     {
-        $customer = !$request->is('admin', 'admin/*', 'agency', 'agency/*');
+        $customer = \App\Support\PortalContext::guard($request) === 'users';
         if ($customer) {
             app()->setLocale(\App\Http\Middleware\SetCustomerLocale::resolve($request));
             \Carbon\Carbon::setLocale(app()->getLocale());
@@ -60,7 +60,7 @@ class Handler extends ExceptionHandler
     {
         // Customer pages use a recovery screen even when local debugging is enabled.
         // The original exception is still reported by Laravel before rendering.
-        if (!$request->is('admin', 'admin/*') && !$this->isHttpException($e)) {
+        if (\App\Support\PortalContext::guard($request) === 'users' && !$this->isHttpException($e)) {
             $e = new HttpException(500, '', $e);
         }
 

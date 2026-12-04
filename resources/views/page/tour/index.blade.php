@@ -606,7 +606,7 @@
         <div class="row">
             @if($tours->count() > 0)
                 @foreach($tours as $tour)
-                    @include('page.common.itemTour', compact('tour'))
+                    @include('page.common.itemTour', ['tour' => $tour])
                 @endforeach
             @else
                 <div class="col-12">

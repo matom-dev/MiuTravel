@@ -6,10 +6,11 @@ use App\Models\Tour;
 use App\Models\TourSchedule;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Validation\Rule;
 
 class TourScheduleService
 {
-    public static function rules(): array
+    public static function rules(?int $scheduleId = null): array
     {
         return [
             'ts_start_date' => 'required|date',
@@ -18,6 +19,8 @@ class TourScheduleService
             'ts_number_guests' => 'required|integer|between:1,10000',
             'adult_price' => 'required|integer|between:0,2000000000',
             'child_price' => 'required|integer|between:0,2000000000',
+            'discount_code' => ['nullable', 'string', 'max:40', 'regex:/^[A-Za-z0-9][A-Za-z0-9_-]{2,39}$/', Rule::unique('tour_schedules', 'discount_code')->ignore($scheduleId), Rule::unique('agency_loyalty_rewards', 'code')],
+            'discount_percent' => 'nullable|integer|between:0,100',
             'ts_status' => 'required|in:0,1',
         ];
     }
@@ -25,11 +28,22 @@ class TourScheduleService
     // Caller may extend this transaction to update guide assignments atomically.
     public function save(Tour $tour, array $data, ?int $scheduleId = null, ?array $assignments = null): TourSchedule
     {
+        if (array_key_exists('discount_code', $data)) {
+            $data['discount_code'] = strtoupper(trim((string) $data['discount_code'])) ?: null;
+        }
+        $data = validator($data, self::rules($scheduleId))->validate();
         return DB::transaction(function () use ($tour, $data, $scheduleId, $assignments) {
             Tour::whereKey($tour->id)->lockForUpdate()->firstOrFail();
             $schedule = $scheduleId
                 ? $tour->schedules()->whereKey($scheduleId)->lockForUpdate()->firstOrFail()
                 : new TourSchedule;
+            $code = array_key_exists('discount_code', $data) ? $data['discount_code'] : $schedule->discount_code;
+            $percent = array_key_exists('discount_percent', $data) ? (int) $data['discount_percent'] : (int) $schedule->discount_percent;
+            if (($code && $percent < 1) || (!$code && $percent > 0)) {
+                throw ValidationException::withMessages(['discount_code' => 'Nhập mã và mức giảm từ 1 đến 100%, hoặc để trống mã và đặt mức giảm 0%.']);
+            }
+            $data['discount_code'] = $code ?: null;
+            $data['discount_percent'] = $percent;
             $fail = fn ($message) => throw ValidationException::withMessages(['ts_start_date' => $message]);
             if ($tour->schedules()->whereDate('ts_start_date', $data['ts_start_date'])
                 ->when($scheduleId, fn ($q) => $q->where('id', '!=', $scheduleId))->exists()) {

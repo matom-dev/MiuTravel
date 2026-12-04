@@ -8,7 +8,7 @@
             $canBookDeparture = $tour->is_bookable && !$registrationClosed && $remainingSeats > 0;
             $isAlmostFull = $canBookDeparture && $remainingSeats <= 5 && $remainingSeats * 100 <= (int)$departure->ts_number_guests * 20;
             $departureDate = \Carbon\Carbon::parse($departure->ts_start_date);
-            $departureAdultPrice = $departure->adult_price ?? ($tour->t_price_adults * (1 - $tour->t_sale / 100));
+            $departureAdultPrice = app(\App\Services\TourPricingService::class)->prices($tour, $departure)['b_price_adults'];
         @endphp
         <article class="departure-card {{ $canBookDeparture ? '' : 'departure-card--closed' }}">
             <div class="departure-card__date"><strong>{{ $departureDate->format('d') }}</strong><span>{{ $departureDate->format('m / Y') }}</span></div>

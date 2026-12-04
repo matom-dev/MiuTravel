@@ -238,8 +238,7 @@
     font-size: 12px;
     font-weight: 700;
 }
-.gallery-thumbs,
-.album-grid {
+.gallery-thumbs {
     display: grid;
     gap: 10px;
 }
@@ -256,27 +255,6 @@
     background: #f8fafc;
 }
 .gallery-thumb.active { border-color: var(--primary); }
-.album-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.album-photo {
-    border: 0;
-    padding: 0;
-    border-radius: 8px;
-    overflow: hidden;
-    background: #f8fafc;
-    aspect-ratio: 4 / 3;
-    cursor: zoom-in;
-}
-.album-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform .18s ease;
-}
-.album-photo:hover img { transform: scale(1.03); }
-
 .overview-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -426,11 +404,33 @@
     line-height: 1.6;
 }
 
+.activity-grid,
 .guide-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
 }
+.activity-card {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fbfcfe;
+    overflow-wrap: anywhere;
+}
+.activity-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 18px;
+}
+.activity-card h3 { margin: 0 0 8px; color: var(--text-dark); font-size: 16px; font-weight: 800; }
+.activity-card p { margin: 0; color: var(--text-muted); font-size: 14px; line-height: 1.65; white-space: pre-line; }
 .guide-card {
     display: flex;
     gap: 12px;
@@ -636,7 +636,6 @@
     color: var(--text-dark);
 }
 .btn-book-main,
-.btn-activity-main,
 .btn-sold-out {
     display: flex;
     align-items: center;
@@ -660,17 +659,6 @@
     color: #fff;
     text-decoration: none;
     transform: translateY(-1px);
-}
-.btn-activity-main {
-    margin-bottom: 10px;
-    border: 1.5px solid var(--primary);
-    background: #fff;
-    color: var(--primary);
-}
-.btn-activity-main:hover {
-    background: var(--primary-light);
-    color: var(--primary-dark);
-    text-decoration: none;
 }
 .btn-sold-out {
     background: #eef1f5;
@@ -748,7 +736,6 @@
 
 @media (max-width: 1199px) {
     .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .album-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 991px) {
     .detail-grid { grid-template-columns: 1fr; }
@@ -760,8 +747,8 @@
     .content-card__header { padding: 18px 18px 0; }
     .content-card__body { padding: 18px; }
     .overview-grid,
-    .guide-grid,
-    .album-grid { grid-template-columns: 1fr; }
+    .activity-grid,
+    .guide-grid { grid-template-columns: 1fr; }
     .price-table { font-size: 13px; }
     .price-table td:last-child { white-space: normal; }
     .agency-profile { flex-direction: column; }
@@ -773,7 +760,7 @@
     $tourSeoDescription = the_excerpt(strip_tags(public_content($tour->t_description) ?: public_content($tour->t_content) ?: public_content($tour->t_title)), 155);
     $tourSeoImage = $tour->t_image ? asset(pare_url_file($tour->t_image)) : asset('admin/dist/img/no-image.png');
     $tourSeoUrl = route('tour.detail', ['id' => $tour->id, 'slug' => safeTitle($tour->t_title)]);
-    $tourSeoPrice = max(0, (int) ($tour->t_price_adults - ($tour->t_price_adults * $tour->t_sale / 100)));
+    $tourSeoPrice = app(\App\Services\TourPricingService::class)->prices($tour, new \App\Models\TourSchedule)['b_price_adults'];
     $tourSchema = [
         '@context' => 'https://schema.org',
         '@graph' => [
@@ -817,6 +804,7 @@
 @stop
 @section('content')
 @php
+    $tourActivities = $tour->t_activities ?: [];
     $tourGuides = $tour->t_guides ?: [];
     $leadGuide = $tourGuides[0] ?? null;
     $albumImages = $tour->t_anbum_image ? $tour->t_anbum_image : [];
@@ -830,10 +818,11 @@
         $allImageUrls[] = $mainImage;
     }
 
-    $adultPrice = $tour->t_price_adults - ($tour->t_price_adults * $tour->t_sale / 100);
-    $childPrice = $tour->t_price_children - ($tour->t_price_children * $tour->t_sale / 100);
-    $child6Price = $childPrice * 50 / 100;
-    $child2Price = $childPrice * 25 / 100;
+    $basePrices = app(\App\Services\TourPricingService::class)->prices($tour, new \App\Models\TourSchedule);
+    $adultPrice = $basePrices['b_price_adults'];
+    $childPrice = $basePrices['b_price_children'];
+    $child6Price = $basePrices['b_price_child6'];
+    $child2Price = $basePrices['b_price_child2'];
     $durationText = localized_duration($tour);
     $publicStatusClass = $tour->is_bookable ? 'status-chip' : 'status-chip status-chip--paused';
 @endphp
@@ -954,6 +943,7 @@
                                             <a href="mailto:{{ $tour->agency->email }}"><i class="fa fa-envelope-o"></i> {{ $tour->agency->email }}</a>
                                         @endif
                                     </div>
+                                    <x-messaging.contact :agency-id="$tour->agency_id" :tour-id="$tour->id" />
                                     <a href="{{ route('agency.public', $tour->agency->id) }}" class="btn btn-outline-primary mt-3">{{ __('Xem hồ sơ và các tour của đại lý') }} <i class="fa fa-arrow-right ml-1"></i></a>
                                 </div>
                             </div>
@@ -1038,6 +1028,25 @@
                     </div>
                 </div>
 
+                <div class="content-card" id="activities">
+                    <div class="content-card__body">
+                        <div class="section-label"><i class="fa fa-compass"></i> {{ __('Hoạt động dịch vụ') }}</div>
+                        @if(count($tourActivities) > 0)
+                            <div class="activity-grid">
+                                @foreach($tourActivities as $activity)
+                                    <div class="activity-card">
+                                        <div class="activity-card__icon"><i class="{{ $activity['icon'] ?? 'fa fa-check-circle' }}" aria-hidden="true"></i></div>
+                                        <h3>{{ public_content($activity['title'] ?? null) ?: __('Hoạt động tour') }}</h3>
+                                        <p>{{ public_content($activity['description'] ?? null) ?: __('Thông tin hoạt động đang được cập nhật.') }}</p>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @else
+                            <p class="empty-soft">{{ __('Thông tin hoạt động đang được cập nhật.') }}</p>
+                        @endif
+                    </div>
+                </div>
+
                 <div class="content-card" id="guides">
                     <div class="content-card__body">
                         <div class="section-label"><i class="fa fa-user-circle-o"></i> {{ __('Hướng dẫn viên phụ trách') }}</div>
@@ -1070,27 +1079,6 @@
                             </div>
                         @else
                             <p class="empty-soft">{{ __('Hướng dẫn viên phụ trách sẽ được Miu Travel xác nhận theo đợt khởi hành đã chọn.') }}</p>
-                        @endif
-                    </div>
-                </div>
-
-                <div class="content-card">
-                    <div class="content-card__body">
-                        <div class="section-label"><i class="fa fa-picture-o"></i> {{ __('Album ảnh') }}</div>
-                        @if(count($allImageUrls) > 0)
-                            <div class="album-grid">
-                                @foreach($allImageUrls as $i => $imageUrl)
-                                    <button type="button"
-                                            class="album-photo js-public-gallery"
-                                            data-public-images='@json($allImageUrls)'
-                                            data-public-index="{{ $i }}"
-                                            data-public-title="{{ public_content($tour->t_title) }}">
-                                        <img src="{{ $imageUrl }}" alt="{{ __('Album ảnh :value1 :value2', ['value1' => (public_content($tour->t_title)), 'value2' => ($i + 1)]) }}" loading="lazy">
-                                    </button>
-                                @endforeach
-                            </div>
-                        @else
-                            <p class="empty-soft">{{ __('Album ảnh tour đang được cập nhật.') }}</p>
                         @endif
                     </div>
                 </div>
@@ -1162,14 +1150,6 @@
                             {{ number_format($adultPrice, 0, ',', '.') }}
                             <span>{{ __('₫ / người lớn') }}</span>
                         </div>
-                        @if($tour->t_sale > 0)
-                            <div style="font-size:12px;color:rgba(255,255,255,.75);margin-top:4px;text-decoration:line-through;">
-                                {{ __('Giá gốc: :value1 ₫', ['value1' => (number_format($tour->t_price_adults, 0, ',', '.'))]) }}
-                            </div>
-                            <div style="display:inline-block;background:rgba(255,255,255,.2);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;margin-top:5px;">
-                                {{ __('Giảm :value1%', ['value1' => ($tour->t_sale)]) }}
-                            </div>
-                        @endif
                     </div>
                     <div class="booking-card__body">
                         <div class="mini-info">
@@ -1195,10 +1175,7 @@
                             </div>
                         </div>
 
-                        <a href="{{ route('tour.activities', ['id' => $tour->id, 'slug' => safeTitle($tour->t_title)]) }}" class="btn-activity-main">
-                            <i class="fa fa-list-ul"></i> {{ __('Xem hoạt động & HDV') }}
-                        </a>
-
+                        @unless($tour->agency_id)<x-messaging.contact :tour-id="$tour->id" />@endunless
                         @if($tour->is_bookable)
                             <a href="{{ route('book.tour', ['id' => $tour->id, 'slug' => safeTitle($tour->t_title)]) }}" class="btn-book-main">
                                 <i class="fa fa-calendar-plus-o"></i> {{ __('Chọn đợt và đặt tour') }}
@@ -1236,7 +1213,7 @@
                                              loading="lazy">
                                         <div style="flex:1;min-width:0;">
                                             <strong>{{ public_content($relTour->t_title) }}</strong>
-                                            <span>{{ number_format($relTour->t_price_adults - ($relTour->t_price_adults * $relTour->t_sale / 100), 0, ',', '.') }} ₫</span>
+                                            <span>{{ number_format(app(\App\Services\TourPricingService::class)->prices($relTour, new \App\Models\TourSchedule)['b_price_adults'], 0, ',', '.') }} ₫</span>
                                         </div>
                                     </a>
                                 @endif
