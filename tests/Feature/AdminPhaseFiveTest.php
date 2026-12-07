@@ -107,6 +107,8 @@ class AdminPhaseFiveTest extends TestCase
             ->assertSee('Xếp hạng doanh thu theo tour')
             ->assertSee('3.300.000 ₫')
             ->assertSee('2 tour', false)
+            ->assertViewHas('totalGuestsMonth', 4)
+            ->assertSee('4 khách')
             ->assertSeeInOrder(['Tour doanh thu cao', 'Tour doanh thu thấp']);
 
         $this->actingAs($admin, 'admins')
@@ -126,6 +128,52 @@ class AdminPhaseFiveTest extends TestCase
             ->assertOk()
             ->assertSee('3.000.000 ₫')
             ->assertDontSee('12.000.000 ₫');
+    }
+
+    public function test_revenue_month_counts_all_guest_age_groups_for_paid_and_completed_bookings_in_the_selected_month(): void
+    {
+        $admin = $this->adminWithPermissions(['full-quyen-quan-ly']);
+        $user = User::factory()->create();
+        $tour = $this->createTour();
+
+        foreach ([
+            [BookTour::STATUS_PAID, '2026-12-01 00:00:00', 2],
+            [BookTour::STATUS_COMPLETED, '2026-12-31 23:59:59', 3],
+            [BookTour::STATUS_PENDING, '2026-12-05 12:00:00', 10],
+            [BookTour::STATUS_CONFIRMED, '2026-12-05 12:00:00', 10],
+            [BookTour::STATUS_CANCELLED, '2026-12-05 12:00:00', 10],
+            [BookTour::STATUS_PAID, '2026-11-30 23:59:59', 10],
+            [BookTour::STATUS_COMPLETED, '2027-01-01 00:00:00', 10],
+            [BookTour::STATUS_PAID, '2025-12-05 12:00:00', 10],
+        ] as [$status, $createdAt, $adults]) {
+            $this->createBooking($tour, $user, [
+                'b_status' => $status,
+                'b_number_adults' => $adults,
+                'b_number_children' => 1,
+                'b_number_child6' => 1,
+                'b_number_child2' => 1,
+            ])->forceFill(['created_at' => $createdAt])->save();
+        }
+
+        $this->actingAs($admin, 'admins')
+            ->get(route('admin.revenue.month', [
+                'select_month' => 12,
+                'select_year' => 2026,
+            ]))
+            ->assertOk()
+            ->assertViewHas('totalPaidBookings', 2)
+            ->assertViewHas('totalGuestsMonth', 11)
+            ->assertViewHas('tourRevenueReports', fn ($reports) => (int) $reports->first()->guests_count === 11)
+            ->assertSee('11 khách');
+
+        $this->get(route('admin.revenue.month', [
+            'select_month' => 2,
+            'select_year' => 2027,
+        ]))
+            ->assertOk()
+            ->assertViewHas('totalPaidBookings', 0)
+            ->assertViewHas('totalGuestsMonth', 0)
+            ->assertSee('0 khách');
     }
 
     public function test_dashboard_ignores_invalid_month_filter_without_validation_banner(): void

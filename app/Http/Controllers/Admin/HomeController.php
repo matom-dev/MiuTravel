@@ -344,9 +344,7 @@ class HomeController extends Controller
             ->value('total_revenue') ?? 0;
 
         $totalPaidBookings = (clone $revenueBaseQuery)->count();
-        $totalGuestsMonth = (clone $revenueBaseQuery)
-            ->select(\DB::raw('SUM(' . $guestExpression . ') as total_guests'))
-            ->value('total_guests') ?? 0;
+        $totalGuestsMonth = (int) (clone $revenueBaseQuery)->sum(\DB::raw($guestExpression));
         $totalRevenueTours = (clone $revenueBaseQuery)->distinct('b_tour_id')->count('b_tour_id');
 
         $tourRevenueQuery = (clone $revenueBaseQuery)

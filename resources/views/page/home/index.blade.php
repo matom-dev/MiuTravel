@@ -65,7 +65,7 @@
 
     .home-hero {
         background-image: var(--home-hero-bg) !important;
-        background-size: 100% calc(100% - 78px) !important;
+        background-size: auto !important;
         background-repeat: no-repeat !important;
         background-position: center bottom !important;
         background-attachment: fixed !important;
@@ -79,12 +79,28 @@
         display: none !important;
     }
 
-    .home-hero__shade {
+    .home-hero__background {
         position: absolute;
         inset: 0;
         z-index: 0;
-        background: linear-gradient(90deg, rgba(6, 22, 29, .56) 0%, rgba(6, 22, 29, .24) 38%, rgba(6, 22, 29, 0) 68%);
+        background-color: #fff;
+        background-size: inherit;
+        background-repeat: inherit;
+        background-position: inherit;
+        background-attachment: inherit;
+        opacity: 0;
+        transition: opacity 1.2s ease-in-out;
         pointer-events: none;
+    }
+
+    .home-hero.is-alternate-background .home-hero__background {
+        opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .home-hero__background {
+            transition: none;
+        }
     }
 
     .home-hero__content {
@@ -1947,14 +1963,14 @@
 
 {{-- ── Hero ── --}}
 <div class="hero-wrap home-hero js-fullheight" style="--home-hero-bg: url({{ asset('page/images/background.jpg') }});">
-    <div class="home-hero__shade"></div>
+    <div class="home-hero__background" data-background="{{ asset('page/images/background2.jpg') }}" aria-hidden="true"></div>
     <div class="container home-hero__content">
         <div class="home-hero__copy">
             <div class="hero-badge">
                 <span class="dot"></span>
                 {{ __('Tour có lịch khởi hành cố định') }}
             </div>
-            <h1>{{ __('Chọn lịch khởi hành, sẵn sàng khám phá') }}</h1>
+            <h1>{{ __('Một hành trình. Ngàn kỷ niệm. Vạn niềm vui.') }}</h1>
             <p>{{ __('Khám phá tour yêu thích với ngày đi, ngày về đã ấn định. Chọn đợt khởi hành còn chỗ và cùng Miu Travel bắt đầu chuyến đi.') }}
             </p>
             <div class="hero-cta-group">
@@ -2942,6 +2958,28 @@
 @stop
 @section('script')
 <script>
+    (function () {
+        var hero = document.querySelector('.home-hero');
+        if (!hero) return;
+
+        var background = hero.querySelector('.home-hero__background');
+        if (!background) return;
+
+        var nextImage = new Image();
+
+        nextImage.addEventListener('load', function () {
+            background.style.backgroundImage = 'url("' + nextImage.src + '")';
+
+            window.setInterval(function () {
+                if (document.hidden) return;
+
+                hero.classList.toggle('is-alternate-background');
+            }, 6000);
+        }, { once: true });
+
+        nextImage.src = background.dataset.background;
+    })();
+
     (function () {
         var AJAX_URL = '{{ route("home.tours.ajax") }}';
         var totalPages = {{ $totalPages ?? 1 }};
