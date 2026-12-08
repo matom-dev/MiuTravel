@@ -134,7 +134,7 @@ class PortalController extends Controller
         $dailyChart = $this->dailyRevenueChart($filters, $chartYear, $recognized, $transactions, $onlinePayments);
         $dailyChartHasData = collect(array_keys($chartColumns))->contains(fn ($key) => collect($dailyChart[$key])->contains(fn ($value) => $value != 0));
         $tourStatistics = app(AgencyTourStatistics::class)->build(
-            $agency->id, $filters, $dated((clone $query)->reservingSeats(), 'created_at'), $recognized, $tours
+            $agency->id, $filters, $dated((clone $query)->reservingSeats(), 'created_at'), clone $query, $tours
         );
 
         return response()->view('admin.agency.reports', compact('agency', 'tours', 'metrics', 'revenueChart', 'chartColumns', 'chartHasData', 'dailyChart', 'dailyChartHasData', 'tourStatistics'))

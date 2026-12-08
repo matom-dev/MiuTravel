@@ -4,6 +4,8 @@ namespace App\Services;
 
 use App\Models\BookTour;
 use App\Models\TourSchedule;
+use Carbon\CarbonImmutable;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
@@ -13,7 +15,7 @@ class AgencyTourStatistics
 {
     private const GUESTS_SQL = 'COALESCE(b_number_adults, 0) + COALESCE(b_number_children, 0) + COALESCE(b_number_child6, 0) + COALESCE(b_number_child2, 0)';
 
-    public function build(int $agencyId, array $filters, Builder $rankingQuery, Collection $recognized, Collection $tours): array
+    public function build(int $agencyId, array $filters, Builder $rankingQuery, Builder $revenueQuery, Collection $tours): array
     {
         $tourLookup = $tours->keyBy('id');
         $topTours = $rankingQuery->select('b_tour_id')
@@ -27,13 +29,13 @@ class AgencyTourStatistics
                 'guests' => (int) $row->guests_count,
             ]);
 
-        $recognizedByTour = $recognized->groupBy('b_tour_id');
+        $paidByTour = $this->paidBookings($revenueQuery, $filters)->groupBy('b_tour_id');
         $managedTours = $tours->filter(fn ($tour) => (int) $tour->agency_id === $agencyId
             && (empty($filters['tour_id']) || (int) $tour->id === (int) $filters['tour_id'])
             && (empty($filters['schedule_id']) || $tour->schedules->contains('id', (int) $filters['schedule_id'])));
         // Current tours also show zero revenue; historical orders keep their original owner.
-        $tourRevenues = $managedTours->pluck('id')->merge($recognizedByTour->keys())->unique()->map(function ($id) use ($recognizedByTour, $tourLookup, $agencyId) {
-            $bookings = $recognizedByTour->get($id, collect());
+        $tourRevenues = $managedTours->pluck('id')->merge($paidByTour->keys())->unique()->map(function ($id) use ($paidByTour, $tourLookup, $agencyId) {
+            $bookings = $paidByTour->get($id, collect());
             $revenue = $bookings->sum(fn ($booking) => $booking->total_price);
             $commission = $bookings->sum(fn ($booking) => round($booking->total_price * $booking->commission_basis_points / 10000));
 
@@ -73,5 +75,49 @@ class AgencyTourStatistics
             ->paginate(5, ['*'], 'departures_page')->withQueryString()->fragment('agency-upcoming-departures');
 
         return compact('topTours', 'tourRevenues', 'tourRevenueTotals', 'upcomingDepartures', 'upcomingStart', 'upcomingEnd');
+    }
+
+    private function paidBookings(Builder $query, array $filters): Collection
+    {
+        $from = empty($filters['from']) ? null : CarbonImmutable::parse($filters['from'])->toDateString();
+        $to = empty($filters['to']) ? null : CarbonImmutable::parse($filters['to'])->toDateString();
+
+        return $query->where('b_status', '!=', BookTour::STATUS_CANCELLED)
+            ->with(['transactions', 'vnpayPayments' => fn ($q) => $q->where('status', 'paid'),
+                'statusHistories' => fn ($q) => $q->where(function ($q) {
+                    $q->where('new_status', BookTour::STATUS_PAID)->orWhere('old_status', BookTour::STATUS_PAID);
+                })->orderBy('created_at')->orderBy('id'),
+            ])->get()->filter(function (BookTour $booking) use ($filters, $from, $to) {
+                $paidAt = $this->paidAt($booking);
+
+                return $paidAt
+                    && ($from === null || $paidAt->toDateString() >= $from)
+                    && ($to === null || $paidAt->toDateString() <= $to)
+                    && (empty($filters['year']) || $paidAt->year === (int) $filters['year'])
+                    && (empty($filters['month']) || $paidAt->month === (int) $filters['month']);
+            });
+    }
+
+    private function paidAt(BookTour $booking): ?CarbonInterface
+    {
+        // A receipt can be a deposit. Recognize the order when all payments cover its snapshot price.
+        $payments = $booking->transactions->map(fn ($entry) => [
+            'at' => $entry->occurred_at,
+            'amount' => $entry->type === 'receipt' ? (int) $entry->amount : -(int) $entry->amount,
+        ])->concat($booking->vnpayPayments->map(fn ($payment) => [
+            'at' => $payment->updated_at,
+            'amount' => $payment->amount,
+        ]))->sortBy('at');
+        $collected = 0;
+        foreach ($payments as $payment) {
+            $collected += $payment['amount'];
+            if ($booking->total_price > 0 && $collected >= $booking->total_price) {
+                return $payment['at'];
+            }
+        }
+
+        // Retain paid legacy orders even if their ledger was not imported. Completion alone is not payment.
+        return $booking->statusHistories->first()?->created_at
+            ?? ((int) $booking->b_status === BookTour::STATUS_PAID ? $booking->updated_at : null);
     }
 }

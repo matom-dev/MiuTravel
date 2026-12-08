@@ -70,7 +70,7 @@
             <div class="mt-4">@include('admin.agency._tour-statistics')</div>
             <p class="agency-muted mt-3 mb-0">Mỗi trạng thái được đếm riêng, theo đại lý đã lưu khi đặt; đổi đại lý của tour
                 không chuyển đơn cũ. Lượt đăng ký và trạng thái áp dụng bộ lọc theo ngày tạo; thu/hoàn theo ngày giao dịch;
-                doanh thu theo ngày hoàn tất. VNPay đã thanh toán được cộng tự động.</p>
+                doanh thu ghi nhận theo ngày hoàn tất; doanh thu từng tour theo ngày thanh toán đủ. VNPay đã thanh toán được cộng tự động.</p>
         </div>
     </section>
 @endsection

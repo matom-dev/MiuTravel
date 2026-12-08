@@ -46,11 +46,11 @@
 </div>
 <section class="agency-tour-statistics-card mt-3" id="agency-tour-revenues" aria-labelledby="agency-tour-revenues-title">
     <header class="agency-tour-statistics-head">
-        <div><h3 id="agency-tour-revenues-title"><i class="fas fa-coins mr-2" aria-hidden="true"></i>Doanh thu từng tour</h3><p>{{ $tourStatistics['tourRevenues']->total() }} tour · Đơn hoàn tất theo ngày ghi nhận doanh thu và bộ lọc đã chọn. Đơn vị: VND.</p></div>
+        <div><h3 id="agency-tour-revenues-title"><i class="fas fa-coins mr-2" aria-hidden="true"></i>Doanh thu từng tour</h3><p>{{ $tourStatistics['tourRevenues']->total() }} tour · Đơn đã thanh toán đủ, kể cả đã hoàn tất, theo ngày thanh toán và bộ lọc đã chọn. Đơn vị: VND.</p></div>
     </header>
     <div class="agency-scroll">
         <table class="agency-table agency-tour-revenue-table">
-            <thead><tr><th scope="col" class="text-center">STT</th><th scope="col">Tour</th><th scope="col" class="text-right">Đơn hoàn tất</th><th scope="col" class="text-right">Doanh thu</th><th scope="col" class="text-right">Phí nền tảng</th><th scope="col" class="text-right">Đại lý được hưởng</th></tr></thead>
+            <thead><tr><th scope="col" class="text-center">STT</th><th scope="col">Tour</th><th scope="col" class="text-right">Đơn đã thanh toán</th><th scope="col" class="text-right">Doanh thu</th><th scope="col" class="text-right">Phí nền tảng</th><th scope="col" class="text-right">Đại lý được hưởng</th></tr></thead>
             <tbody>
                 @forelse($tourStatistics['tourRevenues'] as $row)
                     <tr>

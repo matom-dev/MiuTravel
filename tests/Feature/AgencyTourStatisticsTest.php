@@ -8,6 +8,7 @@ use App\Models\BookTour;
 use App\Models\Role;
 use App\Models\TourSchedule;
 use App\Models\User;
+use App\Services\BookingService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Support\TravelScenario;
 use Tests\TestCase;
@@ -49,6 +50,12 @@ class AgencyTourStatisticsTest extends TestCase
         return $booking;
     }
 
+    private function paidHistory(BookTour $booking, string $date): void
+    {
+        $booking->statusHistories()->create(['old_status' => BookTour::STATUS_CONFIRMED,
+            'new_status' => BookTour::STATUS_PAID])->forceFill(['created_at' => $date])->save();
+    }
+
     public function test_top_tours_count_orders_and_guests_without_foreign_cancelled_or_expired_unpaid_holds(): void
     {
         $agency = $this->agency();
@@ -75,36 +82,84 @@ class AgencyTourStatisticsTest extends TestCase
         $this->get(route('agency.dashboard'))->assertOk()->assertViewHas('tourStatistics', fn ($stats) => $stats['topTours']->first()['bookings'] === 3);
     }
 
-    public function test_revenue_uses_recognition_dates_snapshot_prices_and_per_order_fee_rounding(): void
+    public function test_revenue_uses_payment_dates_snapshot_prices_and_per_order_fee_rounding(): void
     {
         $agency = $this->agency();
         $schedule = $this->schedule($agency, 'Tour có doanh thu');
         $zero = $this->schedule($agency, 'Tour chưa có doanh thu');
-        $this->booking($schedule, ['b_status' => BookTour::STATUS_COMPLETED, 'b_price_adults' => 101,
-            'commission_basis_points' => 1500, 'created_at' => '2025-01-01', 'revenue_recognized_at' => '2026-12-02 10:00:00']);
-        $this->booking($schedule, ['b_status' => BookTour::STATUS_COMPLETED, 'b_price_adults' => 101,
-            'commission_basis_points' => 1500, 'revenue_recognized_at' => '2026-12-03 10:00:00']);
-        $this->booking($schedule, ['b_status' => BookTour::STATUS_PAID, 'revenue_recognized_at' => now()]);
+        $paid = $this->booking($schedule, ['b_status' => BookTour::STATUS_PAID, 'b_price_adults' => 101,
+            'commission_basis_points' => 1500, 'created_at' => '2025-01-01', 'revenue_recognized_at' => null]);
+        $this->paidHistory($paid, '2026-12-02 00:00:00');
+        $completed = $this->booking($schedule, ['b_status' => BookTour::STATUS_COMPLETED, 'b_price_adults' => 101,
+            'commission_basis_points' => 1500, 'revenue_recognized_at' => '2027-01-05 10:00:00']);
+        $this->paidHistory($completed, '2026-12-03 23:59:59');
+        $this->booking($schedule, ['b_status' => BookTour::STATUS_PENDING, 'revenue_recognized_at' => now()]);
         $this->booking($schedule, ['b_status' => BookTour::STATUS_COMPLETED, 'revenue_recognized_at' => null]);
-        $this->booking($schedule, ['b_status' => BookTour::STATUS_CANCELLED, 'revenue_recognized_at' => now()]);
+        $this->paidHistory($this->booking($schedule, ['b_status' => BookTour::STATUS_CANCELLED]), '2026-12-03 12:00:00');
+        $this->paidHistory($this->booking($schedule, ['b_status' => BookTour::STATUS_COMPLETED,
+            'revenue_recognized_at' => now()]), '2026-11-30 12:00:00');
         $this->booking($schedule, ['b_status' => BookTour::STATUS_COMPLETED, 'revenue_recognized_at' => '2026-11-30 12:00:00']);
         $foreign = $this->schedule($this->agency('Đại lý khác'), 'Tour không được xem');
-        $this->booking($foreign, ['b_status' => BookTour::STATUS_COMPLETED, 'revenue_recognized_at' => now()]);
+        $this->paidHistory($this->booking($foreign), '2026-12-03 12:00:00');
 
-        $response = $this->actingAs($agency->user, 'agencies')->get(route('agency.dashboard', ['year' => 2026, 'month' => 12]))->assertOk();
+        $response = $this->actingAs($agency->user, 'agencies')->get(route('agency.dashboard', ['year' => 2026, 'month' => 12]))->assertOk()
+            ->assertSee('Đơn đã thanh toán')->assertSee('theo ngày thanh toán');
         $stats = $response->viewData('tourStatistics');
         $this->assertSame([$schedule->ts_tour_id, $zero->ts_tour_id], $stats['tourRevenues']->pluck('tour_id')->all());
         $this->assertSame(2, $stats['tourRevenueTotals']['bookings']);
         $this->assertEquals(202, $stats['tourRevenueTotals']['revenue']);
         $this->assertEquals(30, $stats['tourRevenueTotals']['commission']);
         $this->assertEquals(172, $stats['tourRevenueTotals']['net']);
-        $this->assertEquals($response->viewData('metrics')['Doanh thu ghi nhận'], $stats['tourRevenueTotals']['revenue']);
-        $this->assertEquals($response->viewData('metrics')['Phí nền tảng'], $stats['tourRevenueTotals']['commission']);
         $this->assertEquals(0, $stats['tourRevenues']->last()['revenue']);
         $this->get(route('agency.dashboard', ['from' => '2026-12-03', 'to' => '2026-12-03', 'tour_id' => $schedule->ts_tour_id]))->assertOk()
             ->assertViewHas('tourStatistics', fn ($data) => $data['tourRevenueTotals']['revenue'] == 101 && $data['tourRevenues']->total() === 1);
+        $this->get(route('agency.dashboard', ['year' => 2027, 'month' => 1]))->assertOk()
+            ->assertViewHas('tourStatistics', fn ($data) => $data['tourRevenueTotals']['revenue'] == 0);
+        $this->get(route('agency.dashboard', ['year' => 2026, 'month' => 12, 'status' => BookTour::STATUS_PAID, 'q' => $paid->b_email]))->assertOk()
+            ->assertViewHas('tourStatistics', fn ($data) => $data['tourRevenueTotals']['bookings'] === 1 && $data['tourRevenueTotals']['revenue'] == 101);
         $this->get(route('agency.dashboard', ['tour_id' => $foreign->ts_tour_id, 'schedule_id' => $foreign->id]))->assertOk()
             ->assertViewHas('tourStatistics', fn ($data) => $data['topTours']->isEmpty() && $data['tourRevenues']->isEmpty() && $data['upcomingDepartures']->isEmpty());
+    }
+
+    public function test_only_full_successful_payments_count_once_even_before_status_is_updated(): void
+    {
+        $agency = $this->agency();
+        $schedule = $this->schedule($agency, 'Tour thanh toán trực tiếp và VNPay');
+        $offline = $this->booking($schedule, ['b_status' => BookTour::STATUS_CONFIRMED, 'b_price_adults' => 1000, 'commission_basis_points' => 1500]);
+        foreach ([['2026-11-30 09:00:00', 400], ['2026-12-02 17:00:00', 600]] as $index => [$date, $amount]) {
+            AgencyTransaction::create(['book_tour_id' => $offline->id, 'recorded_by' => $agency->user_id,
+                'type' => 'receipt', 'amount' => $amount, 'reference' => 'FULL-'.$index, 'note' => 'Thu tiền tour', 'occurred_at' => $date]);
+        }
+        $online = $this->booking($schedule, ['b_status' => BookTour::STATUS_COMPLETED, 'b_price_adults' => 2000,
+            'commission_basis_points' => 1000, 'revenue_recognized_at' => '2026-12-04 10:00:00']);
+        foreach (['paid', 'pending', 'failed', 'review'] as $status) {
+            $online->vnpayPayments()->create(['reference' => 'PAYMENT-'.$status, 'status' => $status,
+                'amount' => 2000, 'expires_at' => now()->addDay(), 'updated_at' => '2026-12-03 12:00:00']);
+        }
+        $this->paidHistory($online, '2026-12-04 10:00:00'); // Status recorded after the actual payment.
+        $unsuccessful = $this->booking($schedule, ['b_status' => BookTour::STATUS_PENDING, 'b_price_adults' => 1000]);
+        foreach (['pending', 'failed', 'review'] as $status) {
+            $unsuccessful->vnpayPayments()->create(['reference' => 'UNSUCCESSFUL-'.$status, 'status' => $status,
+                'amount' => 1000, 'expires_at' => now()->addDay(), 'updated_at' => '2026-12-02 12:00:00']);
+        }
+        $deposit = $this->booking($schedule, ['b_status' => BookTour::STATUS_CONFIRMED, 'b_price_adults' => 1000,
+            'b_start_date' => '2026-11-28', 'b_end_date' => '2026-11-30']);
+        AgencyTransaction::create(['book_tour_id' => $deposit->id, 'recorded_by' => $agency->user_id,
+            'type' => 'receipt', 'amount' => 400, 'reference' => 'DEPOSIT', 'note' => 'Đặt cọc', 'occurred_at' => '2026-12-02 12:00:00']);
+        $unpaid = $this->booking($schedule, ['b_status' => BookTour::STATUS_PENDING,
+            'b_start_date' => '2026-11-28', 'b_end_date' => '2026-11-30']);
+        app(BookingService::class)->completeEndedTours();
+        $this->assertSame(BookTour::STATUS_COMPLETED, (int) $unpaid->fresh()->b_status);
+        $this->assertSame(BookTour::STATUS_COMPLETED, (int) $deposit->fresh()->b_status);
+
+        $this->actingAs($agency->user, 'agencies')->get(route('agency.dashboard', ['year' => 2026, 'month' => 12]))->assertOk()
+            ->assertViewHas('tourStatistics', fn ($data) => $data['tourRevenueTotals'] == ['bookings' => 2, 'revenue' => 3000, 'commission' => 350, 'net' => 2650]);
+        $this->get(route('agency.dashboard', ['from' => '2026-12-02', 'to' => '2026-12-02', 'schedule_id' => $schedule->id]))->assertOk()
+            ->assertViewHas('tourStatistics', fn ($data) => $data['tourRevenueTotals']['revenue'] == 1000);
+        $this->get(route('agency.dashboard', ['from' => '2026-12-03', 'to' => '2026-12-03']))->assertOk()
+            ->assertViewHas('tourStatistics', fn ($data) => $data['tourRevenueTotals']['revenue'] == 2000);
+        $this->get(route('agency.dashboard', ['from' => '2026-12-04', 'to' => '2026-12-04']))->assertOk()
+            ->assertViewHas('tourStatistics', fn ($data) => $data['tourRevenueTotals']['bookings'] === 0);
     }
 
     public function test_transferring_a_tour_does_not_transfer_its_historical_statistics(): void
@@ -112,19 +167,19 @@ class AgencyTourStatisticsTest extends TestCase
         $oldAgency = $this->agency('Đại lý trước');
         $newAgency = $this->agency('Đại lý tiếp nhận');
         $schedule = $this->schedule($oldAgency, 'Tour chuyển quản lý');
-        $this->booking($schedule, ['b_status' => BookTour::STATUS_COMPLETED, 'b_price_adults' => 1000000, 'revenue_recognized_at' => now()]);
+        $this->paidHistory($this->booking($schedule, ['b_status' => BookTour::STATUS_COMPLETED, 'b_price_adults' => 1000000, 'revenue_recognized_at' => now()]), now()->toDateTimeString());
         $this->booking($schedule, ['b_status' => BookTour::STATUS_PAID]);
         $schedule->tour->forceFill(['agency_id' => $newAgency->id])->save();
-        $this->booking($schedule, ['b_status' => BookTour::STATUS_COMPLETED, 'b_price_adults' => 3000000, 'revenue_recognized_at' => now()]);
+        $this->paidHistory($this->booking($schedule, ['b_status' => BookTour::STATUS_COMPLETED, 'b_price_adults' => 3000000, 'revenue_recognized_at' => now()]), now()->toDateTimeString());
         $this->booking($schedule, ['b_status' => BookTour::STATUS_PAID, 'b_number_adults' => 3]);
 
         $this->actingAs($oldAgency->user, 'agencies')->get(route('agency.dashboard'))->assertOk()->assertSee('Đơn thuộc lịch sử đại lý')
             ->assertViewHas('tourStatistics', fn ($data) => $data['topTours']->first()['bookings'] === 2
-                && $data['tourRevenueTotals']['revenue'] == 1000000 && !$data['tourRevenues']->first()['managed']
+                && $data['tourRevenueTotals']['revenue'] == 3000000 && !$data['tourRevenues']->first()['managed']
                 && $data['upcomingDepartures']->isEmpty());
         $this->actingAs($newAgency->user, 'agencies')->get(route('agency.dashboard'))->assertOk()
             ->assertViewHas('tourStatistics', fn ($data) => $data['topTours']->first()['bookings'] === 2
-                && $data['tourRevenueTotals']['revenue'] == 3000000 && $data['tourRevenues']->first()['managed']
+                && $data['tourRevenueTotals']['revenue'] == 9000000 && $data['tourRevenues']->first()['managed']
                 && $data['upcomingDepartures']->first()->bookings_count == 1 && $data['upcomingDepartures']->first()->guests_count == 3);
     }
 
@@ -160,9 +215,9 @@ class AgencyTourStatisticsTest extends TestCase
         $agency = $this->agency();
         for ($i = 0; $i < 10; $i++) {
             $schedule = $this->schedule($agency, 'Tour '.$i, 1);
-            $this->booking($schedule, ['b_status' => BookTour::STATUS_COMPLETED, 'b_price_adults' => 101,
-                'commission_basis_points' => 1500, 'revenue_recognized_at' => now()]);
-            $this->booking($schedule);
+            $this->paidHistory($this->booking($schedule, ['b_status' => BookTour::STATUS_COMPLETED, 'b_price_adults' => 101,
+                'commission_basis_points' => 1500, 'revenue_recognized_at' => now()]), now()->toDateTimeString());
+            $this->booking($schedule, ['b_status' => BookTour::STATUS_CONFIRMED]);
         }
         $response = $this->actingAs($agency->user, 'agencies')->get(route('agency.dashboard', ['year' => 2026, 'tour_revenue_page' => 2, 'departures_page' => 2]))->assertOk();
         $stats = $response->viewData('tourStatistics');
